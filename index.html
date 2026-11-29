@@ -915,6 +915,10 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <p class="nota" id="aBoas" hidden>Bem-vindo! Preencha uma vez. Depois dá para mudar em Ajustes.</p>
   <section class="ajS"><h3 class="ajH">Função</h3>
   <div class="fnBox" id="aFunc"><button type="button" data-fn="oper"><b>Operacional</b></button><button type="button" data-fn="adm"><b>Administrativo e Motorista</b></button></div></section>
+  <section class="ajS" id="aNotS"><h3 class="ajH">Notificações</h3>
+  <p class="nota" id="aNotTx">Receba no celular o aviso de "folha entregue ao RH" e o lembrete de enviar a folha (dias 17 a 20).</p>
+  <button type="button" class="pri" id="aNotBt" style="width:100%">Ativar notificações</button><div class="msg" id="aNotMsg"></div>
+  </section>
   <section class="ajS"><h3 class="ajH">Perfil</h3>
   <label class="f" for="aNome">Nome completo (vai na folha de ponto)</label><input type="text" id="aNome" autocomplete="name">
   <label class="f" for="aEmail">Seu e-mail (recebe a cópia da folha)</label><input type="email" id="aEmail" autocomplete="email" inputmode="email">
@@ -963,6 +967,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.13</b> · Notificações no celular (ative em Ajustes).</li>
 <li><b>Versão 1.0.12</b> · O aviso de atualização agora diz o que mudou.</li>
 <li><b>Versão 1.0.11</b> · Aviso de e-mail entregue chega uma vez só.</li>
 <li><b>Versão 1.0.10</b> · Salário e adiantamento no topo da aba Horas, protegidos pela senha.</li>
@@ -2625,7 +2630,7 @@ const AVISOS = {
 };
 const inicioReal = () => { const h = new Date(); return h.getDate() >= 20 ? new Date(h.getFullYear(), h.getMonth(), 20) : new Date(h.getFullYear(), h.getMonth() - 1, 20); };
 const enviada = k => !!(config.enviadas || {})[k];
-function marcaEnviada(k) { config.enviadas = config.enviadas || {}; config.enviadas[k] = new Date().toISOString(); gravar("config", config); checaAvisos(); }
+function marcaEnviada(k) { config.enviadas = config.enviadas || {}; config.enviadas[k] = new Date().toISOString(); gravar("config", config); checaAvisos(); try { window.osSync && window.osSync(); } catch (e) {} }
 const desdeUso = () => { try { let d = localStorage.getItem("folha3:desde"); if (!d) { d = iso(new Date()); localStorage.setItem("folha3:desde", d); } return d; } catch (e) { return iso(new Date()); } };
 let urgTeste = false;
 function avisoAgora() {
@@ -2672,6 +2677,20 @@ function toastAviso(id) {
     toTm = setTimeout(() => t.classList.remove("on"), 3800); }, 150);
 }
 $("toast").onclick = () => $("toast").classList.remove("on");
+
+function notStatus() {
+  const bt = $("aNotBt"), m = $("aNotMsg"); if (!bt) return;
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent), inst = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (!("Notification" in window)) { bt.hidden = true; m.className = "msg"; m.textContent = ios && !inst ? "No iPhone, primeiro instale o app na tela inicial (Compartilhar › Adicionar à Tela de Início) e abra por lá." : "Este navegador não aceita notificações."; return; }
+  if (Notification.permission === "granted") { bt.hidden = true; m.className = "msg ok"; m.textContent = "Notificações ativadas."; return; }
+  if (Notification.permission === "denied") { bt.hidden = true; m.className = "msg err"; m.textContent = "Notificações bloqueadas. Libere nos Ajustes do celular › Notificações › Folha."; return; }
+  bt.hidden = false; m.textContent = "";
+}
+$("aNotBt").onclick = async () => {
+  try { if (window.osPedir) await window.osPedir(); else await Notification.requestPermission(); } catch (e) {}
+  notStatus(); try { window.osSync && window.osSync(); } catch (e) {}
+};
+setTimeout(notStatus, 500);
 let seqTm = [];
 function montaTeste() {
   $("aTeste").hidden = !ehCriador(); if ($("aTst").childElementCount) return;
@@ -2725,7 +2744,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.12", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.13", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3029,7 +3048,7 @@ function setAdi(v) { adiOn = v; [...$("aAdiOn").children].forEach(b => b.classLi
 const ccf = () => Object.assign({}, CC0, config.cc || {});
 const numBR = v => { const n = parseFloat(String(v).trim().replace(/\./g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
 const txtBR = n => n ? String(Math.round(n * 100) / 100).replace(".", ",") : "0";
-function abrirAjustes(boas) { try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aEmail").value = config.email || ""; $("aTel").value = config.tel || ""; preencheValores();
+function abrirAjustes(boas) { try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); notStatus(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aEmail").value = config.email || ""; $("aTel").value = config.tel || ""; preencheValores();
   $("aMsg").textContent = ""; mostraBase(); $("ovA").classList.add("on"); }
 $("btAj").onclick = () => abrirAjustes(false);
 $("aAdiOn").onclick = e => { const b = e.target.closest("button"); if (b) setAdi(+b.dataset.v); };
@@ -3144,7 +3163,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.12";
+  var APP_VER="1.0.13";
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque);}
@@ -3156,6 +3175,22 @@ setTimeout(talvezBoas, 11000);
   window.checaVersao=function(){ return fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(c){ try{localStorage.setItem("folha3:cfgRemota",JSON.stringify(c));}catch(e){} aplica(c); nova(c.versao,c.nota); return c.versao; }); };
   window.checaVersao().catch(function(){});
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) window.checaVersao().catch(function(){}); });
+
+  // ===== OneSignal (notificações) =====
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  (function(){ var sc=document.createElement("script"); sc.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; sc.defer=true; document.head.appendChild(sc); })();
+  function cfgL(){ try{ return JSON.parse(localStorage.getItem("folha3:config")||"{}"); }catch(e){ return {}; } }
+  window.osSync = function(){ OneSignalDeferred.push(async function(OS){ try{
+    var c=cfgL(); if(c.email) await OS.login(String(c.email).trim().toLowerCase());
+    var env=Object.keys(c.enviadas||{}).sort(); var t={app:"folha", versao:APP_VER}; if(env.length) t.ult_envio=env[env.length-1]; if(c.nome) t.nome=String(c.nome).split(" ")[0];
+    OS.User.addTags(t);
+  }catch(e){} }); };
+  window.osPedir = function(){ return new Promise(function(ok){ var feito=false; setTimeout(function(){ if(!feito){feito=true; try{ Notification.requestPermission().then(ok,ok);}catch(e){ok();} } }, 4000);
+    OneSignalDeferred.push(async function(OS){ if(feito) return; feito=true; try{ await OS.Notifications.requestPermission(); }catch(e){} ok(); }); }); };
+  OneSignalDeferred.push(async function(OS){ try{
+    await OS.init({ appId:"9bf465f0-bd29-4227-860e-7c35c300de36", serviceWorkerPath:"folha/sw.js", serviceWorkerParam:{scope:"/folha/"}, autoResubscribe:true, notifyButton:{enable:false}, allowLocalhostAsSecureOrigin:true });
+    window.osSync();
+  }catch(e){ console.log("OneSignal",e); } });
   if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 })();
 </script>
