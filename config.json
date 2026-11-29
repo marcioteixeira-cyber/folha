@@ -1,0 +1,8 @@
+{
+ "versao": "1.0.0",
+ "recursos": {
+  "horas": false,
+  "espelho": false,
+  "contracheque": false
+ }
+}
