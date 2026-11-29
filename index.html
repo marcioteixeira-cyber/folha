@@ -970,7 +970,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <h2 id="aTit">Ajustes</h2>
   <p class="nota" id="aBoas" hidden>Bem-vindo! Preencha uma vez. Depois dá para mudar em Ajustes.</p>
   <section class="ajS"><h3 class="ajH">Função</h3>
-  <div class="fnBox" id="aFunc"><button type="button" data-fn="oper"><b>Operacional</b></button><button type="button" data-fn="adm"><b>Administrativo e Motorista</b></button></div></section>
+  <div class="fnBox" id="aFunc"><button type="button" data-fn="oper"><b>Técnicos</b></button><button type="button" data-fn="adm"><b>Administrativo e Motorista</b></button></div></section>
   <section class="ajS" id="aNotS"><h3 class="ajH">Notificações</h3>
   <p class="nota" id="aNotTx">Receba no celular o aviso de "folha entregue ao RH" e o lembrete de enviar a folha (dias 17 a 20).</p>
   <button type="button" class="pri" id="aNotBt" style="width:100%">Ativar notificações</button><div class="msg" id="aNotMsg"></div>
@@ -1027,6 +1027,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.23</b> · Função Técnicos no lugar de Operacional.</li>
 <li><b>Versão 1.0.22</b> · Ajustes em menu, previsão do tempo pela cidade e logo animado.</li>
 <li><b>Versão 1.0.21</b> · Botão Convidar colega em Ajustes.</li>
 <li><b>Versão 1.0.20</b> · Liberado para todos: folha vai para rh.rj@tecnofink.com.</li>
@@ -1076,7 +1077,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 <div class="fmtTabs iTabs" id="iFmtTabs"></div><div class="iPvW"><div class="fmtPv" id="iFmtPv"></div></div></div>
 <div class="iSl"><div class="iIl"><div class="somG" id="iSom"><button type="button" data-som="sino"><span><b>Sino de bordo</b><small>duas batidas</small></span></button><button type="button" data-som="sonar"><span><b>Sonar</b><small>ping que ecoa</small></span></button><button type="button" data-som="nada"><span><b>Sem som</b><small>só o aviso</small></span></button></div></div>
 <h3>Escolha o som dos avisos</h3><p>Toque para ouvir. Os avisos chegam mesmo sem som.</p></div>
-<div class="iSl"><div class="iIl"><div class="somG" id="iFunc"><button type="button" data-fn="oper"><span><b>Operacional</b><small>Embarcado, terra, plantão, sobreaviso</small></span></button><button type="button" data-fn="adm"><span><b>Administrativo e Motorista</b><small>Expediente, viagem com trechos, plantão</small></span></button></div></div>
+<div class="iSl"><div class="iIl"><div class="somG" id="iFunc"><button type="button" data-fn="oper"><span><b>Técnicos</b><small>Embarcado, terra, plantão, sobreaviso</small></span></button><button type="button" data-fn="adm"><span><b>Administrativo e Motorista</b><small>Expediente, viagem com trechos, plantão</small></span></button></div></div>
 <h3>Qual é a sua função?</h3><p>O app já abre do seu jeito. Dá para trocar depois em Ajustes.</p></div>
 <div class="iSl"><div class="iIl"><svg class="iPessoa" width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#7cc242" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
 <h3>Vamos começar?</h3><p style="margin-bottom:12px">Digite seu nome completo. Ele vai aparecer no topo da sua folha de ponto, do jeito que você escrever.</p>
@@ -2904,7 +2905,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.22", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.23", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3243,7 +3244,7 @@ function ajResumo() {
   const n = (config.nome || "").trim(), p = n.split(/\s+/);
   $("ajIni").textContent = n ? (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase() : "?";
   $("ajNome").textContent = n || "Toque para colocar seu nome";
-  $("ajMail").innerHTML = [config.email, [config.tel, config.funcao === "adm" ? "Administrativo e Motorista" : "Operacional"].filter(Boolean).join(" · ")].filter(Boolean).map(esc).join("<br>");
+  $("ajMail").innerHTML = [config.email, [config.tel, config.funcao === "adm" ? "Administrativo e Motorista" : "Técnicos"].filter(Boolean).join(" · ")].filter(Boolean).map(esc).join("<br>");
   const ok = window.Notification && Notification.permission === "granted";
   $("ajR_noti").innerHTML = `<span class="bdg ${ok ? "" : "off"}">${ok ? "Ativadas" : "Desligadas"}</span>`;
   const pal = document.querySelector("#aPal button.on"); $("ajR_apar").textContent = pal ? pal.textContent.trim() : "";
@@ -3415,7 +3416,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.22"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.23"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
