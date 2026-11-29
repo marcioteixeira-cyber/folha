@@ -955,6 +955,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.8</b> · Teste do aviso laranja de atualização.</li>
 <li><b>Versão 1.0.7</b> · Correções: resumo do dia, dia de dobra explicado, caixinha Fui chamado maior, telas pequenas e envio mais seguro.</li>
 <li><b>Versão 1.0.6</b> · Rodapé encostado no fim da tela.</li>
 <li><b>Versão 1.0.5</b> · Aviso de atualização em laranja, mais fácil de ver.</li>
@@ -2699,7 +2700,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.7", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.8", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -2723,7 +2724,7 @@ $("aLetra").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) ret
 $("aTema").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("tema", b.dataset.v); marcaSeg("aTema", b.dataset.v); aplicaAparencia(); };
 $("aClimaOn").onchange = () => { lsS("clima", $("aClimaOn").checked ? "1" : "0"); aplicaAparencia(); };
 $("aVibra").onchange = () => { lsS("vibra", $("aVibra").checked ? "1" : "0"); if ($("aVibra").checked) try { navigator.vibrate && navigator.vibrate(120); } catch (e) {} };
-$("aAtu").onclick = () => { $("aAtuMsg").textContent = "Procurando…"; (window.checaVersao ? window.checaVersao() : Promise.resolve(null)).then(v => { $("aAtuMsg").textContent = v && v !== VERSAO ? "Nova versão " + v + " disponível. Toque em Atualizar no aviso azul." : "✓ Você está na versão mais nova (" + VERSAO + ")."; }).catch(() => { $("aAtuMsg").textContent = "Sem internet agora. Tente de novo mais tarde."; }); };
+$("aAtu").onclick = () => { $("aAtuMsg").textContent = "Procurando…"; (window.checaVersao ? window.checaVersao() : Promise.resolve(null)).then(v => { $("aAtuMsg").textContent = v && v !== VERSAO ? "Nova versão " + v + " disponível. Toque em Atualizar no aviso laranja." : "✓ Você está na versão mais nova (" + VERSAO + ")."; }).catch(() => { $("aAtuMsg").textContent = "Sem internet agora. Tente de novo mais tarde."; }); };
 $("aBkp").onclick = async () => {
   const dados = {app: "folha-de-ponto", versao: VERSAO, criado: new Date().toISOString(), itens: {}};
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("folha3:")) dados.itens[k] = localStorage.getItem(k); } } catch (e) {}
@@ -3119,7 +3120,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1" id="novaVerT">Nova versão disponível</span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.7";
+  var APP_VER="1.0.8";
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     esconde('.nav button[data-tab="horas"]',!r.horas); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque); esconde('#aCCbox',!r.contracheque);}
