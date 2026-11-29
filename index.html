@@ -308,6 +308,48 @@ label.ajB{border:1px solid var(--line);background:var(--card)}
 .selRow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid #2f7df0;border-radius:14px;padding:10px 14px;margin:6px 0 10px;font-size:17px;font-weight:700}
 .selRow .lk{font-size:15px;min-height:40px}
 .selRow[hidden]{display:none!important}
+.ctit{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin-bottom:10px}
+.ctit .nb{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px;flex:none}
+.toBox{background:light-dark(#f3f8ff,#16365e);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin-bottom:10px;word-break:break-word}
+.okL{background:light-dark(#e3f5e9,#173a28);border:1px solid light-dark(#9fdab4,#2f6b47);color:light-dark(#146c3b,#a8e6bf);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:6px}
+.avP{background:light-dark(#fff3d6,#4a3a14);border:1px solid light-dark(#ffd98a,#7a6020);color:light-dark(#8a5a00,#ffd98a);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+#rhMsg{width:100%;font:inherit;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--card);color:inherit}
+.g3c{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g3c button{min-height:50px;border-radius:14px;font-weight:700}
+.g3c .cWa{border:2px solid #25d366!important;color:light-dark(#128c4a,#7be3a3)!important}
+.g3c .cEm{border:2px solid #1f7aff!important;color:light-dark(#1557b8,#9cc4ff)!important}
+.scB{width:100%;margin-top:10px;min-height:50px;border-radius:14px;border:2px dashed #1f7aff!important;color:light-dark(#1557b8,#9cc4ff)!important;font-weight:700;background:transparent}
+.cpTag{font-style:normal;font-size:11px;font-weight:800;background:#ff8a1f;color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+#rhEnviar.travado{opacity:.45}
+.rhOk{background:light-dark(#e3f5e9,#173a28);border-radius:12px;padding:10px 12px;color:light-dark(#146c3b,#a8e6bf);font-weight:600}
+#escCorpo h3{margin:2px 0 6px;font-size:19px}
+.eOp{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;text-align:left;width:100%;background:var(--card)}
+.eOp.on{border-color:#1f7aff;background:light-dark(#eaf2ff,#14315a)}
+.eOp i{width:22px;height:22px;border-radius:50%;border:2px solid #9fb2c8;flex:none}.eOp.on i{border:7px solid #1f7aff}
+.eOp b{display:block;font-size:15px}
+.eQk{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}.eQk button{border-radius:99px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700}
+.eLs{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:14px}
+.eR{display:flex;align-items:center;gap:10px;padding:9px 10px;border-top:1px solid var(--line);width:100%;text-align:left;background:none;border-radius:0;min-height:48px;font-size:14px}
+.eR:first-child{border-top:0}
+.eR .ck{width:26px;height:26px;border-radius:50%;border:2px solid #b9c7d8;flex:none;display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px}
+.eR.on .ck{background:#1f7aff;border-color:#1f7aff}
+.eR:not(.on){opacity:.6}
+.eR b{width:72px;flex:none}
+.eTb{width:100%;border-collapse:collapse;font-size:13px}
+.eTb th{text-align:left;color:var(--mut);font-size:12px;padding:6px 4px;position:sticky;top:0;background:var(--card)}
+.eTb td{padding:7px 4px;border-top:1px solid var(--line);vertical-align:top}
+.eTb tr.dif td{background:light-dark(#fff3d6,#4a3a14)}
+.eBt{display:grid;gap:8px;margin-top:12px}.eBt button{min-height:50px;border-radius:14px;font-weight:800}
+.eTa{width:100%;min-height:90px;font:inherit;font-size:14px;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--card);color:inherit}
+/* rodapé flutuante v2 */
+.nav,html[data-pal] .nav{position:fixed!important;left:50%!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(520px,calc(100% - 24px))!important;display:flex!important;gap:6px;padding:6px!important;border-radius:22px!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:0 10px 28px rgba(10,40,80,.18)!important;backdrop-filter:none}
+.nav button{flex:1;min-height:60px!important;border-radius:16px!important;font-size:12.5px!important;font-weight:600!important;color:light-dark(#5b6f88,#a9c0dc)!important;gap:3px!important;padding:4px 0!important}
+.nav button svg{width:28px!important;height:28px!important}
+.nav button.on{background:var(--nb)!important;color:var(--nc)!important;font-weight:800!important}
+.nav button.on::before,.nav button.on::after{display:none!important}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+#t-dia .salvaBar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+
 .asoBox{display:none!important}
 .fRow{display:flex;gap:8px;align-items:stretch}.fRow .fdx,.fRow .fIn{flex:1;min-width:0}
 .fIn{border:2px solid #2f7df0!important;border-radius:14px!important;font-size:17px!important;font-weight:700;min-height:54px}
@@ -771,42 +813,49 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   </section>
 
   <section class="tab" id="t-enviar">
-    <h2>Enviar a folha</h2>
-    <div class="card">
-      <div class="okBox" id="okBox" hidden><b>Folha completa!</b><p>Confira se está tudo certo e envie.</p><div><button type="button" id="okConf">1. Conferir a folha</button><button type="button" class="pri" id="okEnv">2. Enviar</button></div></div>
+    <h2>Enviar</h2>
+    <div class="card envC">
+      <div class="ctit"><i class="nb" style="background:#1f7aff">1</i>Enviar ao RH</div>
+      <div class="toBox" id="rhPara"></div>
       <div class="info w" id="vzBox" hidden><b id="vzTxt"></b><div id="vzDias" style="margin-top:4px"></div><button type="button" class="pri" id="preencher" style="width:100%;margin-top:10px;min-height:46px">Preencher agora</button><p class="nota" style="margin:8px 0 0">A folha só pode ser enviada com todos os dias marcados. Para só olhar, use "Ver folha".</p></div>
-      <button class="add" id="verFolha" style="margin-top:8px">Ver folha</button>
-      <label class="f" for="nomeAba">Nome da aba</label><input type="text" id="nomeAba">
-      <div class="nota" id="baseTxt" style="margin-top:10px"></div>
-      <details class="ajd"><summary>Usar outro arquivo (só se a empresa mudar o modelo)</summary><input type="file" id="arq" accept=".xlsx"><button type="button" class="lk" id="baseVolta" hidden>Voltar a usar o modelo do app</button></details>
-      <button class="pri add" id="baixar" style="margin-top:12px">Baixar Excel</button>
-      <div class="msg" id="gMsg"></div>
+      <div class="okL" id="okL" hidden></div>
+      <div class="okBox" id="okBox" hidden style="display:none!important"><b>Folha completa!</b><p>Confira se está tudo certo e envie.</p><div><button type="button" id="okConf">1. Conferir a folha</button><button type="button" class="pri" id="okEnv">2. Enviar</button></div></div>
+      <label class="f" for="rhMsg">Mensagem para o RH (opcional)</label><textarea id="rhMsg" rows="2" placeholder="Ex.: Segue minha folha de dezembro."></textarea>
+      <button class="pri add" id="rhEnviar" style="margin-top:10px">Enviar ao RH</button>
+      <div class="msg" id="rhStatus"></div>
+      <details class="ajd"><summary>Mais opções</summary>
+        <button class="add" id="verFolha" style="margin-top:8px">Ver folha</button>
+        <label class="f" for="nomeAba">Nome da aba</label><input type="text" id="nomeAba">
+        <div class="nota" id="baseTxt" style="margin-top:10px"></div>
+        <details class="ajd"><summary>Usar outro arquivo (só se a empresa mudar o modelo)</summary><input type="file" id="arq" accept=".xlsx"><button type="button" class="lk" id="baseVolta" hidden>Voltar a usar o modelo do app</button></details>
+        <button class="add" id="baixar" style="margin-top:12px">Baixar Excel</button>
+        <div class="msg" id="gMsg"></div>
+        <b style="display:block;margin-top:12px">Relatório para o RH</b><div id="relInfo" class="nota"></div><button class="add" id="baixarRel">Baixar relatório (PDF)</button>
+      </details>
     </div>
-    <div class="card" style="margin-top:10px">
-      <b>Relatório para o RH</b>
-      <div id="relInfo" class="nota"></div>
-      <button class="add" id="baixarRel">Baixar relatório (PDF)</button>
-    </div>
-    <div class="card" style="margin-top:10px">
-      <b>Compartilhar</b>
-      <p class="nota">Primeiro o app salva o arquivo. Depois é só anexar na conversa ou no e-mail.</p>
-      <button class="add" id="comp">Compartilhar folha</button>
-      <div class="lks" id="links"></div>
+    <div class="card envC" style="margin-top:12px">
+      <div class="ctit"><i class="nb" style="background:#1f9d55">2</i>Compartilhar com um colega</div>
+      <p class="nota" style="margin-top:0">Funciona a qualquer momento, mesmo com a folha pela metade.</p>
+      <div class="avP" id="parcialAv" hidden></div>
+      <div class="g3c"><button type="button" class="cWa" id="cpWa">WhatsApp</button><button type="button" class="cEm" id="cpEm">E-mail</button><button type="button" id="cpOu">Outros</button></div>
+      <button type="button" class="scB" id="escComp">Compartilhar minha escala (para o colega ver ou copiar)</button>
+      <button type="button" class="scB" id="escAbrir">Abrir escala que recebi de um colega</button>
       <div class="msg" id="cMsg"></div>
-    <div class="card" id="mfCard" style="margin-top:10px">
+      <div hidden><button id="comp"></button><div id="links"></div></div>
+    </div>
+    <div class="card" id="mfCard" style="margin-top:12px">
       <b>Minhas folhas</b>
       <p class="nota">Cada folha enviada fica guardada aqui em PDF. Dá para abrir ou reenviar quando quiser.</p>
       <div id="mfLista"></div><div class="msg" id="mfMsg"></div>
-    </div>
     </div>
   </section>
 </main>
 
 <nav class="nav" aria-label="Abas">
-  <button data-tab="escala" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M5 15l1-6h12l1 6M9 9V5h6v4"/></svg>Escala</button>
-  <button data-tab="dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Dia</button>
-  <button data-tab="horas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Horas</button>
-  <button data-tab="enviar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg>Enviar</button>
+  <button data-tab="escala" class="on" style="--nc:#1f7aff;--nb:light-dark(#e6f0ff,#16365e)"><svg viewBox="0 0 32 32" fill="none" stroke="#1f7aff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4"/><path d="M5 12h22M12 12v15M19 12v15M5 19h22"/></svg>Escala</button>
+  <button data-tab="dia" style="--nc:#d63b3a;--nb:light-dark(#fdeaea,#4a2030)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="21" rx="5" fill="#1f7aff"/><rect x="5" y="6" width="22" height="7" rx="5" fill="#e24b4a"/><rect x="5" y="10" width="22" height="3" fill="#e24b4a"/><text id="navDiaN" x="16" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">28</text></svg>Dia</button>
+  <button data-tab="horas" style="--nc:#e8590c;--nb:light-dark(#fff1e6,#4a3020)"><svg viewBox="0 0 32 32" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M7 27V15M16 27V6M25 27v-9"/></svg>Horas</button>
+  <button data-tab="enviar" style="--nc:#1f9d55;--nb:light-dark(#e3f5e9,#173a28)"><svg viewBox="0 0 32 32" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 4 14 18M28 4 19 28l-5-10-10-5z"/></svg>Enviar</button>
 </nav>
 
 <!-- novo bloco -->
@@ -836,6 +885,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 
 <!-- ajustes / boas-vindas -->
 <div class="whOv" id="whOv"><div class="whSh"><div class="whT"><span id="whTi"></span><button type="button" id="whOk">OK</button></div><div class="whW"><div class="wh" id="wh"></div><div class="whBar"></div></div><div class="whDg" id="whDg"><input type="text" id="whIn" autocomplete="off" placeholder="Não está na lista? Digite aqui"><button type="button" id="whUse">Usar</button></div></div></div>
+<div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
   <h2 id="aTit">Ajustes</h2>
   <p class="nota" id="aBoas" hidden>Bem-vindo! Preencha uma vez. Depois dá para mudar em Ajustes.</p>
@@ -843,6 +893,8 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="fnBox" id="aFunc"><button type="button" data-fn="oper"><b>Operacional</b></button><button type="button" data-fn="adm"><b>Administrativo e Motorista</b></button></div></section>
   <section class="ajS"><h3 class="ajH">Perfil</h3>
   <label class="f" for="aNome">Nome completo (vai na folha de ponto)</label><input type="text" id="aNome" autocomplete="name">
+  <label class="f" for="aEmail">Seu e-mail (recebe a cópia da folha)</label><input type="email" id="aEmail" autocomplete="email" inputmode="email">
+  <label class="f" for="aTel">Seu telefone com DDD</label><input type="tel" id="aTel" autocomplete="tel" inputmode="tel">
   <label class="f">Modelo da folha</label><div class="nota" id="aArqTxt"></div>
   <details class="ajd"><summary>Usar outro arquivo (só se a empresa mudar o modelo)</summary><input type="file" id="aArq" accept=".xlsx"><button type="button" class="lk" id="aBaseVolta" hidden>Voltar a usar o modelo do app</button></details>
   <div id="aCCbox"><label class="f" for="aSal">Salário base (R$)</label><input type="text" id="aSal" inputmode="decimal" placeholder="4.227,60">
@@ -885,6 +937,8 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.2</b> · Enviar ao RH direto pelo app, compartilhar com colega, ver e copiar a escala do colega, e-mail e telefone no início.</li>
+<li><b>Versão 1.0.1</b> · Rodapé novo, com o dia de hoje no ícone.</li>
 <li><b>Versão 1.0.0</b> · Primeira versão para a equipe.</li>
 </ul></details>
   <p style="text-align:center;margin:10px 0 0"><button type="button" class="lk" id="aIntro">Ver apresentação</button> · <button type="button" class="lk" id="aTut">Ver tutorial</button></p>
@@ -917,7 +971,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 <h3>Qual é a sua função?</h3><p>O app já abre do seu jeito. Dá para trocar depois em Ajustes.</p></div>
 <div class="iSl"><div class="iIl"><svg class="iPessoa" width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#7cc242" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
 <h3>Vamos começar?</h3><p style="margin-bottom:12px">Digite seu nome completo. Ele vai aparecer no topo da sua folha de ponto, do jeito que você escrever.</p>
-<label class="sr-only" for="iNome">Nome completo</label><input id="iNome" type="text" autocomplete="name" placeholder="Seu nome completo" class="iIn"><div class="iErr" id="iErr"></div>
+<label class="sr-only" for="iNome">Nome completo</label><input id="iNome" type="text" autocomplete="name" placeholder="Seu nome completo" class="iIn"><input id="iEmail" type="email" autocomplete="email" inputmode="email" placeholder="Seu e-mail (recebe a cópia da folha)" class="iIn" style="margin-top:10px"><input id="iTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Seu telefone com DDD" class="iIn" style="margin-top:10px"><div class="iErr" id="iErr"></div>
 <p class="iCred">Desenvolvido por Márcio Fonseca Teixeira</p></div>
 <div class="iFt"><button class="iVol" id="iVolt" type="button">‹ Voltar</button><div class="iDots" id="iDots"></div><button class="iProx" id="iProx" type="button">Próximo ›</button></div>
 </div>
@@ -1520,7 +1574,7 @@ function renderEscala() {
   if (escModo === "lista" || escFmt === "B") {
     $("blocos").innerHTML = `<div class="lst">${L.map(k => { const r = R[k], f = feriado(k), d = dt(k);
       const txt = r ? esc(r.tipo === "viagem" ? tituloDia(r) : descricao(r) || tituloDia(r)) : (k < hoje ? `<span class="mut">falta marcar</span>` : "");
-      return `<button data-k="${k}" class="${corDia(k)}${k === hoje ? " hoje" : ""}"><b>${SEM[d.getDay()]} ${ddmm(k)}${f ? `<small>${esc(f)}</small>` : ""}</b><span class="st ${r ? COR_T[r.tipo] || "" : ""}"></span><span>${txt}</span></button>`; }).join("")}</div>`;
+      return `<button data-k="${k}" class="${corDia(k)}${k === hoje ? " hoje" : ""}"><b>${SEM[d.getDay()]} ${ddmm(k)}${f ? `<small>${esc(f)}</small>` : ""}</b><span class="st ${r ? COR_T[r.tipo] || "" : ""}"></span><span>${txt}${r && r.copiado ? ' <em class="cpTag">copiado</em>' : ""}</span></button>`; }).join("")}</div>`;
     return;
   }
   const sems = semanasDe(L); let h = "";
@@ -2183,8 +2237,12 @@ function renderEnviar() {
   const vzL = C.L.filter(k => !C.R[k]), vz = vzL.length;
   $("vzBox").hidden = !vz; $("vzTxt").textContent = `Falta${vz > 1 ? "m" : ""} ${vz} dia${vz > 1 ? "s" : ""} para preencher`;
   $("vzDias").textContent = vzL.slice(0, 12).map(ddmm).join(", ") + (vz > 12 ? "…" : "");
-  ["baixar", "comp"].forEach(id => { $(id).classList.toggle("travado", !!vz); $(id).setAttribute("aria-disabled", vz ? "true" : "false"); });
+  ["baixar", "comp", "rhEnviar"].forEach(id => { $(id).classList.toggle("travado", !!vz); $(id).setAttribute("aria-disabled", vz ? "true" : "false"); });
   $("okBox").hidden = !!vz; $("fBar").hidden = !!vz;
+  $("okL").hidden = !!vz; $("okL").textContent = `Folha completa: ${C.L.length} de ${C.L.length} dias marcados.`;
+  $("parcialAv").hidden = !vz; $("parcialAv").innerHTML = `Sua folha ainda não está completa (falta${vz > 1 ? "m" : ""} ${vz} dia${vz > 1 ? "s" : ""}). Vai sair como <b>parcial</b>.`;
+  const ga = nomeArqFolha(!!vz); $("rhPara").innerHTML = `Para: <b>${esc(rhEmail())}</b><br>Cópia: ${config.email ? esc(config.email) : '<span style="color:#e24b4a">coloque seu e-mail em Ajustes</span>'}<br>Anexo: ${esc(ga)}`;
+  renderRhStatus();
   const n = C.T.especiais;
   $("relInfo").textContent = n ? `Recomendado: ${n} dia(s) com turno picado, madrugada, descanso curto ou serviço na folga. O relatório explica cada um em palavras.` : "Não precisa: este período não tem nada fora do normal. Se quiser, dá para gerar mesmo assim.";
   const per = `${ddmm(C.L[0])} a ${ddmm(C.L[C.L.length - 1])}/${fimPer().getFullYear()}`, txt = encodeURIComponent(`Segue minha folha de ponto do período ${per}${config.nome ? " – " + config.nome : ""}.`);
@@ -2200,6 +2258,187 @@ $("comp").onclick = async () => {
     m.textContent = C.T.especiais ? "Folha e relatório salvos. Agora anexe os dois na conversa ou no e-mail." : "Folha salva. Agora é só anexar na conversa ou no e-mail.";
   } catch (e) { m.className = "msg err"; m.textContent = erroTxt(e); }
 };
+
+/* ---------- envio ao RH (Apps Script) e compartilhar ---------- */
+const cfgR = () => { try { return JSON.parse(localStorage.getItem("folha3:cfgRemota") || "{}") || {}; } catch (e) { return {}; } };
+const rhEmail = () => cfgR().rh || "rh.rj@tecnofink.com";
+const scriptURL = () => cfgR().script || "";
+const hhmmD = d => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+const perTxtCurto = () => `${ddmm(C.L[0])} a ${ddmm(C.L[C.L.length - 1])}/${fimPer().getFullYear()}`;
+function nomeArqFolha(parcial) { const pn = ((config.nome || "").trim().split(/\s+/)[0] || "").normalize("NFD").replace(/[̀-ͯ]/g, ""); return `Folha_de_ponto_${pn ? pn + "_" : ""}${nomeAbaPadrao().trim().replace(/\s+/g, "_")}${parcial ? "_parcial" : ""}.xlsx`; }
+function b64DeBuf(buf) { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+const envGet = () => { try { return JSON.parse(localStorage.getItem("folha3:envios") || "{}"); } catch (e) { return {}; } };
+const envSet = o => { try { localStorage.setItem("folha3:envios", JSON.stringify(o)); } catch (e) {} };
+function renderRhStatus() {
+  const e = envGet()[chave()], el = $("rhStatus"); if (!el) return; el.className = "msg";
+  if (!e) { el.textContent = ""; return; }
+  const q = new Date(e.quando), dq = `${String(q.getDate()).padStart(2, "0")}/${String(q.getMonth() + 1).padStart(2, "0")} às ${hhmmD(q)}`;
+  if (e.status === "entregue") el.innerHTML = `<div class="rhOk">✓ Seu e-mail foi entregue ao RH. Enviado em ${dq}.</div>`;
+  else if (e.status === "voltou") { el.className = "msg err"; el.textContent = "O e-mail não chegou ao RH (voltou). Confira e toque em Enviar ao RH de novo."; }
+  else if (e.status === "fila") el.textContent = "Sem internet. Vou enviar assim que conectar.";
+  else el.innerHTML = `<div class="rhOk">✓ Seu e-mail foi enviado com sucesso em ${dq}.</div><div class="nota" style="margin-top:6px">Daqui a uns minutos confirmamos a entrega.</div>`;
+}
+async function notifica(txt) {
+  try { if (window.Notification && Notification.permission === "granted" && navigator.serviceWorker) { const r = await navigator.serviceWorker.getRegistration(); if (r) { r.showNotification("Folha de Ponto", {body: txt, icon: "icon-192.png", badge: "icon-192.png"}); return; } } } catch (e) {}
+  try { mostraAvisoSimples && mostraAvisoSimples(txt); } catch (e) {}
+}
+async function postScript(dados) {
+  const r = await fetch(scriptURL(), {method: "POST", body: JSON.stringify(dados)});
+  const j = await r.json(); if (!j.ok) throw new Error(j.erro || "falhou"); return j;
+}
+async function enviaRH(pend) {
+  const k = pend.chave, o = envGet();
+  try {
+    const j = await postScript(pend.dados);
+    o[k] = {id: j.id, quando: new Date().toISOString(), status: "enviado"}; envSet(o); try { localStorage.removeItem("folha3:envFila"); } catch (e) {}
+    marcaEnviada(k); renderRhStatus(); setTimeout(checaEntrega, 4 * 60 * 1000); return true;
+  } catch (e) {
+    if (!navigator.onLine || e instanceof TypeError) { o[k] = {quando: new Date().toISOString(), status: "fila"}; envSet(o); try { localStorage.setItem("folha3:envFila", JSON.stringify(pend)); } catch (x) {} renderRhStatus(); return false; }
+    throw e;
+  }
+}
+$("rhEnviar").onclick = async () => {
+  const m = $("rhStatus"); m.className = "msg";
+  if (faltaPreencher(m)) return;
+  if (!config.email) { m.className = "msg err"; m.textContent = "Coloque o seu e-mail em Ajustes › Perfil antes de enviar."; return; }
+  if (!scriptURL()) { m.className = "msg err"; m.textContent = "O envio automático funciona no app instalado. Por enquanto use Mais opções › Baixar Excel."; return; }
+  const ant = envGet()[chave()]; if (ant && ant.status !== "voltou" && ant.status !== "fila" && !confirm("Esta folha já foi enviada ao RH. Enviar de novo?")) return;
+  m.textContent = "Enviando sua folha…"; $("rhEnviar").disabled = true;
+  try {
+    const g = await gerarExcel(), nomeA = nomeArqFolha(false);
+    const pend = {chave: chave(), dados: {acao: "enviar", nome: config.nome || "", email: config.email, tel: config.tel || "", msg: $("rhMsg").value.trim(), periodo: perTxtCurto(), nomeArq: nomeA, arquivo: b64DeBuf(g.buf)}};
+    await enviaRH(pend); guardaFolha();
+  } catch (e) { m.className = "msg err"; m.textContent = "Não deu certo: " + (e && e.message || e) + ". Tente de novo."; }
+  finally { $("rhEnviar").disabled = false; }
+};
+async function checaEntrega() {
+  if (!scriptURL()) return; const o = envGet(); let mud = false;
+  for (const [k, e] of Object.entries(o)) {
+    if (e.status !== "enviado" || !e.id) continue;
+    try { const r = await fetch(scriptURL() + "?acao=status&id=" + encodeURIComponent(e.id)); const j = await r.json();
+      if (j.status === "entregue" || j.status === "voltou") { e.status = j.status; mud = true; notifica(j.status === "entregue" ? "Seu e-mail foi entregue com sucesso ao RH ✓" : "Seu e-mail não chegou ao RH. Abra o app e envie de novo."); } } catch (x) {}
+  }
+  if (mud) { envSet(o); renderRhStatus(); }
+}
+function tentaFila() { let p = null; try { p = JSON.parse(localStorage.getItem("folha3:envFila") || "null"); } catch (e) {} if (p && navigator.onLine && scriptURL()) enviaRH(p).catch(() => {}); }
+window.addEventListener("online", tentaFila);
+setTimeout(() => { tentaFila(); checaEntrega(); }, 6000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { checaEntrega(); tentaFila(); } });
+
+/* compartilhar o Excel com colega */
+async function compartilhaArquivo(alvo) {
+  const m = $("cMsg"); m.className = "msg"; m.textContent = "Preparando…";
+  try {
+    const vz = C.L.filter(k => !C.R[k]).length, g = await gerarExcel(), nome = nomeArqFolha(!!vz);
+    const f = new File([g.buf], nome, {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: nome}); m.textContent = alvo === "wa" ? "Pronto. Se não apareceu, escolha o WhatsApp na lista." : "Pronto."; return; }
+    await salvarArquivo(nome, new Blob([g.buf])); m.textContent = alvo === "wa" ? "Arquivo salvo. Agora anexe no WhatsApp." : alvo === "em" ? "Arquivo salvo. Agora anexe no e-mail." : "Arquivo salvo.";
+  } catch (e) { if (e && (e.name === "AbortError" || e.code === "declined")) { m.textContent = ""; return; } m.className = "msg err"; m.textContent = erroTxt(e); }
+}
+$("cpWa").onclick = () => compartilhaArquivo("wa"); $("cpEm").onclick = () => compartilhaArquivo("em"); $("cpOu").onclick = () => compartilhaArquivo("ou");
+
+/* compartilhar / receber escala */
+const curtoDia = r => { if (!r) return "em branco"; const t = (r.turnos || []).filter(x => x.i && x.f).map(x => `${x.i.slice(0, 2)}–${x.f.slice(0, 2)}`).join(" + "); return [nomeTipo(r.tipo) || r.tipo, r.unidade, t].filter(Boolean).join(" · "); };
+const sigDia = r => r ? JSON.stringify([r.tipo, (r.unidade || "").toLowerCase(), (r.turnos || []).map(x => [x.i, x.a, x.b, x.f])]) : "";
+let escSelK = null, escModoC = "toda";
+function escAbre(html) { $("escCorpo").innerHTML = html; $("ovEsc").classList.add("on"); }
+function escFecha() { $("ovEsc").classList.remove("on"); }
+$("ovEsc").addEventListener("click", e => { if (e.target.id === "ovEsc") escFecha(); });
+function escPasso1() {
+  escAbre(`<h3>Compartilhar minha escala</h3><p class="nota">O que você quer mandar?</p>
+  <button type="button" class="eOp ${escModoC === "toda" ? "on" : ""}" data-em="toda"><i></i><span><b>A folha toda</b>${C.L.filter(k => C.R[k]).length} dias marcados, ${perTxtCurto()}</span></button>
+  <button type="button" class="eOp ${escModoC === "esc" ? "on" : ""}" data-em="esc"><i></i><span><b>Escolher os dias</b>Você marca só os que interessam ao colega</span></button>
+  <div class="eBt"><button type="button" class="pri" data-ea="cont">Continuar</button><button type="button" data-ea="fechar">Cancelar</button></div>`);
+}
+function escPasso2() {
+  const L = C.L.filter(k => C.R[k]); if (!escSelK) escSelK = new Set();
+  escAbre(`<h3>Escolha os dias</h3><div class="eQk"><button type="button" data-eq="todos">Marcar todos</button><button type="button" data-eq="nenhum">Desmarcar todos</button><button type="button" data-eq="emb">Só embarcado</button></div>
+  <div class="eLs">${L.map(k => `<button type="button" class="eR ${escSelK.has(k) ? "on" : ""}" data-ek="${k}"><i class="ck">${escSelK.has(k) ? "✓" : ""}</i><b>${SEM[dt(k).getDay()]} ${ddmm(k)}</b><span class="st ${COR_T[C.R[k].tipo] || ""}" style="width:5px;height:22px;border-radius:3px;flex:none"></span><span>${esc(curtoDia(C.R[k]))}</span></button>`).join("")}</div>
+  <div class="eBt"><button type="button" class="pri" data-ea="mandar">Mandar ${escSelK.size} dia${escSelK.size === 1 ? "" : "s"}</button><button type="button" data-ea="voltar1">Voltar</button></div>`);
+}
+async function escMandar() {
+  const ks = escModoC === "toda" ? C.L.filter(k => C.R[k]) : C.L.filter(k => escSelK && escSelK.has(k));
+  if (!ks.length) { alert("Marque pelo menos um dia."); return; }
+  const d = {}; ks.forEach(k => { const x = JSON.parse(JSON.stringify(dias[k] || C.R[k])); delete x.copiado; d[k] = x; });
+  const pn = (config.nome || "").trim().split(/\s+/)[0] || "Colega";
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify({v: 1, n: pn, d}))));
+  const txt = `Escala de ${pn} (${ks.length} dia${ks.length > 1 ? "s" : ""}: ${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}).\nPara ver no app Folha de Ponto: copie esta mensagem inteira e, no app, toque em Enviar › Abrir escala que recebi.\n\nFOLHA1:${b64}`;
+  escAbre(`<h3>Mandar por</h3><p class="nota">${ks.length} dia${ks.length > 1 ? "s" : ""} selecionado${ks.length > 1 ? "s" : ""} (${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}).</p>
+  <div class="g3c"><button type="button" class="cWa" data-ea="wa">WhatsApp</button><button type="button" class="cEm" data-ea="em">E-mail</button><button type="button" data-ea="cop">Copiar texto</button></div>
+  <p class="nota">O colega recebe só esses dias e escolhe se quer só ver ou copiar.</p><div class="msg" id="escMsg"></div>
+  <div class="eBt"><button type="button" data-ea="voltar1">Voltar e mudar os dias</button><button type="button" data-ea="fechar">Fechar</button></div>`);
+  $("escCorpo").dataset.txt = txt;
+}
+async function escEnviaTxt(como) {
+  const txt = $("escCorpo").dataset.txt || "", m = $("escMsg");
+  try {
+    if (como === "wa") { if (navigator.share) { try { await navigator.share({text: txt}); m.textContent = "Pronto."; return; } catch (e) { if (e && e.name === "AbortError") return; } } window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank"); return; }
+    if (como === "em") { location.href = "mailto:?subject=" + encodeURIComponent("Minha escala (app Folha de Ponto)") + "&body=" + encodeURIComponent(txt); return; }
+    await navigator.clipboard.writeText(txt); m.textContent = "Texto copiado. Agora cole na conversa.";
+  } catch (e) { m.className = "msg err"; m.textContent = "Não deu para copiar. Use o botão WhatsApp."; }
+}
+let escRec = null, escCopModo = "branco";
+function escAbrirRec() {
+  escAbre(`<h3>Abrir escala de colega</h3><p class="nota">No WhatsApp, toque e segure a mensagem do colega e escolha <b>Copiar</b>. Depois toque em <b>Colar</b> aqui.</p>
+  <textarea class="eTa" id="escTa" placeholder="A mensagem do colega aparece aqui"></textarea><div class="msg" id="escMsg"></div>
+  <div class="eBt"><button type="button" data-ea="colar">Colar</button><button type="button" class="pri" data-ea="ler">Abrir</button><button type="button" data-ea="fechar">Fechar</button></div>`);
+}
+function escLe() {
+  const t = $("escTa").value, mt = t.match(/FOLHA1:([A-Za-z0-9+/=]+)/);
+  if (!mt) { $("escMsg").className = "msg err"; $("escMsg").textContent = "Não achei a escala nessa mensagem. Copie a mensagem inteira do colega."; return; }
+  try { escRec = JSON.parse(decodeURIComponent(escape(atob(mt[1])))); } catch (e) { $("escMsg").className = "msg err"; $("escMsg").textContent = "A mensagem veio incompleta. Peça para o colega mandar de novo."; return; }
+  escRecMenu();
+}
+const recKs = () => Object.keys(escRec.d).sort();
+function escRecMenu() {
+  const ks = recKs(), dentro = ks.filter(k => C.L.includes(k));
+  escAbre(`<h3>${esc(escRec.n)} compartilhou a escala</h3><p class="nota">${ks.length} dia${ks.length > 1 ? "s" : ""}: ${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}${dentro.length < ks.length ? ` · ${ks.length - dentro.length} fora desta folha (mude o período no topo para ver)` : ""}</p>
+  <div class="eBt"><button type="button" class="sec" data-ea="ver" style="border:2px solid #1f7aff;color:light-dark(#1557b8,#9cc4ff)">Só ver e comparar com a minha</button><button type="button" class="pri" data-ea="cop1">Copiar para a minha folha</button><button type="button" data-ea="fechar">Fechar</button></div>`);
+}
+function escVer() {
+  const ks = recKs().filter(k => C.L.includes(k)); let dif = 0;
+  const rows = ks.map(k => { const a = norm(escRec.d[k]), b = C.R[k], d = sigDia(a) !== sigDia(b); if (d) dif++; return `<tr class="${d ? "dif" : ""}"><td><b>${SEM[dt(k).getDay()]} ${ddmm(k)}</b></td><td>${esc(curtoDia(a))}</td><td>${b ? esc(curtoDia(b)) : '<span style="opacity:.6">em branco</span>'}</td><td style="font-weight:800;color:${d ? "#e8590c" : "#1f9d55"}">${d ? "≠" : "="}</td></tr>`; }).join("");
+  escAbre(`<h3>Comparar escalas</h3><p class="nota"><b>${dif} dia${dif === 1 ? "" : "s"} diferente${dif === 1 ? "" : "s"}</b> de ${ks.length}. Nada muda na sua folha.</p>
+  <div class="eLs"><table class="eTb"><tr><th>Dia</th><th>${esc(escRec.n)}</th><th>Você</th><th></th></tr>${rows}</table></div>
+  <div class="eBt"><button type="button" class="pri" data-ea="cop1">Copiar para a minha folha</button><button type="button" data-ea="menu">Voltar</button></div>`);
+}
+function escCop1() {
+  const ks = recKs().filter(k => C.L.includes(k)), br = ks.filter(k => !C.R[k]), troca = ks.filter(k => C.R[k] && sigDia(norm(escRec.d[k])) !== sigDia(C.R[k]));
+  escAbre(`<h3>Tem certeza que quer copiar?</h3><p class="nota">Escolha o que copiar da escala de ${esc(escRec.n)}:</p>
+  <button type="button" class="eOp ${escCopModo === "branco" ? "on" : ""}" data-ec="branco"><i></i><span><b>Só os dias que estão em branco</b>Copia ${br.length} dia${br.length === 1 ? "" : "s"}. Os seus dias marcados ficam como estão.</span></button>
+  <button type="button" class="eOp ${escCopModo === "todos" ? "on" : ""}" data-ec="todos"><i></i><span><b>Todos os dias, trocando os meus</b>Copia ${br.length + troca.length} dia${br.length + troca.length === 1 ? "" : "s"}${troca.length ? `. Muda: ${troca.slice(0, 4).map(ddmm).join(", ")}${troca.length > 4 ? "…" : ""}` : ""}.</span></button>
+  <div class="avP" style="margin-top:6px">Confira depois: se você fez algo diferente em algum dia, ajuste na aba Dia.</div>
+  <div class="eBt"><button type="button" class="pri" data-ea="cop2">Sim, copiar</button><button type="button" data-ea="menu">Cancelar</button></div>`);
+}
+function escCop2() {
+  const ks = recKs().filter(k => C.L.includes(k)).filter(k => escCopModo === "todos" ? !C.R[k] || sigDia(norm(escRec.d[k])) !== sigDia(C.R[k]) : !C.R[k]);
+  ks.forEach(k => { const x = JSON.parse(JSON.stringify(escRec.d[k])); x.copiado = true; delete x.os; dias[k] = x; });
+  if (ks.length) { salvarPeriodo(); renderTudo(); }
+  escAbre(`<div class="okL">✓ <b>${ks.length} dia${ks.length === 1 ? "" : "s"} copiado${ks.length === 1 ? "" : "s"}</b> da escala de ${esc(escRec.n)}.</div><p class="nota">Os dias copiados aparecem na Escala com a marquinha <em class="cpTag">copiado</em> até você abrir e salvar cada um.</p>
+  <div class="eBt"><button type="button" class="pri" data-ea="verEsc">Ver minha escala</button></div>`);
+}
+$("escCorpo").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.em) { escModoC = b.dataset.em; return escPasso1(); }
+  if (b.dataset.ek) { const k = b.dataset.ek; escSelK.has(k) ? escSelK.delete(k) : escSelK.add(k); const y = $("escCorpo").querySelector(".eLs").scrollTop; escPasso2(); $("escCorpo").querySelector(".eLs").scrollTop = y; return; }
+  if (b.dataset.eq) { const L = C.L.filter(k => C.R[k]); escSelK = new Set(b.dataset.eq === "todos" ? L : b.dataset.eq === "emb" ? L.filter(k => C.R[k].tipo === "embarcado") : []); return escPasso2(); }
+  if (b.dataset.ec) { escCopModo = b.dataset.ec; return escCop1(); }
+  const a = b.dataset.ea; if (!a) return;
+  if (a === "fechar") escFecha();
+  else if (a === "cont") escModoC === "toda" ? escMandar() : escPasso2();
+  else if (a === "voltar1") escPasso1();
+  else if (a === "mandar") escMandar();
+  else if (a === "wa" || a === "em" || a === "cop") escEnviaTxt(a);
+  else if (a === "colar") { try { $("escTa").value = await navigator.clipboard.readText(); escLe(); } catch (x) { $("escMsg").className = "msg"; $("escMsg").textContent = "Toque e segure no campo e escolha Colar."; $("escTa").focus(); } }
+  else if (a === "ler") escLe();
+  else if (a === "ver") escVer();
+  else if (a === "menu") escRecMenu();
+  else if (a === "cop1") escCop1();
+  else if (a === "cop2") escCop2();
+  else if (a === "verEsc") { escFecha(); irPara("escala"); }
+});
+$("escComp").onclick = () => { if (!C.L.some(k => C.R[k])) { $("cMsg").className = "msg err"; $("cMsg").textContent = "Marque algum dia antes de compartilhar a escala."; return; } escSelK = null; escModoC = "toda"; escPasso1(); };
+$("escAbrir").onclick = escAbrirRec;
 
 /* ---------- cadeado do contracheque ---------- */
 const SENHA_1 = "a0b4555ed3e1135fb89cedd0f0452a8818ec86d9b4046b5f152bc2ef4f343d01", SENHA_2 = "d827bfb6d570aacc27ae96ae15b3977f43b4ea7900a249706d9e131bf74733f5";
@@ -2259,10 +2498,14 @@ $("iProx").onclick = () => {
   const n = $("iNome").value.trim().replace(/\s+/g, " ");
   $("iNome").blur();
   if (n.split(" ").length < 2 && !(config.nome && !n)) { if (config.nome && n === "") { } else { $("iErr").textContent = "Digite o nome completo (nome e sobrenome)."; $("iErr").scrollIntoView({block: "center"}); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} return; } }
+  const em = $("iEmail").value.trim(), tl = $("iTel").value.trim();
+  if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { $("iErr").textContent = "Confira o e-mail."; $("iErr").scrollIntoView({block: "center"}); return; }
+  if (!em && !config.email) { $("iErr").textContent = "Coloque o seu e-mail: é para onde vai a cópia da folha."; $("iErr").scrollIntoView({block: "center"}); return; }
+  if (em) config.email = em; if (tl) config.tel = tl;
   if (n) config.nome = n; gravar("config", config); $("intro").classList.remove("on"); renderTudo(); desdeUso();
   let tv = ""; try { tv = localStorage.getItem("folha3:tut") || ""; } catch (e) {} if (!tv) setTimeout(tutAbre, 400);
 };
-$("aIntro").onclick = () => { $("ovA").classList.remove("on"); $("iNome").value = config.nome || ""; introAbre(); };
+$("aIntro").onclick = () => { $("ovA").classList.remove("on"); $("iNome").value = config.nome || ""; $("iEmail").value = config.email || ""; $("iTel").value = config.tel || ""; introAbre(); };
 $("iVolt").onclick = () => { if (iPos) introVai(iPos - 1, true); };
 $("iPular").onclick = () => introVai(iSls().length - 1);
 $("iNome").oninput = () => { $("iErr").textContent = ""; };
@@ -2421,7 +2664,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.0", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.2", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -2725,7 +2968,7 @@ function setAdi(v) { adiOn = v; [...$("aAdiOn").children].forEach(b => b.classLi
 const ccf = () => Object.assign({}, CC0, config.cc || {});
 const numBR = v => { const n = parseFloat(String(v).trim().replace(/\./g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
 const txtBR = n => n ? String(Math.round(n * 100) / 100).replace(".", ",") : "0";
-function abrirAjustes(boas) { try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aSal").value = config.salario ? String(config.salario).replace(".", ",") : "";
+function abrirAjustes(boas) { try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aEmail").value = config.email || ""; $("aTel").value = config.tel || ""; $("aSal").value = config.salario ? String(config.salario).replace(".", ",") : "";
   const c = ccf(); [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => $(i).value = txtBR(c[k])); $("aDob").value = c.dob ? txtBR(c.dob) : ""; $("aDob").placeholder = "automático: " + txtBR((+config.salario || 0) / 220 * 6); setAdi(c.adiOn === 0 ? 0 : 1); $("aMsg").textContent = ""; mostraBase(); $("ovA").classList.add("on"); }
 $("btAj").onclick = () => abrirAjustes(false);
 $("aAdiOn").onclick = e => { const b = e.target.closest("button"); if (b) setAdi(+b.dataset.v); };
@@ -2733,6 +2976,8 @@ $("aFechar").onclick = () => $("ovA").classList.remove("on");
 $("aSalvar").onclick = () => {
   const nome = $("aNome").value.trim(), sal = parseFloat($("aSal").value.replace(/\./g, "").replace(",", "."));
   if (!nome) { $("aMsg").className = "msg err"; $("aMsg").textContent = "Coloque o nome completo."; return; }
+  const em = $("aEmail").value.trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { $("aMsg").className = "msg err"; $("aMsg").textContent = "Confira o e-mail."; return; }
+  config.email = em; config.tel = $("aTel").value.trim();
   config.nome = nome; config.salario = isNaN(sal) ? 0 : sal;
   config.cc = {}; [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => config.cc[k] = numBR($(i).value)); config.cc.adiOn = adiOn; config.cc.dob = $("aDob").value.trim() ? numBR($("aDob").value) : 0;
   gravar("config", config); renderTudo(); $("ovA").classList.remove("on");
@@ -2785,6 +3030,7 @@ document.addEventListener("click", () => { if (!$("climas").hidden) { $("climas"
 desenhaCena(); setInterval(() => { if (clima === "auto") desenhaCena(); }, 10 * 60 * 1000);
 
 /* ---------- navegação ---------- */
+try { document.getElementById("navDiaN").textContent = new Date().getDate(); } catch (e) {}
 function irPara(t) {
   document.querySelectorAll(".tab").forEach(s => s.classList.toggle("on", s.id === "t-" + t));
   document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
@@ -2838,7 +3084,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:#1769d2;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><span style="flex:1" id="novaVerT">Nova versão disponível</span><button type="button" id="novaVerB" style="background:#fff;color:#1769d2;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.0";
+  var APP_VER="1.0.2";
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     esconde('.nav button[data-tab="horas"]',!r.horas); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque); esconde('#aCCbox',!r.contracheque);}

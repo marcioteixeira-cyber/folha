@@ -1,5 +1,7 @@
 {
- "versao": "1.0.0",
+ "versao": "1.0.2",
+ "rh": "marcioprojetosapk@gmail.com",
+ "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
   "horas": false,
   "espelho": false,
