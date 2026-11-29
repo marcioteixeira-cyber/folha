@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<head><script>
+(function(){ var lista=[];
+  function mostra(t){ try{ lista.push(t); var b=document.getElementById("errBar");
+    if(!b){ b=document.createElement("div"); b.id="errBar"; b.style.cssText="position:fixed;left:8px;right:8px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:99999;background:#b3261e;color:#fff;border-radius:12px;padding:10px 12px;font:13px/1.35 system-ui;box-shadow:0 6px 20px rgba(0,0,0,.35);max-height:40vh;overflow:auto";
+      b.onclick=function(){ try{ navigator.clipboard.writeText(lista.join(" | ")); }catch(e){} b.remove(); };
+      (document.body||document.documentElement).appendChild(b); }
+    b.innerHTML="<b>Erro no app</b> (toque para copiar e fechar)<br>"+lista.slice(-3).map(function(x){return String(x).replace(/</g,"&lt;")}).join("<br>");
+  }catch(e){} }
+  window.addEventListener("error",function(e){ mostra((e.message||"erro")+" @"+(e.lineno||"?")+":"+(e.colno||"?")); });
+  window.addEventListener("unhandledrejection",function(e){ var r=e.reason; mostra("promessa: "+(r&&(r.message||r))+""); });
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Folha de Ponto</title>
@@ -972,6 +983,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.19</b> · Mostra o erro na tela se algo der errado.</li>
 <li><b>Versão 1.0.18</b> · Lista de unidades atualizada pela planilha de controle.</li>
 <li><b>Versão 1.0.17</b> · Confirmar envio antes de mandar ao RH. Escala no WhatsApp chega legível, com link para abrir no app.</li>
 <li><b>Versão 1.0.15</b> · Aviso de folha entregue chega mesmo com o app fechado.</li>
@@ -2832,7 +2844,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.18", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.19", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3251,7 +3263,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.18"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.19"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque);}
