@@ -1,7 +1,7 @@
 {
- "versao": "1.0.19",
- "nota": "Corre\u00e7\u00e3o: se algo der errado, o app mostra o erro na tela.",
- "rh": "marcioprojetosapk@gmail.com",
+ "versao": "1.0.20",
+ "nota": "App liberado para todos. A folha vai direto para o RH da Tecnofink.",
+ "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
   "horas": false,
