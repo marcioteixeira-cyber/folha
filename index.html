@@ -347,7 +347,7 @@ label.ajB{border:1px solid var(--line);background:var(--card)}
 .nav button svg{width:28px!important;height:28px!important}
 .nav button.on{background:var(--nb)!important;color:var(--nc)!important;font-weight:800!important}
 .nav button.on::before,.nav button.on::after{display:none!important}
-html{--navB:max(6px,calc(env(safe-area-inset-bottom) - 16px))}
+html{--navB:max(4px,calc(env(safe-area-inset-bottom) - 30px))}
 body{padding-bottom:calc(88px + var(--navB))!important}
 #t-dia .salvaBar{bottom:calc(80px + var(--navB))!important}
 
@@ -699,6 +699,14 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 /* ajustes Folha: céu do clima e aba Dia */
 .chips[hidden],.lk[hidden]{display:none!important}
 .repRow{display:flex;gap:8px;align-items:flex-end;margin:4px 0 6px}.repRow>div{flex:1}.repRow label.f{margin-top:4px}.repRow button{flex:none;min-height:48px}
+
+@media (max-width:360px){
+ .g3c{gap:6px}.g3c button{font-size:13px;padding:0 4px;min-width:0;overflow-wrap:anywhere}
+ .somG button,#aFunc button{min-width:0;overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+ .somG b{font-size:14px}
+ header h1,.top h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ body{overflow-x:hidden}
+}
 </style>
 </head>
 <body>
@@ -748,7 +756,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
     <div class="info" id="escolhaTipo" hidden style="display:none!important">Escolha acima o tipo do dia.</div>
     <div id="campos">
     <div class="card" id="chamBox" style="margin-bottom:10px">
-      <label style="display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600"><input type="checkbox" id="chamado" style="width:22px;height:22px"> Fui chamado neste dia</label>
+      <label style="display:flex;gap:12px;align-items:center;min-height:52px;font-weight:600;font-size:17px;cursor:pointer"><input type="checkbox" id="chamado" style="width:30px;height:30px;flex:none;accent-color:var(--ac,#1a73e8)"> Fui chamado neste dia</label>
       <div id="fezBox"><label class="f" for="fez">O que fez</label><input type="text" id="fez" autocomplete="off" placeholder="Treinamento em casa no PC">
       <div class="chips" id="fezChips"><button type="button" data-fez="Treinamento em casa no PC">Treinamento em casa no PC</button><button type="button" data-fez="Reunião pré embarque">Reunião pré embarque</button><button type="button" data-fez="Base">Base</button><button type="button" data-fez="Viagem">Viagem</button></div>
       <p class="nota">Dia de folga: todas as horas deste dia contam como extra.</p></div>
@@ -947,6 +955,9 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.7</b> · Correções: resumo do dia, dia de dobra explicado, caixinha Fui chamado maior, telas pequenas e envio mais seguro.</li>
+<li><b>Versão 1.0.6</b> · Rodapé encostado no fim da tela.</li>
+<li><b>Versão 1.0.5</b> · Aviso de atualização em laranja, mais fácil de ver.</li>
 <li><b>Versão 1.0.4</b> · Ao terminar o último dia, aparece o botão Enviar para o RH. Bolinhas redondas.</li>
 <li><b>Versão 1.0.3</b> · Rodapé mais baixo no iPhone.</li>
 <li><b>Versão 1.0.2</b> · Enviar ao RH direto pelo app, compartilhar com colega, ver e copiar a escala do colega, e-mail e telefone no início.</li>
@@ -1854,6 +1865,7 @@ function atualizaDia() {
   } else di.hidden = true;
   let t = "";
   if (i.tot) t = `<b>${fmtH(i.tot)}</b> ${i.sobre ? "de sobreaviso" : "trabalhadas"}${i.extra ? ` · <b>${fmtH(i.extra)} extra ${i.comAd ? "com" : "sem"} adicional</b>` : ""}${i.semDebito ? " (dia de folga: tudo é extra)" : ""}`;
+  if (i.dobra) t += `<br><b>Dia de dobra</b> (${i.bordo}º dia a bordo): ${i.tot ? `as ${fmtH(i.tot)} são pagas como dobra` : "as horas trabalhadas são pagas como dobra"}.`;
   if (i.viagem) t += `${t ? "<br>" : ""}Viagem: <b>${fmtH(i.viagem)}</b>${i.vExtra ? ` · <b>${fmtH(i.vExtra)} extra</b>` : " (horário normal)"}`;
   if (i.not) t += `${t ? "<br>" : ""}Noturno (22h–5h): <b>${fmtH(i.not)}</b>`;
   if (!t && FIXO[tipoEd]) t = "Sem serviço: os horários ficam em branco na folha.";
@@ -1873,7 +1885,7 @@ function preencher(x) {
   $("ivembarque").dataset.f = $("ivdesembarque").dataset.f = "";
   const ts = x.turnos && x.turnos.length ? x.turnos : [{}];
   nTurnos = ts.length; $("turnos").innerHTML = ts.map(turnoHTML).join("");
-  setTipo(vazio ? null : (x.tipo || "folga")); relInit();
+  tipoEd = null; tiposAbertos = false; setTipo(vazio ? null : (x.tipo || "folga")); relInit(); atualizaDia();
 }
 function setTipo(t) { if (t && t === tipoEd && !tiposAbertos) { tiposAbertos = true; mostra(); return; } if (t && t === tipoEd) t = null; tiposAbertos = false; tipoEd = t; [...$("tipos").children].forEach(b => b.classList.toggle("on", b.dataset.t === t)); chipsUni("chips", t); mostra(); atualizaDia(); }
 function abrirDia(k) {
@@ -1971,7 +1983,7 @@ function renderBordo(i, c) {
   if (!i || !i.bordo) { el.hidden = true; return; }
   el.hidden = false; el.classList.toggle("dob", !!i.dobra);
   const sl = Math.min(100, i.bordo / ESCALA * 100), rDob = ccf().dob || (+config.salario || 0) / 220 * 6;
-  if (i.dobra) el.innerHTML = `<b>${i.bordo}º dia a bordo · ${i.bordo - ESCALA}º dia de dobra</b><br>Todas as horas trabalhadas hoje valem ${brl(rDob)}. A dobra continua até você desembarcar.<div class="bmeter"><i style="width:100%"></i></div>`;
+  if (i.dobra) el.innerHTML = `<b>${i.bordo}º dia a bordo · ${i.bordo - ESCALA}º dia de dobra</b><br>${rDob ? `Todas as horas trabalhadas hoje valem ${brl(rDob)}.` : "Todas as horas trabalhadas hoje contam como dobra."} A dobra continua até você desembarcar.<div class="bmeter"><i style="width:100%"></i></div>`;
   else if (i.bordo === ESCALA + 1) el.innerHTML = `<b>${i.bordo}º dia · dia do desembarque</b><br>Fim da escala de ${ESCALA} dias. Se não desembarcar hoje, vira dobra.<div class="bmeter"><i style="width:100%"></i></div>`;
   else { const falta = ESCALA + 1 - i.bordo, prev = new Date(dt(diaSel)); prev.setDate(prev.getDate() + falta);
     el.innerHTML = `<b>Dia ${i.bordo} de ${ESCALA} a bordo</b><br>Faltam ${falta} dia(s) para descer · desembarque previsto: ${SEM[prev.getDay()]} ${dd(prev.getDate())}/${dd(prev.getMonth() + 1)}<div class="bmeter"><i style="width:${sl}%"></i></div>`; }
@@ -2297,7 +2309,7 @@ async function notifica(txt) {
   try { mostraAvisoSimples && mostraAvisoSimples(txt); } catch (e) {}
 }
 async function postScript(dados) {
-  const r = await fetch(scriptURL(), {method: "POST", body: JSON.stringify(dados)});
+  const r = await fetch(scriptURL(), {method: "POST", body: JSON.stringify(Object.assign({chave: "FP7-tecnofink-2026"}, dados))});
   const j = await r.json(); if (!j.ok) throw new Error(j.erro || "falhou"); return j;
 }
 async function enviaRH(pend) {
@@ -2687,7 +2699,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.4", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.7", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3104,10 +3116,10 @@ const talvezBoas = () => { if (!config.nome && !boasMostrada) { boasMostrada = t
 setTimeout(talvezBoas, 11000);
 }
 </script>
-<div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:#1769d2;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><span style="flex:1" id="novaVerT">Nova versão disponível</span><button type="button" id="novaVerB" style="background:#fff;color:#1769d2;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
+<div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1" id="novaVerT">Nova versão disponível</span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.4";
+  var APP_VER="1.0.7";
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     esconde('.nav button[data-tab="horas"]',!r.horas); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque); esconde('#aCCbox',!r.contracheque);}
