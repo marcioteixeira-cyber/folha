@@ -342,13 +342,14 @@ label.ajB{border:1px solid var(--line);background:var(--card)}
 .eBt{display:grid;gap:8px;margin-top:12px}.eBt button{min-height:50px;border-radius:14px;font-weight:800}
 .eTa{width:100%;min-height:90px;font:inherit;font-size:14px;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--card);color:inherit}
 /* rodapé flutuante v2 */
-.nav,html[data-pal] .nav{position:fixed!important;left:50%!important;right:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(520px,calc(100% - 24px))!important;display:flex!important;gap:6px;padding:6px!important;border-radius:22px!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:0 10px 28px rgba(10,40,80,.18)!important;backdrop-filter:none}
+.nav,html[data-pal] .nav{position:fixed!important;left:50%!important;right:auto!important;bottom:var(--navB)!important;transform:translateX(-50%)!important;width:min(520px,calc(100% - 24px))!important;display:flex!important;gap:6px;padding:6px!important;border-radius:22px!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:0 10px 28px rgba(10,40,80,.18)!important;backdrop-filter:none}
 .nav button{flex:1;min-height:60px!important;border-radius:16px!important;font-size:12.5px!important;font-weight:600!important;color:light-dark(#5b6f88,#a9c0dc)!important;gap:3px!important;padding:4px 0!important}
 .nav button svg{width:28px!important;height:28px!important}
 .nav button.on{background:var(--nb)!important;color:var(--nc)!important;font-weight:800!important}
 .nav button.on::before,.nav button.on::after{display:none!important}
-body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
-#t-dia .salvaBar{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+html{--navB:max(6px,calc(env(safe-area-inset-bottom) - 16px))}
+body{padding-bottom:calc(88px + var(--navB))!important}
+#t-dia .salvaBar{bottom:calc(80px + var(--navB))!important}
 
 .asoBox{display:none!important}
 .fRow{display:flex;gap:8px;align-items:stretch}.fRow .fdx,.fRow .fIn{flex:1;min-width:0}
@@ -408,7 +409,11 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 .tipos button.on,.chips button.on,.pals button.on,.fontes button.on,.pres button.on,.somG button.on,#iFmtTabs button.on,.selRow,.vSel button.on{position:relative;overflow:visible}
 .tipos button.on::after,.chips button.on::after,.pals button.on::after,.fontes button.on::after,.pres button.on::after,.somG button.on::after,#iFmtTabs button.on::after,.selRow::after,.vSel button.on::after{content:"✓";position:absolute;top:-8px;right:-8px;width:21px;height:21px;border-radius:50%;background:#2f7df0;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 2.5px var(--card);z-index:2;font-family:system-ui}
 .vSel button.on small::after{content:none!important}
-#aFmtBt[hidden],label.f[hidden]{display:none!important}.ajActs{z-index:5}.salvaBar{z-index:5!important}
+#aFmtBt[hidden],label.f[hidden]{display:none!important}
+.eR .ck{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-height:26px!important;aspect-ratio:1/1;box-sizing:border-box;padding:0!important;line-height:1!important;flex:0 0 26px!important;align-self:center}
+.eOp i{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-height:22px!important;aspect-ratio:1/1;box-sizing:border-box;flex:0 0 22px!important;align-self:center}
+.tipos button.on::after,.chips button.on::after,.pals button.on::after,.fontes button.on::after,.pres button.on::after,.somG button.on::after,#iFmtTabs button.on::after,.selRow::after,.vSel button.on::after,.fnBox button.on::after,.fdx.ok::after,.rel2 .q4 .ok::after{aspect-ratio:1/1;box-sizing:border-box;padding:0!important;line-height:1!important;min-height:0!important;min-width:0!important;font-family:system-ui,sans-serif!important}
+.strip .sd i{aspect-ratio:1/1;flex:0 0 8px}.ajActs{z-index:5}.salvaBar{z-index:5!important}
 .tipos,.chips,.pals,.fontes,.pres{padding-top:6px;padding-right:6px}
 .lst .st{width:6px!important;height:30px!important}
 .lst button{border-radius:12px}
@@ -454,7 +459,7 @@ body.naDia .dnav{position:sticky;top:0;z-index:4;background:var(--bg);padding:ma
 .alvo{outline:2px solid #2f7df0;outline-offset:6px;border-radius:16px;background:light-dark(rgba(47,125,240,.07),rgba(47,125,240,.12));box-shadow:0 0 0 6px light-dark(rgba(47,125,240,.07),rgba(47,125,240,.12))}
 .alvo button:not(.lk):not(.on){background:light-dark(#eaf2ff,#173763)!important;border-color:#2f7df0!important;color:light-dark(#1557b8,#cfe2ff)!important}
 #t-dia{padding-bottom:40px}
-#t-dia .salvaBar{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+
 .passos{display:flex;align-items:center;gap:6px;justify-content:center;margin:2px 0 10px;font-size:13.5px;font-weight:650;color:var(--mut)}
 .passos span{padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap}
 .passos span.ok{color:#3aa655;border-color:#3aa65566}
@@ -885,6 +890,11 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 
 <!-- ajustes / boas-vindas -->
 <div class="whOv" id="whOv"><div class="whSh"><div class="whT"><span id="whTi"></span><button type="button" id="whOk">OK</button></div><div class="whW"><div class="wh" id="wh"></div><div class="whBar"></div></div><div class="whDg" id="whDg"><input type="text" id="whIn" autocomplete="off" placeholder="Não está na lista? Digite aqui"><button type="button" id="whUse">Usar</button></div></div></div>
+<div class="ov" id="ovCompleta"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px;text-align:center">
+  <div style="width:64px;height:64px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:900;margin:4px auto 10px">✓</div>
+  <h3 style="margin:0 0 4px;font-size:21px">Folha completa!</h3><p class="nota" id="compTxt" style="margin:0 0 14px"></p>
+  <div class="eBt"><button type="button" class="pri" id="compEnviar">Enviar para o RH</button><button type="button" id="compConf">Conferir antes</button><button type="button" id="compDepois">Depois</button></div>
+</div></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
   <h2 id="aTit">Ajustes</h2>
@@ -937,6 +947,8 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.4</b> · Ao terminar o último dia, aparece o botão Enviar para o RH. Bolinhas redondas.</li>
+<li><b>Versão 1.0.3</b> · Rodapé mais baixo no iPhone.</li>
 <li><b>Versão 1.0.2</b> · Enviar ao RH direto pelo app, compartilhar com colega, ver e copiar a escala do colega, e-mail e telefone no início.</li>
 <li><b>Versão 1.0.1</b> · Rodapé novo, com o dia de hoje no ícone.</li>
 <li><b>Versão 1.0.0</b> · Primeira versão para a equipe.</li>
@@ -1876,6 +1888,7 @@ function abrirDia(k) {
   irPara("dia");
 }
 function salvarDia() {
+  const faltavaAntes = C.L.some(k => !C.R[k]);
   if (!tipoEd) { $("dMsg").textContent = "Escolha primeiro o tipo do dia (ex.: Folga espontânea)."; return; }
   const r = recEditor();
   const us = String(r.unidade || "").split("/").map(s => s.trim()).filter(s => s && !s.includes(" X "));
@@ -1890,11 +1903,12 @@ function salvarDia() {
   const ate = $("repetir").value;
   if (ate) C.L.filter(q => q > diaSel && q <= ate).forEach(q => { const c = JSON.parse(JSON.stringify(r)); c.trIda = ""; c.embarque = []; c.trVolta = ""; c.desembarque = []; c.local = descricao(c); dias[q] = c; mexidos.add(q); });
   const pr = salvarPeriodo(); renderTudo();
+  if (faltavaAntes && !C.L.some(k => !C.R[k])) { preenchendo = false; setTimeout(folhaCompletaAviso, 600); }
   $("dMsg").textContent = "Salvando…";
   pr.then(res => { $("dMsg").textContent = (ate ? `Dia salvo até ${ddmm(ate)}. ` : "Dia salvo. ") + ondeSalvou(res); });
   if (preenchendo) { const nx = proxVazio();
     if (nx) setTimeout(() => { abrirDia(nx); $("dMsg").textContent = `Dia salvo. Agora o próximo em branco: ${ddmm(nx)}.`; }, 700);
-    else { preenchendo = false; setTimeout(() => { irPara("enviar"); $("gMsg").className = "msg"; $("gMsg").textContent = "Tudo preenchido! Confira a folha e envie."; $("verFolha").click(); }, 700); } }
+    else { preenchendo = false; } }
 }
 function osDaUni() {
   const m = config.os || {}, us = $("uni").value.split("/").map(s => s.trim()).filter(Boolean);
@@ -2439,6 +2453,15 @@ $("escCorpo").addEventListener("click", async e => {
 });
 $("escComp").onclick = () => { if (!C.L.some(k => C.R[k])) { $("cMsg").className = "msg err"; $("cMsg").textContent = "Marque algum dia antes de compartilhar a escala."; return; } escSelK = null; escModoC = "toda"; escPasso1(); };
 $("escAbrir").onclick = escAbrirRec;
+function folhaCompletaAviso() {
+  if (!C.L.length || C.L.some(k => !C.R[k])) return;
+  const e = envGet()[chave()]; if (e && e.status !== "voltou" && e.status !== "fila") return;
+  $("compTxt").textContent = `${C.L.length} de ${C.L.length} dias marcados (${perTxtCurto()}). Quer enviar agora?`;
+  $("ovCompleta").classList.add("on");
+}
+$("compEnviar").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); };
+$("compConf").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("verFolha").click(), 250); };
+$("compDepois").onclick = () => $("ovCompleta").classList.remove("on");
 
 /* ---------- cadeado do contracheque ---------- */
 const SENHA_1 = "a0b4555ed3e1135fb89cedd0f0452a8818ec86d9b4046b5f152bc2ef4f343d01", SENHA_2 = "d827bfb6d570aacc27ae96ae15b3977f43b4ea7900a249706d9e131bf74733f5";
@@ -2664,7 +2687,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.2", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.4", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3084,7 +3107,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:#1769d2;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><span style="flex:1" id="novaVerT">Nova versão disponível</span><button type="button" id="novaVerB" style="background:#fff;color:#1769d2;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.2";
+  var APP_VER="1.0.4";
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     esconde('.nav button[data-tab="horas"]',!r.horas); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque); esconde('#aCCbox',!r.contracheque);}
