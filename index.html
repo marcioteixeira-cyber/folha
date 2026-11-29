@@ -707,6 +707,10 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
  header h1,.top h1{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  body{overflow-x:hidden}
 }
+
+.hcLock{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:16px;border:2px dashed light-dark(#9db8e8,#3b5b8f)!important;background:var(--card,transparent);color:var(--ac,#1f7aff);margin-bottom:10px}
+.hcLock b{color:var(--tx,inherit);font-size:15px}.hcLock small{opacity:.75;font-size:12px;color:var(--tx,inherit)}.hcLock .hcTx{color:#d93025;opacity:1;font-weight:700}
+.hcCard{border:2px solid var(--ac,#1f7aff)!important;margin-bottom:10px}.hcTop{display:flex;justify-content:space-between;align-items:center}.hcTop .lk{font-size:13px}
 </style>
 </head>
 <body>
@@ -816,6 +820,8 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 
   <section class="tab" id="t-horas">
     <h2>Horas</h2>
+    <button type="button" class="card hcLock" id="hcLock"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Salário e valores</b><small>Toque para abrir com a senha</small><small class="hcTx" id="hcTx"></small></button>
+    <div id="hcSlot"></div>
     <div class="st" id="hSt"></div>
     <div class="card banco" id="banco" style="margin-top:10px"></div>
     <div class="card" style="margin-top:10px"><b>Horas por dia</b><div class="bars" id="bars"></div><div class="bl"><span id="lg1"></span><span>amarelo = hora extra</span><span id="lg2"></span></div></div>
@@ -915,23 +921,25 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <label class="f" for="aTel">Seu telefone com DDD</label><input type="tel" id="aTel" autocomplete="tel" inputmode="tel">
   <label class="f">Modelo da folha</label><div class="nota" id="aArqTxt"></div>
   <details class="ajd"><summary>Usar outro arquivo (só se a empresa mudar o modelo)</summary><input type="file" id="aArq" accept=".xlsx"><button type="button" class="lk" id="aBaseVolta" hidden>Voltar a usar o modelo do app</button></details>
-  <div id="aCCbox"><label class="f" for="aSal">Salário base (R$)</label><input type="text" id="aSal" inputmode="decimal" placeholder="4.227,60">
-  <details class="ajd"><summary>Contracheque: percentuais e descontos</summary>
+  <div id="aCCbox" class="card hcCard"><div class="hcTop"><b>Salário e valores</b><button type="button" class="lk" id="hcTranca">Trancar</button></div>
+  <label class="f" for="aSal">Salário da carteira (R$)</label><input type="text" id="aSal" inputmode="decimal" placeholder="4.227,60">
+  <label class="f">Pega adiantamento?</label>
+  <div class="tipos" id="aAdiOn" style="margin:0"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
+  <div id="aAdiBox"><label class="f" for="aAdi">Adiantamento (% do salário)</label><input type="text" id="aAdi" inputmode="decimal"></div>
+  <details class="ajd"><summary>Mais descontos e percentuais</summary>
     <p class="nota">Copie do seu contracheque. Deixe 0 no que você não tem.</p>
     <div class="aj2">
       <div><label class="f" for="aQui">Quinquênio (%)</label><input type="text" id="aQui" inputmode="decimal"></div>
       <div><label class="f" for="aPer">Periculosidade (%)</label><input type="text" id="aPer" inputmode="decimal"></div>
       <div><label class="f" for="aCon">Confinamento (%)</label><input type="text" id="aCon" inputmode="decimal"></div>
-      <div style="grid-column:1/-1"><label class="f">Recebe adiantamento?</label>
-        <div class="tipos" id="aAdiOn" style="margin:0"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div></div>
-      <div id="aAdiBox"><label class="f" for="aAdi">Adiantamento (% do salário)</label><input type="text" id="aAdi" inputmode="decimal"></div>
       <div><label class="f" for="aPen">Pensão (%)</label><input type="text" id="aPen" inputmode="decimal"></div>
       <div><label class="f" for="aDep">Dependentes no IR</label><input type="text" id="aDep" inputmode="numeric"></div>
-      <div><label class="f" for="aOut">Outros descontos fixos (R$)</label><input type="text" id="aOut" inputmode="decimal"></div>
+      <div><label class="f" for="aOut">Plano de saúde e outros (R$)</label><input type="text" id="aOut" inputmode="decimal"></div>
       <div><label class="f" for="aDob">Hora da dobra (R$)</label><input type="text" id="aDob" inputmode="decimal" placeholder="automático"></div>
     </div>
-    <p class="nota">Outros descontos: plano médico, odontológico, seguro de vida etc., somados.</p>
+    <p class="nota">Plano médico, odontológico, seguro de vida etc., somados.</p>
   </details>
+  <button type="button" class="pri" id="hcSalvar" style="width:100%;margin-top:12px">Salvar valores</button><div class="msg" id="hcMsg"></div>
   </div></section>
   <section class="ajS"><h3 class="ajH">Aparência</h3>
   <label class="f">Cores</label><div class="pals" id="aPal"><button type="button" data-v="oceano"><i style="background:linear-gradient(135deg,#0b5cff,#19b5ff)"></i>Oceano</button><button type="button" data-v="offshore"><i style="background:linear-gradient(135deg,#062a4d,#00b4d8)"></i>Offshore</button><button type="button" data-v="sol"><i style="background:linear-gradient(135deg,#ff5f6d,#ff9a3d)"></i>Pôr do sol</button><button type="button" data-v="menta"><i style="background:linear-gradient(135deg,#0a8f73,#3fd0e0)"></i>Menta</button></div>
@@ -955,6 +963,8 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.11</b> · Aviso de e-mail entregue chega uma vez só.</li>
+<li><b>Versão 1.0.10</b> · Salário e adiantamento no topo da aba Horas, protegidos pela senha.</li>
 <li><b>Versão 1.0.9</b> · Feriados do RJ (Carnaval, São Jorge, Corpus Christi) e de Itaboraí (22/05).</li>
 <li><b>Versão 1.0.8</b> · Teste do aviso laranja de atualização.</li>
 <li><b>Versão 1.0.7</b> · Correções: resumo do dia, dia de dobra explicado, caixinha Fui chamado maior, telas pequenas e envio mais seguro.</li>
@@ -2306,8 +2316,9 @@ function renderRhStatus() {
   else if (e.status === "fila") el.textContent = "Sem internet. Vou enviar assim que conectar.";
   else el.innerHTML = `<div class="rhOk">✓ Seu e-mail foi enviado com sucesso em ${dq}.</div><div class="nota" style="margin-top:6px">Daqui a uns minutos confirmamos a entrega.</div>`;
 }
-async function notifica(txt) {
-  try { if (window.Notification && Notification.permission === "granted" && navigator.serviceWorker) { const r = await navigator.serviceWorker.getRegistration(); if (r) { r.showNotification("Folha de Ponto", {body: txt, icon: "icon-192.png", badge: "icon-192.png"}); return; } } } catch (e) {}
+async function notifica(txt, tag) {
+  if (tag) { let ja = []; try { ja = JSON.parse(localStorage.getItem("folha3:notifJa") || "[]"); } catch (e) {} if (ja.includes(tag)) return; ja.push(tag); try { localStorage.setItem("folha3:notifJa", JSON.stringify(ja.slice(-30))); } catch (e) {} }
+  try { if (window.Notification && Notification.permission === "granted" && navigator.serviceWorker) { const r = await navigator.serviceWorker.getRegistration(); if (r) { r.showNotification("Folha de Ponto", {body: txt, icon: "icon-192.png", badge: "icon-192.png", tag: tag || "folha", renotify: false}); return; } } } catch (e) {}
   try { mostraAvisoSimples && mostraAvisoSimples(txt); } catch (e) {}
 }
 async function postScript(dados) {
@@ -2339,16 +2350,22 @@ $("rhEnviar").onclick = async () => {
   } catch (e) { m.className = "msg err"; m.textContent = "Não deu certo: " + (e && e.message || e) + ". Tente de novo."; }
   finally { $("rhEnviar").disabled = false; }
 };
+let chkRodando = false;
 async function checaEntrega() {
-  if (!scriptURL()) return; const o = envGet(); let mud = false;
+  if (!scriptURL() || chkRodando) return; chkRodando = true;
+  try { await checaEntrega2(); } finally { chkRodando = false; }
+}
+async function checaEntrega2() {
+  const o = envGet(); let mud = false;
   for (const [k, e] of Object.entries(o)) {
     if (e.status !== "enviado" || !e.id) continue;
     try { const r = await fetch(scriptURL() + "?acao=status&id=" + encodeURIComponent(e.id)); const j = await r.json();
-      if (j.status === "entregue" || j.status === "voltou") { e.status = j.status; mud = true; notifica(j.status === "entregue" ? "Seu e-mail foi entregue com sucesso ao RH ✓" : "Seu e-mail não chegou ao RH. Abra o app e envie de novo."); } } catch (x) {}
+      if (j.status === "entregue" || j.status === "voltou") { e.status = j.status; mud = true; notifica(j.status === "entregue" ? "Seu e-mail foi entregue com sucesso ao RH ✓" : "Seu e-mail não chegou ao RH. Abra o app e envie de novo.", "env-" + e.id + "-" + j.status); } } catch (x) {}
   }
   if (mud) { envSet(o); renderRhStatus(); }
 }
-function tentaFila() { let p = null; try { p = JSON.parse(localStorage.getItem("folha3:envFila") || "null"); } catch (e) {} if (p && navigator.onLine && scriptURL()) enviaRH(p).catch(() => {}); }
+let filaRodando = false;
+function tentaFila() { if (filaRodando) return; let p = null; try { p = JSON.parse(localStorage.getItem("folha3:envFila") || "null"); } catch (e) {} if (p && navigator.onLine && scriptURL()) { filaRodando = true; enviaRH(p).catch(() => {}).finally(() => { filaRodando = false; }); } }
 window.addEventListener("online", tentaFila);
 setTimeout(() => { tentaFila(); checaEntrega(); }, 6000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { checaEntrega(); tentaFila(); } });
@@ -2488,16 +2505,22 @@ async function hashSenha(v) {
 const normPal = v => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "").toLowerCase();
 function aplicaCadeado() {
   const ab = ccAberto(); $("verEsp").style.display = ab ? "" : "none";
-  $("ccLock").parentNode.style.display = ab ? "none" : ""; $("ccCard").style.display = ab ? "" : "none"; $("aCCbox").style.display = ab ? "" : "none";
+  $("ccLock").parentNode.style.display = ab ? "none" : ""; $("ccCard").style.display = ab ? "" : "none"; $("aCCbox").style.display = ab ? "" : "none"; $("hcLock").style.display = ab ? "none" : ""; if (ab) try { preencheValores(); } catch (e) {} try { window.aplicaFlags && window.aplicaFlags(); } catch (e) {}
 }
-function abreCadeado() { try { localStorage.setItem("folha3:ccAberto", "1"); localStorage.removeItem("folha3:ccErros"); } catch (e) {} $("ccLockTx").textContent = ""; aplicaCadeado(); renderTudo(); $("ovA").classList.remove("on"); irPara("horas"); setTimeout(() => $("verEsp").scrollIntoView({block: "start", behavior: "smooth"}), 200); }
+function abreCadeado() { try { localStorage.setItem("folha3:ccAberto", "1"); localStorage.removeItem("folha3:ccErros"); } catch (e) {} $("ccLockTx").textContent = ""; $("hcTx").textContent = ""; aplicaCadeado(); renderTudo(); preencheValores(); $("ovA").classList.remove("on"); irPara("horas"); setTimeout(() => $("aCCbox").scrollIntoView({block: "start", behavior: "smooth"}), 200); }
 function erroCad() {
   let n = 0, ate = 0; try { const x = JSON.parse(localStorage.getItem("folha3:ccErros") || "{}"); n = (x.n || 0) + 1; } catch (e) {}
   if (n >= 3) { ate = Date.now() + 30000; n = 0; }
   try { localStorage.setItem("folha3:ccErros", JSON.stringify({n, ate})); } catch (e) {}
-  $("ccLockTx").textContent = ate ? "Aguarde 30 segundos." : "Senha incorreta.";
+  $("ccLockTx").textContent = $("hcTx").textContent = ate ? "Aguarde 30 segundos." : "Senha incorreta.";
 }
 function bloqueado() { try { const x = JSON.parse(localStorage.getItem("folha3:ccErros") || "{}"); const r = Math.ceil(((x.ate || 0) - Date.now()) / 1000); return r > 0 ? r : 0; } catch (e) { return 0; } }
+$("hcSlot").appendChild($("aCCbox")); try { preencheValores(); } catch (e) {}
+$("hcLock").onclick = () => $("ccLock").onclick();
+function preencheValores() { $("aSal").value = config.salario ? (+config.salario).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : ""; const c = ccf(); [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => $(i).value = txtBR(c[k])); $("aDob").value = c.dob ? txtBR(c.dob) : ""; $("aDob").placeholder = "automático: " + txtBR((+config.salario || 0) / 220 * 6); setAdi(c.adiOn === 0 ? 0 : 1); $("hcMsg").textContent = ""; }
+function gravaValores() { const sal = numBR($("aSal").value); config.salario = sal; config.cc = {}; [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => config.cc[k] = numBR($(i).value)); config.cc.adiOn = adiOn; config.cc.dob = $("aDob").value.trim() ? numBR($("aDob").value) : 0; }
+$("hcSalvar").onclick = () => { gravaValores(); gravar("config", config); renderTudo(); preencheValores(); $("hcMsg").className = "msg ok"; $("hcMsg").textContent = "Valores salvos."; };
+$("hcTranca").onclick = () => { try { localStorage.removeItem("folha3:ccAberto"); } catch (e) {} aplicaCadeado(); renderTudo(); if (window.aplicaFlags && !(JSON.parse(localStorage.getItem("folha3:cfgRemota") || "{}").recursos || {}).horas) irPara("dia"); };
 $("ccLock").onclick = () => {
   const r = bloqueado(); if (r) { $("ccLockTx").textContent = `Aguarde ${r} segundos.`; return; }
   $("ccLockTx").textContent = "";
@@ -2701,7 +2724,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.9", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.11", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3005,18 +3028,17 @@ function setAdi(v) { adiOn = v; [...$("aAdiOn").children].forEach(b => b.classLi
 const ccf = () => Object.assign({}, CC0, config.cc || {});
 const numBR = v => { const n = parseFloat(String(v).trim().replace(/\./g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
 const txtBR = n => n ? String(Math.round(n * 100) / 100).replace(".", ",") : "0";
-function abrirAjustes(boas) { try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aEmail").value = config.email || ""; $("aTel").value = config.tel || ""; $("aSal").value = config.salario ? String(config.salario).replace(".", ",") : "";
-  const c = ccf(); [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => $(i).value = txtBR(c[k])); $("aDob").value = c.dob ? txtBR(c.dob) : ""; $("aDob").placeholder = "automático: " + txtBR((+config.salario || 0) / 220 * 6); setAdi(c.adiOn === 0 ? 0 : 1); $("aMsg").textContent = ""; mostraBase(); $("ovA").classList.add("on"); }
+function abrirAjustes(boas) { try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aEmail").value = config.email || ""; $("aTel").value = config.tel || ""; preencheValores();
+  $("aMsg").textContent = ""; mostraBase(); $("ovA").classList.add("on"); }
 $("btAj").onclick = () => abrirAjustes(false);
 $("aAdiOn").onclick = e => { const b = e.target.closest("button"); if (b) setAdi(+b.dataset.v); };
 $("aFechar").onclick = () => $("ovA").classList.remove("on");
 $("aSalvar").onclick = () => {
-  const nome = $("aNome").value.trim(), sal = parseFloat($("aSal").value.replace(/\./g, "").replace(",", "."));
+  const nome = $("aNome").value.trim();
   if (!nome) { $("aMsg").className = "msg err"; $("aMsg").textContent = "Coloque o nome completo."; return; }
   const em = $("aEmail").value.trim(); if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { $("aMsg").className = "msg err"; $("aMsg").textContent = "Confira o e-mail."; return; }
   config.email = em; config.tel = $("aTel").value.trim();
-  config.nome = nome; config.salario = isNaN(sal) ? 0 : sal;
-  config.cc = {}; [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => config.cc[k] = numBR($(i).value)); config.cc.adiOn = adiOn; config.cc.dob = $("aDob").value.trim() ? numBR($("aDob").value) : 0;
+  config.nome = nome;
   gravar("config", config); renderTudo(); $("ovA").classList.remove("on");
 };
 
@@ -3121,10 +3143,11 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1" id="novaVerT">Nova versão disponível</span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.9";
+  var APP_VER="1.0.11";
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
-    esconde('.nav button[data-tab="horas"]',!r.horas); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque); esconde('#aCCbox',!r.contracheque);}
+    var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque);}
+  window.aplicaFlags=function(){var c=null;try{c=JSON.parse(localStorage.getItem("folha3:cfgRemota")||"null");}catch(e){} aplica(c||{recursos:{}});};
   var cfg=null; try{cfg=JSON.parse(localStorage.getItem("folha3:cfgRemota")||"null");}catch(e){}
   aplica(cfg||{recursos:{}});
   function nova(v){ if(!v||v===APP_VER) return; document.getElementById("novaVerT").textContent="Nova versão "+v+" disponível"; document.getElementById("novaVer").style.display="flex"; }
