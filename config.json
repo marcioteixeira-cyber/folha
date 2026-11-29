@@ -1,6 +1,6 @@
 {
- "versao": "1.0.13",
- "nota": "Notifica\u00e7\u00f5es no celular: aviso de folha entregue ao RH e lembrete para enviar a folha. Ative em Ajustes.",
+ "versao": "1.0.14",
+ "nota": "Corre\u00e7\u00e3o do bot\u00e3o Ativar notifica\u00e7\u00f5es no iPhone.",
  "rh": "marcioprojetosapk@gmail.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
