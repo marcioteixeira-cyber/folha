@@ -909,6 +909,11 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <h3 style="margin:0 0 4px;font-size:21px">Folha completa!</h3><p class="nota" id="compTxt" style="margin:0 0 14px"></p>
   <div class="eBt"><button type="button" class="pri" id="compEnviar">Enviar para o RH</button><button type="button" id="compConf">Conferir antes</button><button type="button" id="compDepois">Depois</button></div>
 </div></div>
+<div class="ov" id="ovConf"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px;text-align:center">
+  <div style="width:64px;height:64px;border-radius:50%;background:var(--ac,#1f7aff);color:#fff;display:grid;place-items:center;margin:4px auto 10px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
+  <h3 style="margin:0 0 6px;font-size:21px">Confirmar envio?</h3><p class="nota" id="ecTxt" style="margin:0 0 6px"></p><p class="nota" id="ecJa" style="margin:0 0 12px;color:#e8590c;font-weight:700" hidden></p>
+  <div class="eBt"><button type="button" class="pri" id="ecSim">Sim, enviar</button><button type="button" id="ecNao">Cancelar</button></div>
+</div></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
   <h2 id="aTit">Ajustes</h2>
@@ -967,6 +972,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.17</b> · Confirmar envio antes de mandar ao RH. Escala no WhatsApp chega legível, com link para abrir no app.</li>
 <li><b>Versão 1.0.15</b> · Aviso de folha entregue chega mesmo com o app fechado.</li>
 <li><b>Versão 1.0.14</b> · Botão Ativar notificações corrigido no iPhone.</li>
 <li><b>Versão 1.0.13</b> · Notificações no celular (ative em Ajustes).</li>
@@ -2350,7 +2356,14 @@ $("rhEnviar").onclick = async () => {
   if (faltaPreencher(m)) return;
   if (!config.email) { m.className = "msg err"; m.textContent = "Coloque o seu e-mail em Ajustes › Perfil antes de enviar."; return; }
   if (!scriptURL()) { m.className = "msg err"; m.textContent = "O envio automático funciona no app instalado. Por enquanto use Mais opções › Baixar Excel."; return; }
-  const ant = envGet()[chave()]; if (ant && ant.status !== "voltou" && ant.status !== "fila" && !confirm("Esta folha já foi enviada ao RH. Enviar de novo?")) return;
+  const ant = envGet()[chave()], ja = ant && ant.status !== "voltou" && ant.status !== "fila";
+  $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b><br>para <b>${esc(rhEmail())}</b><br>com cópia para ${esc(config.email)}`;
+  $("ecJa").hidden = !ja; if (ja) $("ecJa").textContent = "Atenção: esta folha já foi enviada" + (ant.quando ? " em " + new Date(ant.quando).toLocaleDateString("pt-BR") : "") + ".";
+  m.textContent = ""; $("ovConf").classList.add("on");
+};
+$("ecNao").onclick = () => $("ovConf").classList.remove("on");
+$("ecSim").onclick = async () => {
+  $("ovConf").classList.remove("on"); const m = $("rhStatus"); m.className = "msg";
   m.textContent = "Enviando sua folha…"; $("rhEnviar").disabled = true;
   try {
     const g = await gerarExcel(), nomeA = nomeArqFolha(false);
@@ -2396,7 +2409,21 @@ const curtoDia = r => { if (!r) return "em branco"; const t = (r.turnos || []).f
 const sigDia = r => r ? JSON.stringify([r.tipo, (r.unidade || "").toLowerCase(), (r.turnos || []).map(x => [x.i, x.a, x.b, x.f])]) : "";
 let escSelK = null, escModoC = "toda";
 function escAbre(html) { $("escCorpo").innerHTML = html; $("ovEsc").classList.add("on"); }
-function escFecha() { $("ovEsc").classList.remove("on"); }
+function escFecha() { $("ovEsc").classList.remove("on"); if (!config.nome && escPeloLink) { escPeloLink = false; boasMostrada = false; talvezBoas(); } }
+let escPeloLink = false, escCodRec = "";
+const foraDoApp = () => /iP(hone|ad|od)/.test(navigator.userAgent) && !(matchMedia("(display-mode: standalone)").matches || navigator.standalone);
+async function escAbreLink() {
+  const m = location.hash.match(/^#e=([zj][A-Za-z0-9_-]+)/); if (!m) return;
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  escCodRec = m[1]; try { escRec = await escDecodifica(m[1]); } catch (e) { alert("O link da escala veio incompleto. Peça para o colega mandar de novo."); return; }
+  if (!escRec || !escRec.d) return;
+  if (!config.nome) { escPeloLink = true; boasMostrada = true; }
+  try { $("ovA").classList.remove("on"); } catch (e) {}
+  const ks = recKs(); if (ks.length && !C.L.includes(ks[0])) { try { irParaData && irParaData(ks[0]); } catch (e) {} }
+  escRecMenu();
+}
+window.addEventListener("hashchange", escAbreLink);
+setTimeout(escAbreLink, 1500);
 $("ovEsc").addEventListener("click", e => { if (e.target.id === "ovEsc") escFecha(); });
 function escPasso1() {
   escAbre(`<h3>Compartilhar minha escala</h3><p class="nota">O que você quer mandar?</p>
@@ -2415,8 +2442,10 @@ async function escMandar() {
   if (!ks.length) { alert("Marque pelo menos um dia."); return; }
   const d = {}; ks.forEach(k => { const x = JSON.parse(JSON.stringify(dias[k] || C.R[k])); delete x.copiado; d[k] = x; });
   const pn = (config.nome || "").trim().split(/\s+/)[0] || "Colega";
-  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify({v: 1, n: pn, d}))));
-  const txt = `Escala de ${pn} (${ks.length} dia${ks.length > 1 ? "s" : ""}: ${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}).\nPara ver no app Folha de Ponto: copie esta mensagem inteira e, no app, toque em Enviar › Abrir escala que recebi.\n\nFOLHA1:${b64}`;
+  const cod = await escCodifica({v: 1, n: pn, d});
+  const link = location.origin + location.pathname.replace(/index\.html$/, "") + "#e=" + cod;
+  const linhas = ks.map(k => `*${SEM[dt(k).getDay()]} ${ddmm(k)}* · ${escLinha(d[k])}`);
+  const txt = `*Escala de ${pn}*\n${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])} · ${ks.length} dia${ks.length > 1 ? "s" : ""}\n\n${linhas.join("\n")}\n\n*Abrir no app Folha de Ponto:*\n${link}\n\n_Se o link não abrir no app: copie esta mensagem inteira e, no app, toque em Enviar › Abrir escala que recebi › Colar._`;
   escAbre(`<h3>Mandar por</h3><p class="nota">${ks.length} dia${ks.length > 1 ? "s" : ""} selecionado${ks.length > 1 ? "s" : ""} (${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}).</p>
   <div class="g3c"><button type="button" class="cWa" data-ea="wa">WhatsApp</button><button type="button" class="cEm" data-ea="em">E-mail</button><button type="button" data-ea="cop">Copiar texto</button></div>
   <p class="nota">O colega recebe só esses dias e escolhe se quer só ver ou copiar.</p><div class="msg" id="escMsg"></div>
@@ -2437,17 +2466,42 @@ function escAbrirRec() {
   <textarea class="eTa" id="escTa" placeholder="A mensagem do colega aparece aqui"></textarea><div class="msg" id="escMsg"></div>
   <div class="eBt"><button type="button" data-ea="colar">Colar</button><button type="button" class="pri" data-ea="ler">Abrir</button><button type="button" data-ea="fechar">Fechar</button></div>`);
 }
-function escLe() {
-  const t = $("escTa").value, mt = t.match(/FOLHA1:([A-Za-z0-9+/=]+)/);
+function escLinha(r) {
+  r = norm(r); const ts = (r.turnos || []).filter(x => x.i && x.f).map(x => `${x.i}–${x.f}`).join(" e ");
+  const us = (r.unidades && r.unidades.length ? r.unidades : [r.unidade]).filter(Boolean).join(", ");
+  return [nomeTipo(r.tipo) || "Em branco", us, ts].filter(Boolean).join(" · ");
+}
+const b64u = u8 => { let s = ""; u8.forEach(c => s += String.fromCharCode(c)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const deb64u = t => { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; const b = atob(t), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+async function escCodifica(o) {
+  const bytes = new TextEncoder().encode(JSON.stringify(o));
+  try { if (window.CompressionStream) { const z = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); return "z" + b64u(z); } } catch (e) {}
+  return "j" + b64u(bytes);
+}
+async function escDecodifica(c) {
+  const u = deb64u(c.slice(1));
+  if (c[0] === "z") return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());
+  return JSON.parse(new TextDecoder().decode(u));
+}
+async function escAchaNoTexto(t) {
+  const ml = t.match(/#e=([zj][A-Za-z0-9_-]+)/); if (ml) return await escDecodifica(ml[1]);
+  const mt = t.match(/FOLHA1:([A-Za-z0-9+/=]+)/); if (mt) return JSON.parse(decodeURIComponent(escape(atob(mt[1]))));
+  return null;
+}
+async function escLe() {
+  const t = $("escTa").value; let o = null, falhou = false;
+  try { o = await escAchaNoTexto(t); } catch (e) { falhou = true; }
+  if (falhou) { $("escMsg").className = "msg err"; $("escMsg").textContent = "A mensagem veio incompleta. Peça para o colega mandar de novo."; return; }
+  const mt = o ? [0, ""] : null;
   if (!mt) { $("escMsg").className = "msg err"; $("escMsg").textContent = "Não achei a escala nessa mensagem. Copie a mensagem inteira do colega."; return; }
-  try { escRec = JSON.parse(decodeURIComponent(escape(atob(mt[1])))); } catch (e) { $("escMsg").className = "msg err"; $("escMsg").textContent = "A mensagem veio incompleta. Peça para o colega mandar de novo."; return; }
+  escRec = o;
   escRecMenu();
 }
 const recKs = () => Object.keys(escRec.d).sort();
 function escRecMenu() {
   const ks = recKs(), dentro = ks.filter(k => C.L.includes(k));
   escAbre(`<h3>${esc(escRec.n)} compartilhou a escala</h3><p class="nota">${ks.length} dia${ks.length > 1 ? "s" : ""}: ${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}${dentro.length < ks.length ? ` · ${ks.length - dentro.length} fora desta folha (mude o período no topo para ver)` : ""}</p>
-  <div class="eBt"><button type="button" class="sec" data-ea="ver" style="border:2px solid #1f7aff;color:light-dark(#1557b8,#9cc4ff)">Só ver e comparar com a minha</button><button type="button" class="pri" data-ea="cop1">Copiar para a minha folha</button><button type="button" data-ea="fechar">Fechar</button></div>`);
+  <div class="eBt"><button type="button" class="sec" data-ea="ver" style="border:2px solid #1f7aff;color:light-dark(#1557b8,#9cc4ff)">Só ver e comparar com a minha</button>${escPeloLink && foraDoApp() ? `<button type="button" class="pri" data-ea="copLink">Copiar para colar no app</button>` : `<button type="button" class="pri" data-ea="cop1">Copiar para a minha folha</button>`}<button type="button" data-ea="fechar">Fechar</button></div>${escPeloLink && foraDoApp() ? `<p class="nota" style="margin-top:8px">No iPhone o link abre no Safari. Para colocar na sua folha: toque em <b>Copiar para colar no app</b>, abra o app Folha pela tela inicial e vá em <b>Enviar › Abrir escala que recebi › Colar</b>.</p><div class="msg" id="escMsg"></div>` : ""}`);
 }
 function escVer() {
   const ks = recKs().filter(k => C.L.includes(k)); let dif = 0;
@@ -2485,6 +2539,7 @@ $("escCorpo").addEventListener("click", async e => {
   else if (a === "wa" || a === "em" || a === "cop") escEnviaTxt(a);
   else if (a === "colar") { try { $("escTa").value = await navigator.clipboard.readText(); escLe(); } catch (x) { $("escMsg").className = "msg"; $("escMsg").textContent = "Toque e segure no campo e escolha Colar."; $("escTa").focus(); } }
   else if (a === "ler") escLe();
+  else if (a === "copLink") { try { await navigator.clipboard.writeText(location.origin + location.pathname + "#e=" + escCodRec); $("escMsg").className = "msg ok"; $("escMsg").textContent = "Copiado. Agora abra o app Folha e cole em Enviar › Abrir escala que recebi."; } catch (x) { $("escMsg").className = "msg err"; $("escMsg").textContent = "Não deu para copiar. Volte ao WhatsApp e copie a mensagem inteira."; } }
   else if (a === "ver") escVer();
   else if (a === "menu") escRecMenu();
   else if (a === "cop1") escCop1();
@@ -2499,7 +2554,7 @@ function folhaCompletaAviso() {
   $("compTxt").textContent = `${C.L.length} de ${C.L.length} dias marcados (${perTxtCurto()}). Quer enviar agora?`;
   $("ovCompleta").classList.add("on");
 }
-$("compEnviar").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); };
+$("compEnviar").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); }; // só abre a tela de confirmar
 $("compConf").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("verFolha").click(), 250); };
 $("compDepois").onclick = () => $("ovCompleta").classList.remove("on");
 
@@ -2748,7 +2803,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.15", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.17", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3167,7 +3222,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.15";
+  var APP_VER="1.0.17";
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque);}
