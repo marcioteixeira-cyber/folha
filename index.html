@@ -722,6 +722,46 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 .hcLock{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;padding:16px;border:2px dashed light-dark(#9db8e8,#3b5b8f)!important;background:var(--card,transparent);color:var(--ac,#1f7aff);margin-bottom:10px}
 .hcLock b{color:var(--tx,inherit);font-size:15px}.hcLock small{opacity:.75;font-size:12px;color:var(--tx,inherit)}.hcLock .hcTx{color:#d93025;opacity:1;font-weight:700}
 .hcCard{border:2px solid var(--ac,#1f7aff)!important;margin-bottom:10px}.hcTop{display:flex;justify-content:space-between;align-items:center}.hcTop .lk{font-size:13px}
+
+/* logo animado: relógio andando + brilho */
+.logoTop{position:relative;overflow:hidden;border-radius:12px}
+.logoTop .lgM,.logoTop .lgH{transform-box:view-box;transform-origin:70px 68px}
+.logoTop .lgM{animation:lgGira 6s linear infinite}.logoTop .lgH{transform:rotate(120deg);animation:lgGira 72s linear infinite}
+@keyframes lgGira{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.logoTop::after{content:"";position:absolute;top:-30%;left:-70%;width:45%;height:160%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:lgBrilho 4s ease-in-out infinite;pointer-events:none}
+@keyframes lgBrilho{0%,65%{left:-70%}100%{left:140%}}
+@media (prefers-reduced-motion:reduce){.logoTop .lgM,.logoTop .lgH,.logoTop::after{animation:none}}
+/* Ajustes em menu */
+.ajHome[hidden],.ajPg[hidden]{display:none!important}
+.ajPf{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,var(--pri,#1f6bff),#18b4e8);color:#fff;border-radius:20px;padding:14px;margin:4px 0 12px;cursor:pointer}
+.ajPf .av{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--pri,#1f6bff);display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.ajPf b{font-size:16px;display:block;line-height:1.25}.ajPf small{display:block;font-size:12.5px;opacity:.92;line-height:1.45;overflow-wrap:anywhere}
+.ajPf .ed{margin-left:auto;background:rgba(255,255,255,.22);border-radius:10px;padding:7px 11px;font-size:13px;font-weight:800;flex:none}
+.ajGr{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.ajIt{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;font-size:16px;font-weight:650;color:var(--tx);text-align:left;min-height:56px}
+.ajGr .ajIt:last-child{border-bottom:0!important}
+.ajIt .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ajIt .ic svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ajIt .r{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}.ajIt .ch{font-size:20px;opacity:.5}
+.ajIt .bdg{background:#dcfce7;color:#166534;border-radius:99px;padding:2px 9px;font-weight:800;font-size:12px}.ajIt .bdg.off{background:#fee2e2;color:#991b1b}
+.ajVolta{display:inline-flex;align-items:center;gap:4px;border:0!important;background:transparent!important;color:var(--pri,#1f6bff);font-weight:800;font-size:16px;padding:4px 0!important;min-height:36px;margin-bottom:4px}
+.ajPg .ajH{font-size:22px;margin:0 0 8px}
+/* seleção bonitinha nas telas de Ajustes */
+.ajPg .pals,.ajPg .fontes{display:grid;grid-template-columns:1fr;gap:8px}
+.ajPg .tipos.seg{display:grid!important;grid-template-columns:1fr;gap:8px}
+.ajPg .pals button,.ajPg .fontes button,.ajPg .tipos.seg button,.ajPg .fnBox button{position:relative;display:flex!important;align-items:center;gap:12px;text-align:left!important;padding:12px 14px 12px 46px!important;border-radius:14px!important;border:2px solid var(--line)!important;background:var(--card)!important;color:var(--tx)!important;min-height:54px;box-shadow:none!important;font-weight:700}
+.ajPg .pals button::before,.ajPg .fontes button::before,.ajPg .tipos.seg button::before,.ajPg .fnBox button::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-12px;border-radius:50%;border:2px solid light-dark(#b6c3d9,#4a5d80)}
+.ajPg .pals button.on,.ajPg .fontes button.on,.ajPg .tipos.seg button.on,.ajPg .fnBox button.on{border-color:var(--pri,#1f6bff)!important;background:light-dark(#eaf1ff,#14315a)!important}
+.ajPg .pals button.on::before,.ajPg .fontes button.on::before,.ajPg .tipos.seg button.on::before,.ajPg .fnBox button.on::before{border-color:var(--pri,#1f6bff);background:var(--pri,#1f6bff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+.ajPg .pals button.on::after,.ajPg .fontes button.on::after,.ajPg .tipos.seg button.on::after,.ajPg .fnBox button.on::after{display:none!important}
+.ajPg .fnBox{grid-template-columns:1fr!important}
+
+#btClima.comT{width:auto!important;padding:0 10px!important;gap:5px;display:inline-flex;align-items:center}#btClima .tpT{font-size:15px;font-weight:800}
+.tpBox,.tpEd,#climas .nota{grid-column:1/-1}
+.tpBox{background:rgba(31,107,255,.08);border-radius:12px;padding:10px 12px;margin-bottom:8px}.tpCid{font-weight:800;font-size:14px}
+.tpNow{font-size:14px;margin-top:2px}.tpNow b{font-size:22px;margin-right:4px}.tpDia{font-size:12.5px;opacity:.8;margin:2px 0 4px}
+.tpEd{margin-bottom:8px}.tpEd input{width:100%;min-height:42px;border-radius:10px;border:1.5px solid var(--line);padding:0 10px;font-size:15px;background:var(--card);color:var(--tx)}
+.tpBts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.tpBts button{min-height:40px;font-size:13px!important;justify-content:center}
 </style>
 </head>
 <body>
@@ -733,7 +773,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 </div>
 <header class="top">
   <div class="cena" id="cena" aria-hidden="true"></div>
-  <div class="topl"><span class="logoTop"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".35"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><path d="M70 62v6l4 3" stroke="#0c1a33" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><h1 id="titulo">Folha</h1><button id="btClima" aria-haspopup="true" aria-expanded="false" aria-label="Clima" style="width:44px;padding:0"></button><button id="btAj" class="btGear" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <div class="topl"><span class="logoTop"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".35"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><line class="lgH" x1="70" y1="68" x2="70" y2="62.5" stroke="#0c1a33" stroke-width="3" stroke-linecap="round"/><line class="lgM" x1="70" y1="68" x2="70" y2="59.5" stroke="#0c1a33" stroke-width="2.4" stroke-linecap="round"/><circle cx="70" cy="68" r="1.8" fill="#0c1a33"/></svg></span><h1 id="titulo">Folha</h1><button id="btClima" aria-haspopup="true" aria-expanded="false" aria-label="Clima" style="width:44px;padding:0"></button><button id="btAj" class="btGear" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   <span class="selo" id="selo"></span>
   <div class="per" id="perBar"><button id="ant" aria-label="Período anterior">‹</button><div class="big" id="perTxt">—</div><button id="prox" aria-label="Próximo período">›</button></div>
 </header>
@@ -987,6 +1027,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.22</b> · Ajustes em menu, previsão do tempo pela cidade e logo animado.</li>
 <li><b>Versão 1.0.21</b> · Botão Convidar colega em Ajustes.</li>
 <li><b>Versão 1.0.20</b> · Liberado para todos: folha vai para rh.rj@tecnofink.com.</li>
 <li><b>Versão 1.0.19</b> · Mostra o erro na tela se algo der errado.</li>
@@ -2198,7 +2239,7 @@ function renderHoras() {
   $("bars").innerHTML = C.L.map(k => { const i = C.info[k], n = i.tot - i.extra; return `<div title="${ddmm(k)}: ${fmtH(i.tot)}"><i style="height:${n / mx * 100}%"></i><i class="x" style="height:${(i.extra + i.falta) / mx * 100}%"></i></div>`; }).join("");
   $("lg1").textContent = ddmm(C.L[0]); $("lg2").textContent = ddmm(C.L[C.L.length - 1]);
   const p = pagamento();
-  $("ccAviso").textContent = !config.salario ? "Coloque seu salário em Ajustes para ver os valores." : p.pend ? `Embarque em andamento no fim do período (${p.pend.dias} dias até agora): a premiação dele vai para a próxima folha.` : "";
+  $("ccAviso").textContent = !config.salario ? "Coloque seu salário no topo da aba Horas para ver os valores." : p.pend ? `Embarque em andamento no fim do período (${p.pend.dias} dias até agora): a premiação dele vai para a próxima folha.` : "";
   const ln = (l, cl = "") => `<tr class="${cl}"><td>${l[0]}</td><td>${brl(l[1])}</td></tr>`;
   $("cc").innerHTML = `<tr class="sec"><td>Vencimentos</td><td></td></tr>` + p.V.map(l => ln(l)).join("") + `<tr class="tot"><td>Total bruto</td><td>${brl(p.bruto)}</td></tr>`
     + `<tr class="sec"><td>Descontos</td><td></td></tr>` + p.D.map(l => ln(l, "ds")).join("") + `<tr class="tot"><td>Total descontos</td><td>${brl(p.desc)}</td></tr>`
@@ -2863,7 +2904,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.21", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.22", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3167,8 +3208,55 @@ function setAdi(v) { adiOn = v; [...$("aAdiOn").children].forEach(b => b.classLi
 const ccf = () => Object.assign({}, CC0, config.cc || {});
 const numBR = v => { const n = parseFloat(String(v).trim().replace(/\./g, "").replace(",", ".")); return isNaN(n) ? 0 : n; };
 const txtBR = n => n ? String(Math.round(n * 100) / 100).replace(".", ",") : "0";
-function abrirAjustes(boas) { try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); notStatus(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aEmail").value = config.email || ""; $("aTel").value = config.tel || ""; preencheValores();
-  $("aMsg").textContent = ""; mostraBase(); $("ovA").classList.add("on"); }
+
+/* ---------- Ajustes em menu ---------- */
+const AJ_IC = {
+  noti: ['#f97316', '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'],
+  apar: ['#8b5cf6', '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="#fff"/>'],
+  som: ['#06b6d4', '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'],
+  conv: ['#22c55e', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'],
+  dados: ['#1f6bff', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'],
+  sobre: ['#64748b', '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>']
+};
+let ajPgs = {}, ajAtual = "";
+function ajMonta() {
+  const sh = document.querySelector("#ovA .ajSh"); if (!sh || sh.dataset.menu) return; sh.dataset.menu = "1";
+  const secs = [...sh.querySelectorAll(":scope > section.ajS")], acha = t => secs.find(x => (x.querySelector(".ajH") || {}).textContent === t);
+  const fun = acha("Função"), perfil = acha("Perfil");
+  if (fun && perfil) { const h = perfil.querySelector(".ajH"); [...fun.childNodes].forEach(n => { if (!(n.classList && n.classList.contains("ajH"))) h.after(n); }); const lb = document.createElement("label"); lb.className = "f"; lb.textContent = "Função"; h.after(lb); fun.remove(); }
+  if (perfil) perfil.querySelector(".ajH").textContent = "Meus dados pessoais";
+  const mapa = {perfil: perfil, noti: acha("Notificações"), apar: acha("Aparência"), som: acha("Avisos"), conv: acha("Convidar colega"), dados: acha("Meus dados"), sobre: acha("Sobre o app")};
+  if (mapa.som) mapa.som.querySelector(".ajH").textContent = "Som e vibração";
+  if (mapa.dados) mapa.dados.querySelector(".ajH").textContent = "Minhas folhas e cópia";
+  Object.entries(mapa).forEach(([k, el]) => { if (!el) return; el.classList.add("ajPg"); el.hidden = true; ajPgs[k] = el;
+    const v = document.createElement("button"); v.type = "button"; v.className = "ajVolta"; v.textContent = "‹ Ajustes"; v.onclick = () => ajIr(""); el.prepend(v); });
+  if (mapa.conv) mapa.conv.remove();
+  const home = document.createElement("div"); home.className = "ajHome"; home.id = "ajHome";
+  const it = (k, nome, dir) => `<button type="button" class="ajIt" data-aj="${k}"><span class="ic" style="background:${AJ_IC[k][0]}"><svg viewBox="0 0 24 24">${AJ_IC[k][1]}</svg></span>${nome}<span class="r"><span id="ajR_${k}">${dir || ""}</span><span class="ch">›</span></span></button>`;
+  home.innerHTML = `<div class="ajPf" data-aj="perfil"><div class="av" id="ajIni">?</div><div style="min-width:0"><b id="ajNome">Seu nome</b><small id="ajMail"></small></div><span class="ed">Editar</span></div>
+    <div class="ajGr">${it("noti", "Notificações")}${it("apar", "Aparência")}${it("som", "Som e vibração")}</div>
+    <div class="ajGr">${it("conv", "Convidar colega")}${it("dados", "Minhas folhas e cópia")}${it("sobre", "Sobre o app")}</div>`;
+  $("aTit").after(home);
+  home.addEventListener("click", e => { const b = e.target.closest("[data-aj]"); if (!b) return; if (b.dataset.aj === "conv") { $("aConv").click(); return; } ajIr(b.dataset.aj); });
+}
+function ajResumo() {
+  const n = (config.nome || "").trim(), p = n.split(/\s+/);
+  $("ajIni").textContent = n ? (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase() : "?";
+  $("ajNome").textContent = n || "Toque para colocar seu nome";
+  $("ajMail").innerHTML = [config.email, [config.tel, config.funcao === "adm" ? "Administrativo e Motorista" : "Operacional"].filter(Boolean).join(" · ")].filter(Boolean).map(esc).join("<br>");
+  const ok = window.Notification && Notification.permission === "granted";
+  $("ajR_noti").innerHTML = `<span class="bdg ${ok ? "" : "off"}">${ok ? "Ativadas" : "Desligadas"}</span>`;
+  const pal = document.querySelector("#aPal button.on"); $("ajR_apar").textContent = pal ? pal.textContent.trim() : "";
+  const som = document.querySelector("#aSom button.on"); $("ajR_som").textContent = som ? som.textContent.trim() : "";
+  $("ajR_sobre").textContent = window.APP_VER || "";
+}
+function ajIr(k) {
+  ajAtual = k; $("ajHome").hidden = !!k; Object.entries(ajPgs).forEach(([x, el]) => el.hidden = x !== k);
+  $("aTit").hidden = !!k; $("aSalvar").hidden = k !== "perfil"; $("aMsg").textContent = "";
+  if (!k) ajResumo(); try { document.querySelector("#ovA .ajSh").scrollTop = 0; } catch (e) {}
+}
+function abrirAjustes(boas) { ajMonta(); try { $("aFmtNome").textContent = nomeFmt(escFmt); marcaOpc("aSom", "som", somEsc); montaTeste(); preencheAjustesExtra(); notStatus(); } catch (e) {} $("aBoas").hidden = !boas; $("aTit").textContent = boas ? "Bem-vindo" : "Ajustes"; $("aNome").value = config.nome || ""; $("aEmail").value = config.email || ""; $("aTel").value = config.tel || ""; preencheValores();
+  $("aMsg").textContent = ""; mostraBase(); $("ovA").classList.add("on"); ajIr(boas || !config.nome ? "perfil" : ""); }
 $("btAj").onclick = () => abrirAjustes(false);
 $("aAdiOn").onclick = e => { const b = e.target.closest("button"); if (b) setAdi(+b.dataset.v); };
 $("aFechar").onclick = () => $("ovA").classList.remove("on");
@@ -3201,8 +3289,36 @@ function lua() { return `<svg class="astro" viewBox="0 0 44 44"><circle cx="22" 
 function estrelas(n) { let h = ""; for (let i = 0; i < n; i++) h += `<span class="estrela" style="left:${rnd(2, 98)}%;top:${rnd(4, 92)}%;animation-delay:${rnd(0, 2.5)}s;animation-duration:${rnd(1.8, 3.6)}s"></span>`; return h; }
 function gotas(n, cls) { let h = ""; for (let i = 0; i < n; i++) h += `<span class="${cls}" style="left:${rnd(0, 104)}%;animation-duration:${cls === "gota" ? rnd(.55, .95) : rnd(4, 8)}s;animation-delay:${-rnd(0, 6)}s"></span>`; return h; }
 function periodoDoDia() { const h = new Date().getHours(); return h >= 5 && h < 12 ? "manha" : h >= 12 && h < 18 ? "tarde" : h === 18 ? "entardecer" : "noite"; }
+/* ---------- previsão do tempo de verdade (Open-Meteo, grátis) ---------- */
+let tempo = null; try { tempo = JSON.parse(localStorage.getItem("folha3:tempo") || "null"); } catch (e) {}
+const tempoCid = () => { try { return JSON.parse(localStorage.getItem("folha3:tempoCid") || "null"); } catch (e) { return null; } };
+function codClima(cod, dia) {
+  if (cod >= 95) return "trovoada"; if ((cod >= 71 && cod <= 77) || cod === 85 || cod === 86) return "neve";
+  if ((cod >= 51 && cod <= 67) || (cod >= 80 && cod <= 82)) return "chuva";
+  if (cod === 2 || cod === 3 || cod === 45 || cod === 48) return dia ? "nublado" : "noite";
+  return dia ? periodoDoDia().replace("noite", "tarde") : "noite";
+}
+const NOME_COD = c => c >= 95 ? "Trovoada" : (c >= 71 && c <= 77) || c === 85 || c === 86 ? "Neve" : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? "Chuva" : c === 45 || c === 48 ? "Neblina" : c === 3 ? "Nublado" : c === 2 ? "Parcialmente nublado" : "Céu limpo";
+async function buscaTempo(forcar) {
+  const cd = tempoCid(); if (!cd || !navigator.onLine) return;
+  if (!forcar && tempo && tempo.cid === cd.nome && Date.now() - tempo.em < 30 * 60 * 1000) return;
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${cd.lat}&longitude=${cd.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=auto`), j = await r.json();
+    if (!j.current) return;
+    tempo = {cid: cd.nome, em: Date.now(), t: Math.round(j.current.temperature_2m), cod: j.current.weather_code, dia: j.current.is_day === 1,
+      max: j.daily ? Math.round(j.daily.temperature_2m_max[0]) : null, min: j.daily ? Math.round(j.daily.temperature_2m_min[0]) : null, chuva: j.daily ? j.daily.precipitation_probability_max[0] : null};
+    localStorage.setItem("folha3:tempo", JSON.stringify(tempo)); desenhaCena();
+  } catch (e) {}
+}
+async function achaCidade(nome) {
+  const r = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=5&language=pt&name=" + encodeURIComponent(nome)), j = await r.json();
+  const l = (j.results || []); const x = l.find(c => c.country_code === "BR") || l[0];
+  if (!x) throw new Error("Cidade não encontrada");
+  return {nome: x.name + (x.admin1 ? " - " + (x.admin1_code || x.admin1) : ""), lat: x.latitude, lon: x.longitude};
+}
 function desenhaCena() {
-  const c = clima === "auto" ? periodoDoDia() : clima, top = document.querySelector(".top");
+  const real = clima === "auto" && tempo && tempoCid() && Date.now() - tempo.em < 3 * 3600 * 1000;
+  const c = clima === "auto" ? (real ? codClima(tempo.cod, tempo.dia) : periodoDoDia()) : clima, top = document.querySelector(".top");
   const ceu = CEUS[c] || CEUS.tarde; top.style.backgroundColor = ceu; top.style.setProperty("--ceuAtual", ceu);
   top.style.backgroundImage = c === "tarde" || c === "sol" ? "linear-gradient(132deg,#103b72 0%,#1769d2 58%,#168dbb 100%)" : `linear-gradient(132deg,color-mix(in srgb,${ceu} 70%,#000) 0%,${ceu} 58%,color-mix(in srgb,${ceu} 82%,#fff) 100%)`;
   let h = "";
@@ -3215,17 +3331,34 @@ function desenhaCena() {
   else if (c === "trovoada") h = '<div class="flash"></div>' + nuvens(5, "rgba(160,170,190,.35)") + gotas(55, "gota") + '<svg class="raio" viewBox="0 0 22 40"><path d="M13 0 L3 22 H11 L7 40 L20 14 H12 L17 0Z" fill="#FFE08A"/></svg>';
   else if (c === "neve") h = nuvens(3, "rgba(255,255,255,.35)") + gotas(35, "floco");
   $("cena").innerHTML = h;
-  $("btClima").innerHTML = `<span style="width:22px;height:22px;display:inline-flex">${ICO[clima === "auto" ? (c === "noite" ? "noite" : c === "manha" || c === "tarde" || c === "entardecer" ? "sol" : c) : clima]}</span>`;
+  $("btClima").innerHTML = `<span style="width:22px;height:22px;display:inline-flex">${ICO[clima === "auto" ? (c === "noite" ? "noite" : c === "manha" || c === "tarde" || c === "entardecer" ? "sol" : c) : clima]}</span>` + (real ? `<b class="tpT">${tempo.t}°</b>` : "");
+  $("btClima").classList.toggle("comT", !!real);
   $("btClima").setAttribute("aria-label", "Clima: " + (clima === "auto" ? "automático" : CLIMAS.find(x => x[0] === clima)[1]));
 }
 function abreClimas() {
-  $("climas").innerHTML = CLIMAS.map(([k, n]) => `<button type="button" data-cl="${k}" class="${clima === k ? "on" : ""}">${ICO[k]}${n}</button>`).join("") + `<p class="nota">Automático muda com a hora: manhã, tarde, pôr do sol e noite.</p>`;
+  const cd = tempoCid();
+  const prev = cd ? `<div class="tpBox"><div class="tpCid">${esc(cd.nome)}</div>${tempo && tempo.cid === cd.nome ? `<div class="tpNow"><b>${tempo.t}°</b> ${NOME_COD(tempo.cod)}</div><div class="tpDia">Hoje: mín ${tempo.min}° · máx ${tempo.max}°${tempo.chuva != null ? ` · chuva ${tempo.chuva}%` : ""}</div>` : `<div class="tpDia">Buscando a previsão…</div>`}<button type="button" class="lk" data-tp="trocar">Trocar cidade</button></div>`
+    : `<div class="tpBox"><div class="tpCid">Previsão do tempo</div><div class="tpDia">Escolha sua cidade para o céu mostrar o tempo de verdade.</div><button type="button" class="lk" data-tp="trocar">Escolher cidade</button></div>`;
+  $("climas").innerHTML = prev + `<div class="tpEd" id="tpEd" hidden><input id="tpIn" placeholder="Digite a cidade (ex: Itaboraí)" autocomplete="off"><div class="tpBts"><button type="button" data-tp="ok">Buscar</button><button type="button" data-tp="gps">Usar minha localização</button></div><div class="nota" id="tpMsg"></div></div>`
+    + CLIMAS.map(([k, n]) => `<button type="button" data-cl="${k}" class="${clima === k ? "on" : ""}">${ICO[k]}${n}</button>`).join("") + `<p class="nota">${cd ? "Automático mostra o tempo de verdade da cidade." : "Automático muda com a hora: manhã, tarde, pôr do sol e noite."}</p>`;
+  if (cd) buscaTempo();
   $("climas").hidden = false; $("btClima").setAttribute("aria-expanded", "true");
 }
 $("btClima").onclick = e => { e.stopPropagation(); if ($("climas").hidden) abreClimas(); else { $("climas").hidden = true; $("btClima").setAttribute("aria-expanded", "false"); } };
-$("climas").onclick = e => { e.stopPropagation(); const b = e.target.closest("[data-cl]"); if (!b) return; clima = b.dataset.cl; try { localStorage.setItem("folha3:clima", clima); } catch (x) {} desenhaCena(); $("climas").hidden = true; $("btClima").setAttribute("aria-expanded", "false"); };
+$("climas").onclick = async e => { e.stopPropagation(); const tp = e.target.closest("[data-tp]");
+  if (tp) { const m = $("tpMsg");
+    if (tp.dataset.tp === "trocar") { $("tpEd").hidden = false; $("tpIn").focus(); return; }
+    if (tp.dataset.tp === "ok") { const n = $("tpIn").value.trim(); if (!n) return; m.textContent = "Procurando…";
+      try { const cd = await achaCidade(n); localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); await buscaTempo(true); abreClimas(); } catch (x) { m.textContent = "Não achei essa cidade. Confira o nome."; } return; }
+    if (tp.dataset.tp === "gps") { m.textContent = "Pegando a localização…";
+      navigator.geolocation.getCurrentPosition(async p => { const cd = {nome: "Minha localização", lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3)};
+        localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); await buscaTempo(true); abreClimas(); },
+        () => { m.textContent = "Não deu para pegar a localização. Digite a cidade."; }, {timeout: 10000}); return; }
+    return; }
+  const b = e.target.closest("[data-cl]"); if (!b) return; clima = b.dataset.cl; try { localStorage.setItem("folha3:clima", clima); } catch (x) {} desenhaCena(); $("climas").hidden = true; $("btClima").setAttribute("aria-expanded", "false"); };
 document.addEventListener("click", () => { if (!$("climas").hidden) { $("climas").hidden = true; $("btClima").setAttribute("aria-expanded", "false"); } });
-desenhaCena(); setInterval(() => { if (clima === "auto") desenhaCena(); }, 10 * 60 * 1000);
+desenhaCena(); buscaTempo(); setInterval(() => { if (clima === "auto") { buscaTempo(); desenhaCena(); } }, 10 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && clima === "auto") { buscaTempo(); desenhaCena(); } });
 
 /* ---------- navegação ---------- */
 try { document.getElementById("navDiaN").textContent = new Date().getDate(); } catch (e) {}
@@ -3282,10 +3415,10 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.21"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.22"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
-    var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque);}
+    var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
   window.aplicaFlags=function(){var c=null;try{c=JSON.parse(localStorage.getItem("folha3:cfgRemota")||"null");}catch(e){} aplica(c||{recursos:{}});};
   var cfg=null; try{cfg=JSON.parse(localStorage.getItem("folha3:cfgRemota")||"null");}catch(e){}
   aplica(cfg||{recursos:{}});

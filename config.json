@@ -1,6 +1,6 @@
 {
- "versao": "1.0.21",
- "nota": "Novo bot\u00e3o Convidar colega em Ajustes: manda o link e o guia de instala\u00e7\u00e3o pelo WhatsApp.",
+ "versao": "1.0.22",
+ "nota": "Ajustes novos em menu, previs\u00e3o do tempo de verdade pela cidade e logo animado.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
