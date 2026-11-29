@@ -756,7 +756,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 .ajPg .pals button.on::after,.ajPg .fontes button.on::after,.ajPg .tipos.seg button.on::after,.ajPg .fnBox button.on::after{display:none!important}
 .ajPg .fnBox{grid-template-columns:1fr!important}
 
-#btClima.comT{width:auto!important;padding:0 10px!important;gap:5px;display:inline-flex;align-items:center}#btClima .tpT{font-size:15px;font-weight:800}
+#btClima.comT{width:auto!important;max-width:150px;padding:0 10px!important;gap:6px;display:inline-flex;align-items:center}#btClima .tpTx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05;min-width:0}#btClima .tpT{font-size:16px;font-weight:800}#btClima .tpTx small{font-size:10.5px;font-weight:600;opacity:.9;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tpBox,.tpEd,#climas .nota{grid-column:1/-1}
 .tpBox{background:rgba(31,107,255,.08);border-radius:12px;padding:10px 12px;margin-bottom:8px}.tpCid{font-weight:800;font-size:14px}
 .tpNow{font-size:14px;margin-top:2px}.tpNow b{font-size:22px;margin-right:4px}.tpDia{font-size:12.5px;opacity:.8;margin:2px 0 4px}
@@ -970,7 +970,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <h2 id="aTit">Ajustes</h2>
   <p class="nota" id="aBoas" hidden>Bem-vindo! Preencha uma vez. Depois dá para mudar em Ajustes.</p>
   <section class="ajS"><h3 class="ajH">Função</h3>
-  <div class="fnBox" id="aFunc"><button type="button" data-fn="oper"><b>Técnicos</b></button><button type="button" data-fn="adm"><b>Administrativo e Motorista</b></button></div></section>
+  <div class="fnBox" id="aFunc"><button type="button" data-fn="oper"><b>Manutenção/Operacional</b></button><button type="button" data-fn="adm"><b>Administrativo e Motorista</b></button></div></section>
   <section class="ajS" id="aNotS"><h3 class="ajH">Notificações</h3>
   <p class="nota" id="aNotTx">Receba no celular o aviso de "folha entregue ao RH" e o lembrete de enviar a folha (dias 17 a 20).</p>
   <button type="button" class="pri" id="aNotBt" style="width:100%">Ativar notificações</button><div class="msg" id="aNotMsg"></div>
@@ -1027,6 +1027,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.25</b> · Tempo automático pela localização, com temperatura e nome do lugar. Função Manutenção/Operacional.</li>
 <li><b>Versão 1.0.23</b> · Função Técnicos no lugar de Operacional.</li>
 <li><b>Versão 1.0.22</b> · Ajustes em menu, previsão do tempo pela cidade e logo animado.</li>
 <li><b>Versão 1.0.21</b> · Botão Convidar colega em Ajustes.</li>
@@ -1077,7 +1078,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 <div class="fmtTabs iTabs" id="iFmtTabs"></div><div class="iPvW"><div class="fmtPv" id="iFmtPv"></div></div></div>
 <div class="iSl"><div class="iIl"><div class="somG" id="iSom"><button type="button" data-som="sino"><span><b>Sino de bordo</b><small>duas batidas</small></span></button><button type="button" data-som="sonar"><span><b>Sonar</b><small>ping que ecoa</small></span></button><button type="button" data-som="nada"><span><b>Sem som</b><small>só o aviso</small></span></button></div></div>
 <h3>Escolha o som dos avisos</h3><p>Toque para ouvir. Os avisos chegam mesmo sem som.</p></div>
-<div class="iSl"><div class="iIl"><div class="somG" id="iFunc"><button type="button" data-fn="oper"><span><b>Técnicos</b><small>Embarcado, terra, plantão, sobreaviso</small></span></button><button type="button" data-fn="adm"><span><b>Administrativo e Motorista</b><small>Expediente, viagem com trechos, plantão</small></span></button></div></div>
+<div class="iSl"><div class="iIl"><div class="somG" id="iFunc"><button type="button" data-fn="oper"><span><b>Manutenção/Operacional</b><small>Embarcado, terra, plantão, sobreaviso</small></span></button><button type="button" data-fn="adm"><span><b>Administrativo e Motorista</b><small>Expediente, viagem com trechos, plantão</small></span></button></div></div>
 <h3>Qual é a sua função?</h3><p>O app já abre do seu jeito. Dá para trocar depois em Ajustes.</p></div>
 <div class="iSl"><div class="iIl"><svg class="iPessoa" width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#7cc242" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></div>
 <h3>Vamos começar?</h3><p style="margin-bottom:12px">Digite seu nome completo. Ele vai aparecer no topo da sua folha de ponto, do jeito que você escrever.</p>
@@ -2905,7 +2906,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.23", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.25", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -2914,20 +2915,20 @@ function aplicaFonte() { const f = FONTES.find(x => x[0] === lsG("fonte", "padra
 function aplicaAparencia() { aplicaFonte(); document.documentElement.setAttribute("data-pal", lsG("pal", "oceano"));
   const t = lsG("tema", "auto"); if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
   const l = lsG("letra", "n"); document.body.style.zoom = l === "p" ? "0.92" : l === "g" ? "1.12" : "";
-  const c = lsG("clima", "1") === "1"; $("cena").style.display = c ? "" : "none"; $("btClima").style.display = c ? "" : "none";
+  const c = lsG("climaOn", "1") === "1"; $("cena").style.display = c ? "" : "none"; $("btClima").style.display = c ? "" : "none";
 }
 function marcaSeg(id, v) { [...$(id).querySelectorAll("[data-v]")].forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
 function preencheAjustesExtra() {
   carregaFontes(FONTES); $("aFonte").innerHTML = FONTES.map(f => `<button type="button" data-v="${f[0]}" style="font-family:'${f[3]}',sans-serif"><b>${f[1]}</b><small style="font-family:'${f[2]}',sans-serif">Ter. 08/12 · 08:00</small></button>`).join(""); marcaSeg("aFonte", lsG("fonte", "padrao"));
   marcaOpc("aFunc", "fn", config.funcao || "oper"); marcaSeg("aPal", lsG("pal", "oceano")); marcaSeg("aLetra", lsG("letra", "n")); marcaSeg("aTema", lsG("tema", "auto"));
-  $("aClimaOn").checked = lsG("clima", "1") === "1"; $("aVibra").checked = lsG("vibra", "1") === "1";
+  $("aClimaOn").checked = lsG("climaOn", "1") === "1"; $("aVibra").checked = lsG("vibra", "1") === "1";
   $("aVer").textContent = "Versão " + VERSAO; $("aVerData").textContent = "de " + VERSAO_DATA; $("aAtuMsg").textContent = "";
 }
 $("aPal").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("pal", b.dataset.v); marcaSeg("aPal", b.dataset.v); aplicaAparencia(); };
 $("aFonte").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("fonte", b.dataset.v); marcaSeg("aFonte", b.dataset.v); aplicaFonte(); };
 $("aLetra").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("letra", b.dataset.v); marcaSeg("aLetra", b.dataset.v); aplicaAparencia(); };
 $("aTema").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("tema", b.dataset.v); marcaSeg("aTema", b.dataset.v); aplicaAparencia(); };
-$("aClimaOn").onchange = () => { lsS("clima", $("aClimaOn").checked ? "1" : "0"); aplicaAparencia(); };
+$("aClimaOn").onchange = () => { lsS("climaOn", $("aClimaOn").checked ? "1" : "0"); aplicaAparencia(); };
 $("aVibra").onchange = () => { lsS("vibra", $("aVibra").checked ? "1" : "0"); if ($("aVibra").checked) try { navigator.vibrate && navigator.vibrate(120); } catch (e) {} };
 $("aAtu").onclick = () => { $("aAtuMsg").textContent = "Procurando…"; (window.checaVersao ? window.checaVersao() : Promise.resolve(null)).then(v => { $("aAtuMsg").textContent = v && v !== VERSAO ? "Nova versão " + v + " disponível. Toque em Atualizar no aviso laranja." : "✓ Você está na versão mais nova (" + VERSAO + ")."; }).catch(() => { $("aAtuMsg").textContent = "Sem internet agora. Tente de novo mais tarde."; }); };
 $("aBkp").onclick = async () => {
@@ -3217,6 +3218,7 @@ const AJ_IC = {
   som: ['#06b6d4', '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'],
   conv: ['#22c55e', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>'],
   dados: ['#1f6bff', '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'],
+  tempo: ['#0ea5e9', '<path d="M17.5 19H8a5 5 0 1 1 1.2-9.86A6 6 0 0 1 21 11.5a4 4 0 0 1-3.5 7.5z"/>'],
   sobre: ['#64748b', '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>']
 };
 let ajPgs = {}, ajAtual = "";
@@ -3232,10 +3234,23 @@ function ajMonta() {
   Object.entries(mapa).forEach(([k, el]) => { if (!el) return; el.classList.add("ajPg"); el.hidden = true; ajPgs[k] = el;
     const v = document.createElement("button"); v.type = "button"; v.className = "ajVolta"; v.textContent = "‹ Ajustes"; v.onclick = () => ajIr(""); el.prepend(v); });
   if (mapa.conv) mapa.conv.remove();
+  const tp = document.createElement("section"); tp.className = "ajS ajPg"; tp.hidden = true;
+  tp.innerHTML = `<button type="button" class="ajVolta">‹ Ajustes</button><h3 class="ajH">Previsão do tempo</h3>
+    <p class="nota">Já vem no automático: o céu do topo mostra o tempo de onde você estiver (sol, nublado, chuva ou trovoada), com a temperatura e o nome do lugar. Se quiser, fixe uma cidade.</p>
+    <div class="tpBox" id="ajTpAt"></div>
+    <label class="f" for="ajTpIn">Sua cidade</label><input type="text" id="ajTpIn" placeholder="Ex.: Itaboraí" autocomplete="off">
+    <div class="tpBts"><button type="button" class="pri" id="ajTpOk">Buscar cidade</button><button type="button" id="ajTpGps">Automático (onde eu estiver)</button></div>
+    <div class="msg" id="ajTpMsg"></div>`;
+  tp.querySelector(".ajVolta").onclick = () => ajIr("");
+  const tg = $("aClimaOn") && $("aClimaOn").closest("label"); if (tg) tp.appendChild(tg);
+  if (mapa.apar) mapa.apar.after(tp); else sh.appendChild(tp); ajPgs.tempo = tp;
+  const salvaCid = async cd => { localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); lsS("climaOn", "1"); $("aClimaOn").checked = true; aplicaAparencia(); $("ajTpMsg").className = "msg"; $("ajTpMsg").textContent = "Buscando a previsão…"; await buscaTempo(true); desenhaCena(); ajTempoTela(); $("ajTpMsg").className = "msg ok"; $("ajTpMsg").textContent = "Pronto! O céu do topo já mostra o tempo de " + cd.nome + "."; };
+  tp.querySelector("#ajTpOk").onclick = async () => { const n = $("ajTpIn").value.trim(); if (!n) return; $("ajTpMsg").className = "msg"; $("ajTpMsg").textContent = "Procurando…"; try { await salvaCid(await achaCidade(n)); } catch (x) { $("ajTpMsg").className = "msg err"; $("ajTpMsg").textContent = "Não achei essa cidade. Confira o nome."; } };
+  tp.querySelector("#ajTpGps").onclick = () => { $("ajTpMsg").className = "msg"; $("ajTpMsg").textContent = "Pegando a localização…"; navigator.geolocation.getCurrentPosition(async p => { const lat = +p.coords.latitude.toFixed(3), lon = +p.coords.longitude.toFixed(3); salvaCid({nome: await nomeDoLugar(lat, lon), lat, lon, auto: true}); }, () => { $("ajTpMsg").className = "msg err"; $("ajTpMsg").textContent = "Não deu para pegar a localização. Digite a cidade."; }, {timeout: 10000}); };
   const home = document.createElement("div"); home.className = "ajHome"; home.id = "ajHome";
   const it = (k, nome, dir) => `<button type="button" class="ajIt" data-aj="${k}"><span class="ic" style="background:${AJ_IC[k][0]}"><svg viewBox="0 0 24 24">${AJ_IC[k][1]}</svg></span>${nome}<span class="r"><span id="ajR_${k}">${dir || ""}</span><span class="ch">›</span></span></button>`;
   home.innerHTML = `<div class="ajPf" data-aj="perfil"><div class="av" id="ajIni">?</div><div style="min-width:0"><b id="ajNome">Seu nome</b><small id="ajMail"></small></div><span class="ed">Editar</span></div>
-    <div class="ajGr">${it("noti", "Notificações")}${it("apar", "Aparência")}${it("som", "Som e vibração")}</div>
+    <div class="ajGr">${it("noti", "Notificações")}${it("tempo", "Previsão do tempo")}${it("apar", "Aparência")}${it("som", "Som e vibração")}</div>
     <div class="ajGr">${it("conv", "Convidar colega")}${it("dados", "Minhas folhas e cópia")}${it("sobre", "Sobre o app")}</div>`;
   $("aTit").after(home);
   home.addEventListener("click", e => { const b = e.target.closest("[data-aj]"); if (!b) return; if (b.dataset.aj === "conv") { $("aConv").click(); return; } ajIr(b.dataset.aj); });
@@ -3244,14 +3259,19 @@ function ajResumo() {
   const n = (config.nome || "").trim(), p = n.split(/\s+/);
   $("ajIni").textContent = n ? (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase() : "?";
   $("ajNome").textContent = n || "Toque para colocar seu nome";
-  $("ajMail").innerHTML = [config.email, [config.tel, config.funcao === "adm" ? "Administrativo e Motorista" : "Técnicos"].filter(Boolean).join(" · ")].filter(Boolean).map(esc).join("<br>");
+  $("ajMail").innerHTML = [config.email, [config.tel, config.funcao === "adm" ? "Administrativo e Motorista" : "Manutenção/Operacional"].filter(Boolean).join(" · ")].filter(Boolean).map(esc).join("<br>");
   const ok = window.Notification && Notification.permission === "granted";
   $("ajR_noti").innerHTML = `<span class="bdg ${ok ? "" : "off"}">${ok ? "Ativadas" : "Desligadas"}</span>`;
   const pal = document.querySelector("#aPal button.on"); $("ajR_apar").textContent = pal ? pal.textContent.trim() : "";
   const som = document.querySelector("#aSom button.on"); $("ajR_som").textContent = som ? som.textContent.trim() : "";
   $("ajR_sobre").textContent = window.APP_VER || "";
+  const cdT = tempoCid(); $("ajR_tempo").textContent = cdT ? (tempo && tempo.cid === cdT.nome ? tempo.t + "° · " : "") + cdT.nome.split(" - ")[0] : "Escolher cidade";
 }
-function ajIr(k) {
+function ajTempoTela() {
+  const cd = tempoCid(), b = $("ajTpAt"); if (!b) return;
+  b.innerHTML = cd ? `<div class="tpCid">${esc(cd.nome)}</div>${tempo && tempo.cid === cd.nome ? `<div class="tpNow"><b>${tempo.t}°</b> ${NOME_COD(tempo.cod)}</div><div class="tpDia">Hoje: mín ${tempo.min}° · máx ${tempo.max}°${tempo.chuva != null ? ` · chuva ${tempo.chuva}%` : ""}</div>` : `<div class="tpDia">Buscando…</div>`}` : `<div class="tpCid">Nenhuma cidade escolhida</div><div class="tpDia">Digite sua cidade abaixo.</div>`;
+}
+function ajIr(k) { if (k === "tempo") { ajTempoTela(); buscaTempo().then(ajTempoTela); }
   ajAtual = k; $("ajHome").hidden = !!k; Object.entries(ajPgs).forEach(([x, el]) => el.hidden = x !== k);
   $("aTit").hidden = !!k; $("aSalvar").hidden = k !== "perfil"; $("aMsg").textContent = "";
   if (!k) ajResumo(); try { document.querySelector("#ovA .ajSh").scrollTop = 0; } catch (e) {}
@@ -3282,6 +3302,7 @@ const ICO = {
   noite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg>'};
 const CEUS = {manha: "#3a86cf", tarde: "#185FA5", entardecer: "#b5562a", noite: "#042C53", nublado: "#3b5670", chuva: "#2b4257", trovoada: "#1c2633", neve: "#5b7894"};
 const lsClima = () => { try { return localStorage.getItem("folha3:clima") || "auto"; } catch (e) { return "auto"; } };
+try { if (localStorage.getItem("folha3:climaMig") !== "2") { localStorage.setItem("folha3:clima", "auto"); localStorage.setItem("folha3:climaOn", "1"); localStorage.setItem("folha3:climaMig", "2"); } } catch (e) {}
 let clima = lsClima();
 const rnd = (a, b) => a + Math.random() * (b - a);
 function nuvens(n, cor) { let h = ""; for (let i = 0; i < n; i++) { const w = rnd(70, 130), top = rnd(-4, 40), dur = rnd(28, 55), del = -rnd(0, dur); h += `<div class="nuvem" style="top:${top}px;width:${w}px;animation-duration:${dur}s;animation-delay:${del}s;--nc:${cor}"><i style="left:0;top:8px;width:${w * .45}px;height:14px"></i><i style="left:${w * .2}px;top:0;width:${w * .5}px;height:22px"></i><i style="left:${w * .5}px;top:6px;width:${w * .45}px;height:16px"></i></div>`; } return h; }
@@ -3300,8 +3321,26 @@ function codClima(cod, dia) {
   return dia ? periodoDoDia().replace("noite", "tarde") : "noite";
 }
 const NOME_COD = c => c >= 95 ? "Trovoada" : (c >= 71 && c <= 77) || c === 85 || c === 86 ? "Neve" : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? "Chuva" : c === 45 || c === 48 ? "Neblina" : c === 3 ? "Nublado" : c === 2 ? "Parcialmente nublado" : "Céu limpo";
+const BASE_TP = {nome: "Itaboraí", lat: -22.744, lon: -42.859, auto: true};
+async function nomeDoLugar(lat, lon) {
+  try { const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`), j = await r.json(); return j.city || j.locality || j.principalSubdivision || "Minha região"; } catch (e) { return "Minha região"; }
+}
+let tpPegando = false;
+function localAuto() {
+  return new Promise(ok => {
+    const atual = tempoCid(); if (atual && !atual.auto) return ok(atual);
+    if (!navigator.geolocation || tpPegando) { if (!atual) localStorage.setItem("folha3:tempoCid", JSON.stringify(BASE_TP)); return ok(tempoCid()); }
+    tpPegando = true;
+    navigator.geolocation.getCurrentPosition(async p => {
+      const lat = +p.coords.latitude.toFixed(3), lon = +p.coords.longitude.toFixed(3);
+      let cd = atual && atual.auto && Math.abs(atual.lat - lat) < 0.05 && Math.abs(atual.lon - lon) < 0.05 && atual.nome !== BASE_TP.nome ? atual : {nome: await nomeDoLugar(lat, lon), lat, lon, auto: true};
+      localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); tpPegando = false; ok(cd);
+    }, () => { tpPegando = false; if (!atual) localStorage.setItem("folha3:tempoCid", JSON.stringify(BASE_TP)); ok(tempoCid()); }, {timeout: 12000, maximumAge: 20 * 60 * 1000});
+  });
+}
 async function buscaTempo(forcar) {
-  const cd = tempoCid(); if (!cd || !navigator.onLine) return;
+  if (!navigator.onLine) return; if (!tempoCid() || tempoCid().auto) await localAuto();
+  const cd = tempoCid(); if (!cd) return;
   if (!forcar && tempo && tempo.cid === cd.nome && Date.now() - tempo.em < 30 * 60 * 1000) return;
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${cd.lat}&longitude=${cd.lon}&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=auto`), j = await r.json();
@@ -3332,7 +3371,7 @@ function desenhaCena() {
   else if (c === "trovoada") h = '<div class="flash"></div>' + nuvens(5, "rgba(160,170,190,.35)") + gotas(55, "gota") + '<svg class="raio" viewBox="0 0 22 40"><path d="M13 0 L3 22 H11 L7 40 L20 14 H12 L17 0Z" fill="#FFE08A"/></svg>';
   else if (c === "neve") h = nuvens(3, "rgba(255,255,255,.35)") + gotas(35, "floco");
   $("cena").innerHTML = h;
-  $("btClima").innerHTML = `<span style="width:22px;height:22px;display:inline-flex">${ICO[clima === "auto" ? (c === "noite" ? "noite" : c === "manha" || c === "tarde" || c === "entardecer" ? "sol" : c) : clima]}</span>` + (real ? `<b class="tpT">${tempo.t}°</b>` : "");
+  $("btClima").innerHTML = `<span style="width:22px;height:22px;display:inline-flex">${ICO[clima === "auto" ? (c === "noite" ? "noite" : c === "manha" || c === "tarde" || c === "entardecer" ? "sol" : c) : clima]}</span>` + (real ? `<span class="tpTx"><b class="tpT">${tempo.t}°</b><small>${esc(String(tempo.cid).split(" - ")[0])}</small></span>` : "");
   $("btClima").classList.toggle("comT", !!real);
   $("btClima").setAttribute("aria-label", "Clima: " + (clima === "auto" ? "automático" : CLIMAS.find(x => x[0] === clima)[1]));
 }
@@ -3352,7 +3391,7 @@ $("climas").onclick = async e => { e.stopPropagation(); const tp = e.target.clos
     if (tp.dataset.tp === "ok") { const n = $("tpIn").value.trim(); if (!n) return; m.textContent = "Procurando…";
       try { const cd = await achaCidade(n); localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); await buscaTempo(true); abreClimas(); } catch (x) { m.textContent = "Não achei essa cidade. Confira o nome."; } return; }
     if (tp.dataset.tp === "gps") { m.textContent = "Pegando a localização…";
-      navigator.geolocation.getCurrentPosition(async p => { const cd = {nome: "Minha localização", lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3)};
+      navigator.geolocation.getCurrentPosition(async p => { const la = +p.coords.latitude.toFixed(3), lo = +p.coords.longitude.toFixed(3), cd = {nome: await nomeDoLugar(la, lo), lat: la, lon: lo, auto: true};
         localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); await buscaTempo(true); abreClimas(); },
         () => { m.textContent = "Não deu para pegar a localização. Digite a cidade."; }, {timeout: 10000}); return; }
     return; }
@@ -3416,7 +3455,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.23"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.25"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
