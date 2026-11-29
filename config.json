@@ -1,5 +1,6 @@
 {
- "versao": "1.0.11",
+ "versao": "1.0.12",
+ "nota": "Agora o aviso de atualiza\u00e7\u00e3o mostra o que mudou. Tamb\u00e9m: sal\u00e1rio na aba Horas e aviso de e-mail entregue uma vez s\u00f3.",
  "rh": "marcioprojetosapk@gmail.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
