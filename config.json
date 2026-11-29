@@ -1,6 +1,6 @@
 {
- "versao": "1.0.17",
- "nota": "Tela Confirmar envio antes de mandar ao RH, e escala no WhatsApp chega leg\u00edvel com link para abrir no app.",
+ "versao": "1.0.18",
+ "nota": "Lista de unidades agora vem da planilha: unidades novas aprovadas aparecem para todos.",
  "rh": "marcioprojetosapk@gmail.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {

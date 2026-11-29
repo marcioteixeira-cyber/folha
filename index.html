@@ -972,6 +972,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.18</b> · Lista de unidades atualizada pela planilha de controle.</li>
 <li><b>Versão 1.0.17</b> · Confirmar envio antes de mandar ao RH. Escala no WhatsApp chega legível, com link para abrir no app.</li>
 <li><b>Versão 1.0.15</b> · Aviso de folha entregue chega mesmo com o app fechado.</li>
 <li><b>Versão 1.0.14</b> · Botão Ativar notificações corrigido no iPhone.</li>
@@ -1784,7 +1785,12 @@ function usaDigitado() { const v = $("whIn").value.trim().replace(/\s+/g, " "); 
 $("whUse").onclick = usaDigitado; $("whIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); usaDigitado(); } });
 $("whOv").onclick = e => { if (e.target.id === "whOv") fechaRoleta(); };
 $("wh").addEventListener("click", e => { const d = e.target.closest("#wh > div:not(.wp)"); if (!d) return; const i = [...$("wh").querySelectorAll("div:not(.wp)")].indexOf(d); $("wh").scrollTo({top: i * 44, behavior: "smooth"}); });
-function listaUni(tipo) { const outros = (config.locais || []).filter(l => !PLAT.includes(l) && !TERRA.includes(l)); return tipo === "terra" ? [...TERRA, ...outros] : tipo === "plantao" ? ["Casa", "Escritório", "Base", ...outros.filter(x => !["Casa", "Escritório", "Base"].includes(x))] : tipo === "sobreaviso" ? ["Hotel", "Casa", "Base"] : [...PLAT, ...TERRA, ...outros]; }
+function locaisOf() { try { return JSON.parse(localStorage.getItem("folha3:locaisOf") || "[]"); } catch (e) { return []; } }
+function listaUni(tipo) { const of = locaisOf(), fora = of.filter(x => !x.ativo).map(x => x.nome), g = tipo === "terra" ? "Terra" : tipo === "plantao" ? "Plantão" : tipo === "sobreaviso" ? "Sobreaviso" : "";
+  const daNuvem = of.filter(x => x.ativo && (!g || x.onde === g || x.onde === "Todos")).map(x => x.nome);
+  const outros = [...daNuvem, ...(config.locais || [])].filter((l, i, a) => !PLAT.includes(l) && !TERRA.includes(l) && !fora.includes(l) && a.indexOf(l) === i);
+  return listaUni0(tipo, outros).filter(l => !fora.includes(l)); }
+function listaUni0(tipo, outros) { return tipo === "terra" ? [...TERRA, ...outros] : tipo === "plantao" ? ["Casa", "Escritório", "Base", ...outros.filter(x => !["Casa", "Escritório", "Base"].includes(x))] : tipo === "sobreaviso" ? ["Hotel", "Casa", "Base", ...outros.filter(x => !["Hotel", "Casa", "Base"].includes(x))] : [...PLAT, ...TERRA, ...outros]; }
 const unisSel = () => $("uni").value.split(" / ").map(x => x.trim()).filter(Boolean);
 function setUnis(ps) { $("uni").value = ps.join(" / "); osDaUni(); chipsUni("chips", tipoEd); mostra(); atualizaDia(); }
 $("fTipo").onclick = () => { $("tipoEnt").hidden = true; const L = tiposAtuais(); abreRoleta("Tipo de serviço", L.map(x => x[1]), nomeTipo(tipoEd) || L[0][1], v => { const t = (L.find(x => x[1] === v) || [])[0]; if (!t || t === tipoEd) return; const tinha = tipoEd; setTipo(t); if (tinha && !["embarcado", "terra", "plantao", "sobreaviso"].includes(t)) {} const precisa = ["embarcado", "terra", "plantao", "sobreaviso"].includes(t) && !(ADM() && t === "terra"); if (precisa && !unisSel().length) setTimeout(() => $("fUni").click(), 300); }); };
@@ -2386,6 +2392,29 @@ async function checaEntrega2() {
   }
   if (mud) { envSet(o); renderRhStatus(); }
 }
+/* ---------- planilha de controle (anônimo) ---------- */
+function devId() { let d = localStorage.getItem("folha3:dev"); if (!d) { d = "#" + Math.random().toString(16).slice(2, 7).toUpperCase(); try { localStorage.setItem("folha3:dev", d); } catch (e) {} } return d; }
+const grupoTipo = t => ["terra", "aso"].includes(t) ? "Terra" : t === "plantao" ? "Plantão" : t === "sobreaviso" ? "Sobreaviso" : ["embarcado", "folgaemb", "viagem"].includes(t) ? "Embarcado" : "Todos";
+let ctrlRodando = false, ctrlUlt = 0;
+async function sincControle() {
+  if (!scriptURL() || ctrlRodando || !navigator.onLine || Date.now() - ctrlUlt < 60000) return; ctrlRodando = true; ctrlUlt = Date.now();
+  try {
+    const hoje = new Date().toISOString().slice(0, 10), dev = devId();
+    if (localStorage.getItem("folha3:pingDia") !== hoje) {
+      const env = Object.keys(config.enviadas || {}).sort(), ult = env[env.length - 1];
+      const so = /iP(hone|ad|od)/.test(navigator.userAgent) ? "iPhone" : /Android/.test(navigator.userAgent) ? "Android" : "Outro";
+      await postScript({acao: "ping", dev, versao: window.APP_VER || "", so, envios: env.length, ultEnvio: ult ? perTxtDe(ult) : ""});
+      localStorage.setItem("folha3:pingDia", hoje);
+    }
+    let f = []; try { f = JSON.parse(localStorage.getItem("folha3:filaUni") || "[]"); } catch (e) {}
+    while (f.length) { const u = f[0]; await postScript({acao: "unidade", nome: u.nome, grupo: grupoTipo(u.tipo), dev}); f.shift(); localStorage.setItem("folha3:filaUni", JSON.stringify(f)); }
+    const r = await fetch(scriptURL() + "?acao=locais"), j = await r.json();
+    if (j && j.ok && Array.isArray(j.locais)) localStorage.setItem("folha3:locaisOf", JSON.stringify(j.locais));
+  } catch (e) {} finally { ctrlRodando = false; }
+}
+function perTxtDe(k) { try { const a = new Date(k.slice(2) + "T12:00:00"), b = new Date(a.getFullYear(), a.getMonth() + 1, 19); const f = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0"); return f(a) + " a " + f(b) + "/" + b.getFullYear(); } catch (e) { return k; } }
+setTimeout(sincControle, 8000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(sincControle, 3000); });
 let filaRodando = false;
 function tentaFila() { if (filaRodando) return; let p = null; try { p = JSON.parse(localStorage.getItem("folha3:envFila") || "null"); } catch (e) {} if (p && navigator.onLine && scriptURL()) { filaRodando = true; enviaRH(p).catch(() => {}).finally(() => { filaRodando = false; }); } }
 window.addEventListener("online", tentaFila);
@@ -2803,7 +2832,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.17", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.18", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3222,7 +3251,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.17";
+  var APP_VER="1.0.18"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho); esconde('#ccCard',!r.contracheque);}
