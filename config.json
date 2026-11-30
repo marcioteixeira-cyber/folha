@@ -1,6 +1,6 @@
 {
- "versao": "1.0.26",
- "nota": "Espelho de ponto igual \u00e0 folha da empresa, regra da Technip (9h normais), turno que termina no dia seguinte e c\u00e9u nublado \u00e0 noite.",
+ "versao": "1.0.28",
+ "nota": "Viagem montando a rota tocando nos lugares, salvar mais f\u00e1cil, semana com bolinhas e atalhos no Dia, Enviar com progresso e acompanhamento do envio.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {

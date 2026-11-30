@@ -488,7 +488,7 @@ body.naDia .dnav{position:sticky;top:0;z-index:4;background:var(--bg);padding:ma
 #mais>summary::-webkit-details-marker{display:none}
 #mais[open]>summary{color:inherit}
 #mais .acts{margin:6px 0 12px}
-.dia-p1 #mais,.dia-p2 #mais,.dia-p1 #resumo,.dia-p2 #resumo,.dia-p1 #salvarProx,.dia-p2 #salvarProx{display:none!important}
+.dia-p1 #mais,.dia-p2 #mais,.dia-p1 #resumo,.dia-p2 #resumo{display:none!important}
 #resumo{font-size:15px;font-weight:650;text-align:center;margin:0 0 8px;line-height:1.3}
 #resumo:empty{display:none}
 .sbBtns{display:flex;gap:8px}.sbBtns #salvar{flex:1.3}.sbBtns #salvarProx{flex:1;min-height:52px;border-radius:14px;font-weight:650;font-size:14px;line-height:1.15;white-space:nowrap}.vRow .tg{white-space:nowrap}
@@ -769,6 +769,55 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 .mais1.on i{border:0;background:var(--pri,#1f6bff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
 table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:800;color:#1f4e8c;padding-right:0}
 .espRes{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:12px;margin:10px 4px 0;color:#111}.espRes span{display:flex;justify-content:space-between;border-bottom:1px dotted #ccc;padding:2px 0}
+
+/* topo: respeita a barra do iPhone, logo maior e céu de verdade por cima do tema */
+.top{padding-top:calc(max(env(safe-area-inset-top), 0px) + 12px)!important}
+.logoTop{width:58px!important;height:58px!important;border-radius:15px!important}
+html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,color-mix(in srgb,var(--ceuAtual) 72%,#000) 100%)!important}
+
+/* ---- 1.0.28: semana, atalhos, passos, salvar, viagem, enviar, animações ---- */
+.dSem{display:flex;gap:6px;margin:2px 0 10px}.dSem button{flex:1;min-width:0;border-radius:14px!important;padding:6px 0 7px!important;border:1.5px solid var(--line)!important;background:var(--card)!important;color:var(--mut)!important;font-weight:800;font-size:11px;line-height:1.1;min-height:0!important;display:flex;flex-direction:column;align-items:center}
+.dSem button b{font-size:17px;color:var(--tx)}.dSem button i{width:8px;height:8px;border-radius:50%;margin-top:4px;background:var(--c,#cbd5e1);transition:background .6s}
+.dSem button.on{background:var(--pri,#1f6bff)!important;border-color:var(--pri,#1f6bff)!important;color:#cfe0ff!important}.dSem button.on b{color:#fff}.dSem button.on i{background:#fff}
+.dAtal{display:flex;gap:6px;overflow-x:auto;margin:0 -2px 10px;padding:2px;scrollbar-width:none}.dAtal::-webkit-scrollbar{display:none}
+.dAtal button{flex:none;border-radius:12px!important;border:2px solid var(--line)!important;background:var(--card)!important;color:var(--tx)!important;font-weight:800;font-size:13px;padding:8px 11px!important;min-height:40px!important;white-space:nowrap}
+.dAtal button.hi{border-color:var(--pri,#1f6bff)!important;color:var(--pri,#1f6bff)!important;background:light-dark(#eaf1ff,#14315a)!important}
+.passos{gap:6px!important}.passos i{display:none}.passos span{flex:1;text-align:center;border-radius:12px!important;padding:8px 4px!important;border-width:2px!important;cursor:pointer;background:var(--card)}
+.passos span.ok{background:light-dark(#dcfce7,#14532d)!important;border-color:#22c55e!important;color:light-dark(#166534,#86efac)!important}
+.passos span.at{background:var(--card)!important;color:var(--pri,#1f6bff)!important;border-color:var(--pri,#1f6bff)!important;box-shadow:0 0 0 4px rgba(31,107,255,.15);animation:psPisca 1.6s ease-in-out infinite}
+@keyframes psPisca{50%{box-shadow:0 0 0 7px rgba(31,107,255,.06)}}
+.passos span.pop{animation:psPop .45s cubic-bezier(.3,1.6,.6,1)}@keyframes psPop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.sbFalta{background:#fff7ed;border:1.5px solid #fdba74;border-radius:12px;padding:8px 10px;font-size:13.5px;color:#9a3412;font-weight:700;margin-bottom:8px}.sbFalta a{color:#9a3412;text-decoration:underline;cursor:pointer}
+.sbRes{display:flex;gap:10px;align-items:center;margin-bottom:8px}.sbD{width:46px;height:46px;border-radius:12px;background:light-dark(#eaf1ff,#14315a);color:var(--pri,#1f6bff);display:grid;place-items:center;text-align:center;font-weight:900;font-size:18px;line-height:1;flex:none}
+.sbD small{display:block;font-size:9px;margin-top:2px}.sbRes b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sbRes span{font-size:12.5px;color:var(--mut)}
+.sbBtns{flex-direction:column!important;gap:4px!important}.sbBtns #salvarProx{min-height:54px!important;font-size:17px!important;font-weight:850!important;border-radius:16px!important;color:#fff!important;background:linear-gradient(135deg,var(--pri,#1f6bff),#18b4e8)!important;border:0!important;white-space:normal!important}
+.sbBtns #salvar{min-height:36px!important;background:transparent!important;border:0!important;color:var(--pri,#1f6bff)!important;font-weight:800!important;font-size:14.5px!important;box-shadow:none!important}
+.salvaBar.falta .sbBtns #salvarProx{background:light-dark(#e3e9f3,#253650)!important;color:light-dark(#8193b2,#7d8fae)!important}
+.salvaBar #dMsg:empty{display:none}.salvaBar.falta #dMsg{display:none}
+.sbToast{background:#16a34a;color:#fff;border-radius:14px;padding:10px 12px;font-weight:800;margin-bottom:8px;display:flex;gap:10px;align-items:center;animation:psPop .45s}
+.sbToast i{width:26px;height:26px;border-radius:50%;background:#fff;color:#16a34a;display:grid;place-items:center;font-style:normal;flex:none}.sbToast small{display:block;font-weight:600;opacity:.92;font-size:12px}
+.sbVolta{width:100%;background:transparent!important;border:0!important;color:var(--pri,#1f6bff)!important;font-weight:800;min-height:32px!important}
+.vSeg{display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px;background:light-dark(#e3ebf8,#1b2a42);border-radius:14px;padding:4px}
+.vSeg button{border:0!important;background:transparent!important;border-radius:11px!important;font-weight:850;font-size:14px;color:var(--mut)!important;min-height:42px!important;padding:0!important}
+.vSeg button.on{background:var(--card)!important;color:var(--pri,#1f6bff)!important;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.rotaV{background:#0b2a55;color:#fff;border-radius:14px;padding:9px 10px;margin:4px 0 4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:48px}
+.rotaV .p{background:rgba(255,255,255,.15);border-radius:10px;padding:6px 9px;font-weight:800;font-size:14px;display:inline-flex;gap:6px;align-items:center}.rotaV .p i{font-style:normal;opacity:.65;cursor:pointer;font-size:12px}
+.rotaV .ar{color:#7dd3fc;font-weight:900}.rotaV .vz{opacity:.7;font-size:13px;font-weight:600}
+.rotaAc{display:flex;justify-content:space-between;margin-bottom:4px}.lugV button.us{border-color:var(--pri,#1f6bff)!important;background:light-dark(#eaf1ff,#14315a)!important;color:var(--pri,#1f6bff)!important}
+.envProg{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.envRing{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;flex:none}.envRing div{width:70px;height:70px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:900;font-size:22px;line-height:1}
+.envRing small{display:block;font-size:10px;color:var(--mut);margin-top:2px}.envProg b{font-size:16px}.envProg .dz{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.envProg .dz button{border-radius:99px!important;padding:4px 10px!important;min-height:30px!important;font-size:12.5px;font-weight:800;background:light-dark(#eaf1ff,#14315a)!important;color:var(--pri,#1f6bff)!important;border:0!important}
+#rhEnviar.travado{background:light-dark(#e3e9f3,#253650)!important;color:light-dark(#8193b2,#7d8fae)!important}
+#rhEnviar.liberado{background:linear-gradient(135deg,#16a34a,#22c55e)!important;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:envPulso 2s infinite}@keyframes envPulso{70%{box-shadow:0 0 0 12px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.envTrack{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}.envTrack .tl{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px;font-weight:700}
+.envTrack .tl i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px;font-weight:900;flex:none;background:#cbd5e1}.envTrack .tl.ok i{background:#22c55e}.envTrack .tl.no{opacity:.55}
+.bigIc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bigIc button{display:flex!important;flex-direction:column;align-items:center;gap:6px;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:12px 4px!important;font-weight:800;font-size:13px;color:var(--tx)!important;min-height:0!important}
+.bigIc i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}.bigIc svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.confete{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.confete i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:confCai linear forwards}
+@keyframes confCai{to{transform:translateY(110vh) rotate(720deg)}}
+#t-dia .salvaBar{display:block!important}.salvaBar [hidden],.envTrack[hidden]{display:none!important}.salvaBar .sbBtns{display:flex!important;width:100%}.salvaBar .sbBtns button{width:100%!important;flex:none!important}
+.vSel>div[hidden]{display:none!important}.vSel .vSeg button{min-height:42px!important;flex-direction:row!important;outline:0!important}.vSel .vSeg button::after{content:none!important}
 </style>
 </head>
 <body>
@@ -807,6 +856,8 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
 
   <section class="tab" id="t-dia">
     <div class="dnav"><button id="dAnt" aria-label="Dia anterior">‹</button><h2 id="dTit">—</h2><button id="dProx" aria-label="Próximo dia">›</button></div>
+    <div class="dSem" id="dSem"></div>
+    <div class="dAtal" id="dAtal"></div>
     <div id="dFer" class="nota"></div>
     <div class="ponto" id="ponto" hidden></div>
     <div class="bordo" id="bordo" hidden></div>
@@ -839,11 +890,13 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
       <label class="ck"><input type="checkbox" id="asoFEsp"> Estava de folga espontânea</label>
       <p class="nota" id="asoNota" style="margin:6px 0 0"></p></div>
     <div id="secDesc"><div class="lbx">Na folha vai sair <span style="font-weight:500">(pode editar)</span></div><input type="text" id="descTxt" autocomplete="off"><button type="button" class="lk" id="descVolta" hidden>Voltar ao texto automático</button></div>
-    <div class="vSel" id="vSel"><p class="nota" style="margin:0 0 6px">Toque na viagem que você fez:</p><div><button type="button" id="vsIda">Ida<small>embarque</small></button><button type="button" id="vsVolta">Volta<small>desembarque</small></button></div></div>
+    <div class="vSel" id="vSel"><p class="nota" style="margin:0 0 6px">Qual viagem você fez?</p><div class="vSeg"><button type="button" data-vs="ida">Só ida</button><button type="button" data-vs="volta">Só volta</button><button type="button" data-vs="ambas">Ida e volta</button></div><button type="button" class="lk" id="vTrab" style="margin-top:8px;font-size:14px;min-height:38px;padding:6px 12px">+ Trabalhei neste dia também</button><div hidden><button type="button" id="vsIda"></button><button type="button" id="vsVolta"></button></div></div>
     <div class="grupo e" id="gIda">
       <h3 id="gIdaT">Viagem de ida · embarque</h3>
-      <label class="f" for="trIda">Trecho</label><input type="text" id="trIda" placeholder="Cachoeiras X Rio" autocomplete="off">
-      <div class="chips cid" data-alvo="trIda"></div>
+      <div class="lbx">Toque nos lugares, na ordem</div><div class="rotaV" data-rota="trIda"></div>
+      <div class="rotaAc"><button type="button" class="lk" data-rdesf="trIda">↶ Desfazer último</button><button type="button" class="lk" data-rlimpa="trIda">Limpar rota</button></div>
+      <div class="chips cid lugV" data-alvo="trIda"></div>
+      <input type="text" id="trIda" placeholder="Escreva o lugar e toque em OK" autocomplete="off" hidden><button type="button" class="lk" data-resc="trIda">+ Escrever outro lugar</button>
       <div class="h2"><div><label for="embarque0">Saída</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="embarque0"></div><div><label for="embarque3">Chegada</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="embarque3"></div></div>
       <div class="h2 iv" id="ivembarque"><div><label for="embarque1">Início intervalo</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="embarque1"></div><div><label for="embarque2">Fim intervalo</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="embarque2"></div></div>
       <div class="lks"><button type="button" class="lk" data-iv="embarque">+ Intervalo</button><button type="button" class="lk" data-rm="ida">Remover ida</button></div>
@@ -857,8 +910,10 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
     <div class="vRow" id="vRow"><button type="button" class="tg e" id="tgIda">+ Viagem de ida</button><button type="button" class="tg d" id="tgVolta">+ Viagem de volta</button></div>
     <div class="grupo d" id="gVolta">
       <h3 id="gVoltaT">Viagem de volta · desembarque</h3>
-      <label class="f" for="trVolta">Trecho</label><input type="text" id="trVolta" placeholder="Rio X Cachoeiras" autocomplete="off">
-      <div class="chips cid" data-alvo="trVolta"></div>
+      <div class="lbx">Toque nos lugares, na ordem</div><div class="rotaV" data-rota="trVolta"></div>
+      <div class="rotaAc"><button type="button" class="lk" data-rdesf="trVolta">↶ Desfazer último</button><button type="button" class="lk" data-rlimpa="trVolta">Limpar rota</button></div>
+      <div class="chips cid lugV" data-alvo="trVolta"></div>
+      <input type="text" id="trVolta" placeholder="Escreva o lugar e toque em OK" autocomplete="off" hidden><button type="button" class="lk" data-resc="trVolta">+ Escrever outro lugar</button>
       <div class="h2"><div><label for="desembarque0">Saída</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="desembarque0"></div><div><label for="desembarque3">Chegada</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="desembarque3"></div></div>
       <div class="h2 iv" id="ivdesembarque"><div><label for="desembarque1">Início intervalo</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="desembarque1"></div><div><label for="desembarque2">Fim intervalo</label><input type="text" inputmode="numeric" class="hr" readonly placeholder="--:--" autocomplete="off" id="desembarque2"></div></div>
       <div class="lks"><button type="button" class="lk" data-iv="desembarque">+ Intervalo</button><button type="button" class="lk" data-rm="volta">Remover volta</button></div>
@@ -873,7 +928,7 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
     <div class="repRow" id="repRow"><div><label class="f" for="repetir">Repetir este dia até</label><select id="repetir"></select></div><button id="copiar">Copiar dia anterior</button></div>
     <div class="acts"><button id="limpar">Limpar dia</button></div>
     </details>
-    <div class="salvaBar"><div class="msg" id="dMsg"></div><div id="resumo"></div><div class="sbBtns"><button class="pri" id="salvar">Salvar dia</button><button id="salvarProx">Salvar e<br>próximo dia ›</button></div></div>
+    <div class="salvaBar"><div class="sbToast" id="sbToast" hidden></div><div class="sbFalta" id="sbFalta" hidden></div><div class="sbRes" id="sbRes" hidden><div class="sbD" id="sbD"></div><div style="min-width:0"><b id="sbT"></b><span id="sbS"></span></div></div><div class="msg" id="dMsg"></div><div id="resumo" hidden></div><div class="sbBtns"><button class="pri" id="salvarProx">Salvar e ir para o próximo ›</button><button id="salvar">Só salvar este dia</button></div><button type="button" class="sbVolta" id="sbPular" hidden>Pular este dia ›</button><button type="button" class="sbVolta" id="sbVolta" hidden></button></div>
   </section>
 
   <section class="tab" id="t-horas">
@@ -893,6 +948,8 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
     <h2>Enviar</h2>
     <div class="card envC">
       <div class="ctit"><i class="nb" style="background:#1f7aff">1</i>Enviar ao RH</div>
+      <div class="envProg" id="envProg"></div>
+      <div class="envTrack" id="envTrack" hidden></div>
       <div class="toBox" id="rhPara"></div>
       <div class="info w" id="vzBox" hidden><b id="vzTxt"></b><div id="vzDias" style="margin-top:4px"></div><button type="button" class="pri" id="preencher" style="width:100%;margin-top:10px;min-height:46px">Preencher agora</button><p class="nota" style="margin:8px 0 0">A folha só pode ser enviada com todos os dias marcados. Para só olhar, use "Ver folha".</p></div>
       <div class="okL" id="okL" hidden></div>
@@ -914,9 +971,12 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
       <div class="ctit"><i class="nb" style="background:#1f9d55">2</i>Compartilhar com um colega</div>
       <p class="nota" style="margin-top:0">Funciona a qualquer momento, mesmo com a folha pela metade.</p>
       <div class="avP" id="parcialAv" hidden></div>
-      <div class="g3c"><button type="button" class="cWa" id="cpWa">WhatsApp</button><button type="button" class="cEm" id="cpEm">E-mail</button><button type="button" id="cpOu">Outros</button></div>
-      <button type="button" class="scB" id="escComp">Compartilhar minha escala (para o colega ver ou copiar)</button>
-      <button type="button" class="scB" id="escAbrir">Abrir escala que recebi de um colega</button>
+      <div class="bigIc">
+        <button type="button" id="cpWa"><i style="background:#25d366"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.6z"/></svg></i>WhatsApp</button>
+        <button type="button" id="escComp"><i style="background:#1f6bff"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg></i>Minha folha</button>
+        <button type="button" id="escAbrir"><i style="background:#f97316"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 15l3 3 3-3"/></svg></i>Abrir folha</button>
+      </div>
+      <div class="g3c" style="margin-top:8px;grid-template-columns:1fr 1fr!important;display:grid"><button type="button" class="cEm" id="cpEm">Mandar por e-mail</button><button type="button" id="cpOu">Outros apps</button></div>
       <div class="msg" id="cMsg"></div>
       <div hidden><button id="comp"></button><div id="links"></div></div>
     </div>
@@ -1034,6 +1094,8 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.28</b> · Viagem tocando nos lugares (ida, volta ou as duas), botão Salvar e ir para o próximo dia, semana com bolinhas, atalhos de 1 toque, Enviar com anel de progresso e acompanhamento do envio.</li>
+<li><b>Versão 1.0.27</b> · Céu do topo com a cor do tempo de verdade, topo abaixo da barra do iPhone e logo maior.</li>
 <li><b>Versão 1.0.26</b> · Espelho igual à folha da empresa, regra da Technip, turno até o dia seguinte e céu nublado à noite.</li>
 <li><b>Versão 1.0.25</b> · Tempo automático pela localização, com temperatura e nome do lugar. Função Manutenção/Operacional.</li>
 <li><b>Versão 1.0.23</b> · Função Técnicos no lugar de Operacional.</li>
@@ -1792,7 +1854,7 @@ function mostra() {
   $("gTrab").style.display = sem || fixoSemServ ? "none" : "";
   $("gIda").style.display = vIda ? "" : "none"; $("tgIda").style.display = vIda || fixoSemServ || sem ? "none" : "";
   $("gVolta").style.display = vVolta ? "" : "none"; $("tgVolta").style.display = vVolta || fixoSemServ || sem ? "none" : "";
-  $("vSel").style.display = sem ? "" : "none"; $("vsIda").classList.toggle("on", vIda); $("vsVolta").classList.toggle("on", vVolta);
+  $("vSel").style.display = sem ? "" : "none"; document.querySelectorAll("#vSel [data-vs]").forEach(b => b.classList.toggle("on", b.dataset.vs === (vIda && vVolta ? "ambas" : vIda ? "ida" : vVolta ? "volta" : "")));
   $("secUni").style.display = fixoSemServ ? "none" : ""; $("secOs").style.display = fixoSemServ ? "none" : "";
   for (const c of ["embarque", "desembarque"]) $("iv" + c).classList.toggle("on", !!($(c + "1").value || $(c + "2").value) || $("iv" + c).dataset.f === "1");
   document.querySelector('[data-rm="ida"]').textContent = adm ? "Remover trecho" : "Remover ida"; document.querySelector('[data-rm="volta"]').textContent = adm ? "Remover trecho" : "Remover volta";
@@ -1808,7 +1870,7 @@ function mostra() {
   $("vRow").style.display = $("tgIda").style.display === "none" && $("tgVolta").style.display === "none" ? "none" : "";
   renderPres((precisaUni && uniOk) || (adm && tipoEd === "terra")); renderPassos(precisaUni || (adm && tipoEd === "terra"), uniOk);
   const semRel = !!tipoEd && (sem || fixoSemServ); $("relBox").style.display = semRel ? "none" : ""; if (!semRel) $("gTrab").style.display = nTurnos > 1 ? "" : "none";
-  renderCampos2(); renderRel(); marcaAlvo();
+  renderCampos2(); renderRel(); marcaAlvo(); try { renderRotas(); } catch (e) {}
 }
 /* ---- relógio em cima + roleta ---- */
 const REL = [["ini", "ti0", "Início"], ["iv1", "ta0", "Intervalo"], ["iv2", "tb0", "Retorno"], ["fim", "tf0", "Término"]];
@@ -1829,7 +1891,7 @@ function renderRel() {
   $("relSem").style.display = relAt === "iv1" || relAt === "iv2" ? "" : "none";
   const i0 = relV("ini"), f0 = relV("fim"), podeM1 = !!(i0 && f0 && f0 >= i0);
   if (!podeM1) relMais1 = false;
-  $("relMais1").hidden = !podeM1 || !!relAt; $("relMais1").classList.toggle("on", relMais1);
+  $("relMais1").hidden = !podeM1 || relAt === "fim" && !!relKv; $("relMais1").classList.toggle("on", relMais1);
   if (podeM1) { const amanha = diaSel ? dt(diaSel) : null; if (amanha) amanha.setDate(amanha.getDate() + 1); $("relMais1").querySelector("span").textContent = "Termina no dia seguinte" + (amanha ? " (" + SEML[amanha.getDay()] + " " + ddmm(iso(amanha)) + ")" : ""); }
 }
 $("relMais1").onclick = () => { relMais1 = !relMais1; renderRel(); atualizaDia(); };
@@ -1919,8 +1981,29 @@ function marcaAlvo() {
   $("fTipo").classList.toggle("at", a === "tipos"); $("fUni").classList.toggle("at", a === "secUni"); $("relBox").style.borderColor = a === "relBox" ? "#2f7df0" : "var(--line)";
   $("salvar").classList.toggle("pronto", !a);
   const H = {relBox: "Digite o horário no relógio.", tipos: "Agora escolha o tipo de serviço.", secUni: "Agora escolha a unidade.", pres: "Agora toque no horário.", turnos: "Agora coloque o horário.", vSel: "Toque na viagem que você fez.", gIda: "Agora preencha o trecho e o horário."}, m = $("dMsg").textContent;
-  if (!m || Object.values(H).includes(m) || m === "Pronto! Toque em Salvar dia." || m === "Agora toque em Salvar dia." || m === "Este dia está sem marcação.") $("dMsg").textContent = a ? H[a] : "Pronto! Toque em Salvar dia.";
+  if (!m || Object.values(H).includes(m) || m === "Pronto! Toque em Salvar dia." || m === "Agora toque em Salvar dia." || m === "Este dia está sem marcação.") $("dMsg").textContent = a ? H[a] : "";
+  renderSalvaBar(a, H);
 }
+const NOME_FALTA = {relBox: "horário", tipos: "tipo de serviço", secUni: "unidade", pres: "horário", turnos: "horário", vSel: "qual viagem", gIda: "rota e horário da viagem"};
+function renderSalvaBar(a, H) {
+  const bar = document.querySelector("#t-dia .salvaBar"); if (!bar || !diaSel) return;
+  const i = C.L.indexOf(diaSel), nx = C.L[i + 1];
+  bar.classList.toggle("falta", !!a);
+  $("sbFalta").hidden = !a; if (a) $("sbFalta").innerHTML = `Falta: <a data-alvo="${a}">${NOME_FALTA[a] || "completar o dia"}</a> (toque para ir)`;
+  const r = tipoEd ? recEditor() : null;
+  $("sbRes").hidden = !!a || !r;
+  if (!a && r) { const d = dt(diaSel); $("sbD").innerHTML = `${dd(d.getDate())}<small>${MESC[d.getMonth()]}</small>`;
+    const ii = (C.info || {})[diaSel] || {}; $("sbT").textContent = [nomeTipo(r.tipo), r.unidade || (r.trIda || r.trVolta || "").replace(/\s+X\s+/gi, " → ")].filter(Boolean).join(" · ");
+    const hv = r.tipo === "viagem" ? [r.embarque, r.desembarque].filter(x => x && x[0] && x[3]).map(x => x[0] + "–" + x[3]).join(", ") : ""; $("sbS").textContent = (hv ? hv + " · " : "") + $("resumo").textContent.split(" · ").slice(r.unidade ? 2 : 1).join(" · "); }
+  $("salvarProx").innerHTML = nx ? `Salvar e ir para ${ddmm(nx)} ›` : "Salvar dia";
+  $("salvar").hidden = !nx || !!a; $("sbPular").hidden = !a || !nx; $("sbPular").onclick = () => abrirDia(nx);
+}
+const MESC = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+$("sbFalta").onclick = e => { const b = e.target.closest("[data-alvo]"); if (!b) return; const a = b.dataset.alvo;
+  if (a === "tipos") $("fTipo").click(); else if (a === "secUni") $("fUni").click(); else { const el = $(a === "pres" || a === "turnos" ? "relBox" : a); if (el) el.scrollIntoView({block: "center", behavior: "smooth"}); } };
+let sbTm = null;
+function sbToast(txt, sub, volta) { const t = $("sbToast"); t.innerHTML = `<i>✓</i><div>${txt}<small>${sub || ""}</small></div>`; t.hidden = false; clearTimeout(sbTm); sbTm = setTimeout(() => { t.hidden = true; }, 4500);
+  if (volta) { $("sbVolta").hidden = false; $("sbVolta").textContent = "↶ Voltar para " + ddmm(volta); $("sbVolta").onclick = () => abrirDia(volta); } }
 function presetsDia() {
   const u = $("uni").value.trim(), dw = diaSel ? dt(diaSel).getDay() : 1, fds = dw === 0 || dw === 6 || !!(diaSel && feriado(diaSel));
   const L = [], ult = ((config.ultH || {})[tipoEd + "|" + u]);
@@ -1943,8 +2026,12 @@ function renderPassos(precisaUni, uniOk) {
   const st = !tipoEd ? ["Tipo"] : ADM() && tipoEd === "terra" ? ["Tipo", "Horário"] : ADM() && tipoEd === "viagem" ? ["Tipo", "Trechos"] : precisaUni ? ["Tipo", "Unidade", "Horário"] : tipoEd === "viagem" ? ["Tipo", "Viagem"] : tipoEd === "folgaemb" ? ["Tipo", "Detalhes"] : ["Tipo", "Salvar"];
   if (!tipoEd) st.push(...(ADM() ? ["Horário"] : ["Unidade", "Horário"]));
   const at = !tipoEd ? 0 : precisaUni && !uniOk ? 1 : st.length - 1;
-  $("passos").innerHTML = st.map((x, n) => `<span class="${n < at ? "ok" : n === at ? "at" : ""}">${n < at ? "✓" : n + 1} ${x}</span>`).join("<i>›</i>");
+  const nOk = at; $("passos").innerHTML = st.map((x, n) => `<span data-ps="${x}" class="${n < at ? "ok" : n === at ? "at" : ""}${n < at && n >= (window.__psOk || 0) && window.__psDia === diaSel ? " pop" : ""}">${n < at ? "✓" : n + 1} ${x}</span>`).join("<i>›</i>");
+  window.__psOk = nOk; window.__psDia = diaSel;
 }
+$("passos").onclick = e => { const b = e.target.closest("[data-ps]"); if (!b) return; const x = b.dataset.ps;
+  if (x === "Tipo") $("fTipo").click(); else if (x === "Unidade") $("fUni").click();
+  else { const el = $("relBox").style.display !== "none" ? $("relBox") : $("vSel").style.display !== "none" ? $("vSel") : $("campos"); el.scrollIntoView({block: "center", behavior: "smooth"}); } };
 function resumoDia(r, i) {
   if (!tipoEd) return "";
   const p = [nomeTipo(tipoEd)];
@@ -2004,7 +2091,8 @@ function abrirDia(k) {
   const op = ['<option value="">Não repetir</option>'];
   C.L.filter(q => q > diaSel).forEach(q => op.push(`<option value="${q}">até ${SEM[dt(q).getDay()]} ${ddmm(q)}</option>`));
   $("repetir").innerHTML = op.join(""); $("dMsg").textContent = dias[diaSel] ? "" : "Este dia está sem marcação.";
-  preencher(dias[diaSel]);
+  $("sbVolta").hidden = true; $("sbToast").hidden = true;
+  preencher(dias[diaSel]); renderSemana(); renderAtalhos();
   irPara("dia");
 }
 function salvarDia() {
@@ -2020,6 +2108,7 @@ function salvarDia() {
   if (["embarcado", "terra", "plantao", "sobreaviso"].includes(r.tipo) && t0 && t0.i && t0.f && (r.turnos || []).length === 1) { config.ultH = config.ultH || {}; const kk = r.tipo + "|" + r.unidade, o = config.ultH[kk]; if (!o || o.i !== t0.i || o.f !== t0.f || o.a !== t0.a || o.b !== t0.b) { config.ultH[kk] = {i: t0.i, f: t0.f, a: t0.a || "", b: t0.b || ""}; mud = true; } }
   if (mud) gravar("config", config);
   dias[diaSel] = r; mexidos.add(diaSel);
+  if (r.tipo && r.tipo !== "viagem") { const s = assin(r); config.atalhos = [r, ...(config.atalhos || []).filter(x => assin(x) !== s)].slice(0, 8).map(x => { const y = JSON.parse(JSON.stringify(x)); delete y.desc; return y; }); try { gravar("config", config); } catch (e) {} }
   const ate = $("repetir").value;
   if (ate) C.L.filter(q => q > diaSel && q <= ate).forEach(q => { const c = JSON.parse(JSON.stringify(r)); c.trIda = ""; c.embarque = []; c.trVolta = ""; c.desembarque = []; c.local = descricao(c); dias[q] = c; mexidos.add(q); });
   const pr = salvarPeriodo(); renderTudo();
@@ -2052,7 +2141,7 @@ $("uni").addEventListener("input", () => { const y = window.scrollY; mostra(); $
 document.querySelectorAll(".chips.cid").forEach(c => c.innerHTML = CID.map(x => `<button type="button" data-cid="${esc(x)}">${esc(x)}</button>`).join(""));
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.cid) { const a = $(b.closest(".cid").dataset.alvo), v = a.value.trim(); a.value = v ? v + " X " + b.dataset.cid : b.dataset.cid; atualizaDia(); }
+  if (b.dataset.cid) { const a = $(b.closest(".cid").dataset.alvo), v = a.value.trim(); a.value = v ? v + " X " + b.dataset.cid : b.dataset.cid; atualizaDia(); try { renderRotas(); } catch (e) {} }
   if (b.dataset.u && b.closest("#chips")) { const ps = $("uni").value.split(" / ").map(x => x.trim()).filter(Boolean), i = ps.indexOf(b.dataset.u); if (i >= 0) ps.splice(i, 1); else ps.push(b.dataset.u); $("uni").value = ps.join(" / "); b.classList.toggle("on", i < 0); osDaUni(); mostra(); atualizaDia(); }
   if (b.dataset.u && b.closest("#bChips")) { $("bUni").value = b.dataset.u; const o = (config.os || {})[b.dataset.u]; if (o) $("bOs").value = o; }
   if (b.dataset.iv) { $("iv" + b.dataset.iv).dataset.f = "1"; mostra(); }
@@ -2079,7 +2168,7 @@ $("descVolta").onclick = () => { $("descTxt").dataset.ed = ""; $("descVolta").hi
 $("asoFE").onchange = () => { if ($("asoFE").checked) $("asoFEsp").checked = false; atualizaDia(); };
 $("asoFEsp").onchange = () => { if ($("asoFEsp").checked) $("asoFE").checked = false; atualizaDia(); };
 $("asoBase").onchange = () => atualizaDia();
-$("salvarProx").onclick = () => { if (!tipoEd) { salvarDia(); return; } const i = C.L.indexOf(diaSel), nx = C.L[i + 1], pre = preenchendo; salvarDia(); if (pre) return; if (nx) setTimeout(() => { abrirDia(nx); $("dMsg").textContent = `Dia ${ddmm(C.L[i])} salvo. Agora ${SEM[dt(nx).getDay()]} ${ddmm(nx)}.`; }, 450); };
+$("salvarProx").onclick = () => { const fl = document.querySelector("#t-dia .salvaBar.falta #sbFalta [data-alvo]"); if (fl && !$("sbFalta").hidden) { fl.click(); return; } if (!tipoEd) { salvarDia(); return; } const i = C.L.indexOf(diaSel), nx = C.L[i + 1], pre = preenchendo; salvarDia(); if (pre) return; if (nx) setTimeout(() => { abrirDia(nx); $("dMsg").textContent = ""; sbToast(`Dia ${ddmm(C.L[i])} salvo!`, `Agora você está em ${ddmm(nx)} · ${SEM[dt(nx).getDay()]}`, C.L[i]); }, 450); };
 $("limpar").onclick = () => { delete dias[diaSel]; mexidos.add(diaSel); salvarPeriodo(); renderTudo(); preencher(null); $("dMsg").textContent = "Dia limpo."; };
 $("copiar").onclick = () => { const i = C.L.indexOf(diaSel); const x = i > 0 ? dias[C.L[i - 1]] : null; if (!x) { $("dMsg").textContent = "O dia anterior está vazio."; return; } const c = norm(x); c.trIda = ""; c.embarque = []; c.trVolta = ""; c.desembarque = []; preencher(c); };
 $("dAnt").onclick = () => { const i = C.L.indexOf(diaSel); if (i > 0) abrirDia(C.L[i - 1]); };
@@ -2369,6 +2458,19 @@ function relatorioPDF() {
 function renderEnviar() {
   $("nomeAba").value = nomeAbaPadrao();
   const vzL = C.L.filter(k => !C.R[k]), vz = vzL.length;
+  { const tot = C.L.length, ok = tot - vz, pct = tot ? Math.round(ok / tot * 100) : 0, cor = vz ? "#1f6bff" : "#22c55e", hoje = iso(new Date());
+    const falt = vzL.filter(k => k <= hoje), fut = vz - falt.length;
+    $("envProg").innerHTML = `<div class="envRing" style="background:conic-gradient(${cor} 0 ${pct}%,light-dark(#e3ebf8,#24344d) ${pct}% 100%)"><div>${ok}<small>de ${tot} dias</small></div></div>
+      <div style="min-width:0"><b>${!vz ? "Folha completa! 🎉" : falt.length ? (pct >= 70 ? "Quase lá!" : "Continue preenchendo") : "Tudo em dia!"}</b><div class="nota" style="margin:3px 0 0">${!vz ? "Pode enviar ao RH." : falt.length ? `Falta${falt.length > 1 ? "m" : ""} ${falt.length} dia${falt.length > 1 ? "s" : ""} já passado${falt.length > 1 ? "s" : ""}` + (fut ? ` · ${fut} ainda vão chegar` : "") : `${fut} dia${fut > 1 ? "s" : ""} ainda vão chegar`}</div>
+      <div class="dz">${falt.slice(0, 8).map(k => `<button type="button" data-vaidia="${k}">${ddmm(k)}</button>`).join("")}${falt.length > 8 ? `<span class="nota">+${falt.length - 8}</span>` : ""}</div></div>`;
+    $("rhEnviar").classList.toggle("liberado", !vz); $("rhEnviar").textContent = vz ? "Enviar ao RH (complete os dias)" : "Enviar ao RH";
+    const e = envGet()[chave()]; const tr = $("envTrack");
+    if (e && e.id) { const st = e.status, q = e.quando ? new Date(e.quando) : null, fq = q ? `${ddmm(iso(q))} ${dd(q.getHours())}:${dd(q.getMinutes())}` : "";
+      tr.hidden = false; tr.innerHTML = `<div class="lbx" style="margin:0 0 4px">Esta folha · ${perTxtCurto()}</div>
+        <div class="tl ok"><i>✓</i>Preenchida</div><div class="tl ${st !== "fila" ? "ok" : "no"}"><i>${st !== "fila" ? "✓" : "…"}</i>${st === "fila" ? "Esperando internet para enviar" : "Enviada ao RH" + (fq ? " · " + fq : "")}</div>
+        <div class="tl ${st === "entregue" ? "ok" : "no"}"><i>${st === "entregue" ? "✓" : st === "voltou" ? "!" : "…"}</i>${st === "entregue" ? "Entregue" : st === "voltou" ? "Não chegou: envie de novo" : "Confirmando a entrega (até 10 min)"}</div>`; }
+    else tr.hidden = true; }
+  $("vzBox").style.display = "none";
   $("vzBox").hidden = !vz; $("vzTxt").textContent = `Falta${vz > 1 ? "m" : ""} ${vz} dia${vz > 1 ? "s" : ""} para preencher`;
   $("vzDias").textContent = vzL.slice(0, 12).map(ddmm).join(", ") + (vz > 12 ? "…" : "");
   ["baixar", "comp", "rhEnviar"].forEach(id => { $(id).classList.toggle("travado", !!vz); $(id).setAttribute("aria-disabled", vz ? "true" : "false"); });
@@ -2382,6 +2484,7 @@ function renderEnviar() {
   const per = `${ddmm(C.L[0])} a ${ddmm(C.L[C.L.length - 1])}/${fimPer().getFullYear()}`, txt = encodeURIComponent(`Segue minha folha de ponto do período ${per}${config.nome ? " – " + config.nome : ""}.`);
   $("links").innerHTML = `<a class="lk" style="display:inline-flex;align-items:center;border:1px solid var(--line);text-decoration:none;color:inherit" href="https://wa.me/?text=${txt}" target="_blank" rel="noopener">Abrir WhatsApp com mensagem</a><a class="lk" style="display:inline-flex;align-items:center;border:1px solid var(--line);text-decoration:none;color:inherit" href="mailto:?subject=${encodeURIComponent("Folha de ponto " + per)}&body=${txt}">Abrir e-mail com mensagem</a>`;
 }
+$("envProg").onclick = e => { const b = e.target.closest("[data-vaidia]"); if (b) abrirDia(b.dataset.vaidia); };
 $("baixarRel").onclick = async () => { const m = $("cMsg"); m.className = "msg"; try { await salvarArquivo(`Relatorio_folha_${nomeAbaPadrao()}.pdf`, new Blob([relatorioPDF()])); m.textContent = "Relatório salvo."; } catch (e) { m.className = "msg err"; m.textContent = erroTxt(e); } };
 $("comp").onclick = async () => {
   if (faltaPreencher($("cMsg"))) return;
@@ -2868,6 +2971,67 @@ $("aConv").onclick = async () => {
     window.open("https://wa.me/?text=" + encodeURIComponent(CONVITE), "_blank");
   } catch (e) { m.className = "msg err"; m.textContent = "Não deu para abrir o compartilhamento."; }
 };
+
+/* ---------- semana em cima + atalhos de 1 toque ---------- */
+function renderSemana() {
+  const el = $("dSem"); if (!el || !diaSel) return;
+  const i = C.L.indexOf(diaSel); let a = Math.max(0, Math.min(i - 3, C.L.length - 7)); const ks = C.L.slice(a, a + 7), hoje = iso(new Date());
+  const SL = ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+  el.innerHTML = ks.map(k => { const r = dias[k], cor = r ? "#22c55e" : k < hoje ? "#f97316" : "#cbd5e1";
+    return `<button type="button" data-sk="${k}" class="${k === diaSel ? "on" : ""}" style="--c:${cor}">${SL[dt(k).getDay()]}<b>${+k.slice(8)}</b><i></i></button>`; }).join("");
+}
+$("dSem").onclick = e => { const b = e.target.closest("[data-sk]"); if (b) abrirDia(b.dataset.sk); };
+function assin(r) { const t = (r.turnos || [])[0] || {}; return [r.tipo, r.unidade || "", t.i || "", t.f || "", t.a || "", t.b || ""].join("|"); }
+function renderAtalhos() {
+  const el = $("dAtal"); if (!el || !diaSel) return;
+  const cont = {}, ex = {};
+  Object.entries(dias).forEach(([k, r]) => { if (!r || !r.tipo || r.tipo === "viagem") return; const s = assin(r); cont[s] = (cont[s] || 0) + 1; ex[s] = r; });
+  (config.atalhos || []).forEach(r => { const s = assin(r); if (!cont[s]) { cont[s] = 0.5; ex[s] = r; } });
+  const top = Object.keys(cont).sort((x, y) => cont[y] - cont[x]).slice(0, 5);
+  const lab = r => { const t = (r.turnos || [])[0] || {}; const h = t.i && t.f ? " " + t.i.slice(0, 2) + "–" + t.f.slice(0, 2) : ""; return (r.unidade && !FIXO[r.tipo] ? r.unidade.split("/")[0].trim() : nomeTipo(r.tipo)) + h; };
+  const i = C.L.indexOf(diaSel), ant = i > 0 ? dias[C.L[i - 1]] : null;
+  window.__atal = top.map(s => ex[s]);
+  el.innerHTML = (ant ? `<button type="button" class="hi" data-at="ontem">↺ Igual a ontem</button>` : "") + window.__atal.map((r, n) => `<button type="button" data-at="${n}">${esc(lab(r))}</button>`).join("")
+    + (top.some(s => s.startsWith("folga|")) ? "" : `<button type="button" data-at="folga">Folga espontânea</button>`);
+}
+$("dAtal").onclick = e => { const b = e.target.closest("[data-at]"); if (!b) return; const v = b.dataset.at;
+  if (v === "ontem") { $("copiar").click(); }
+  else if (v === "folga") preencher({tipo: "folga", turnos: []});
+  else { const r = JSON.parse(JSON.stringify(window.__atal[+v])); delete r.desc; r.repetir = ""; preencher(r); }
+  $("dMsg").textContent = ""; };
+/* ---------- viagem: rota tocando nos lugares ---------- */
+const partesRota = v => String(v || "").split(/\s+X\s+/i).map(x => x.trim()).filter(Boolean);
+function lugaresViagem() {
+  const c = {}; Object.values(dias).forEach(r => { if (!r) return; [...partesRota(r.trIda), ...partesRota(r.trVolta)].forEach(p => c[p] = (c[p] || 0) + 1); });
+  (config.lugaresV || []).forEach(p => { if (!c[p]) c[p] = 0.5; });
+  const usados = Object.keys(c).sort((a, b) => c[b] - c[a]);
+  return [...usados, ...CID.filter(x => !usados.includes(x))].slice(0, 16);
+}
+function renderRotas() {
+  const L = lugaresViagem();
+  document.querySelectorAll(".lugV").forEach(c => { const v = partesRota($(c.dataset.alvo).value); c.innerHTML = L.map(x => `<button type="button" data-cid="${esc(x)}" class="${v.includes(x) ? "us" : ""}">${esc(x)}</button>`).join(""); });
+  document.querySelectorAll(".rotaV").forEach(d => { const p = partesRota($(d.dataset.rota).value);
+    d.innerHTML = p.length ? p.map((x, n) => `<span class="p">${esc(x)}<i data-rx="${d.dataset.rota}|${n}">✕</i></span>`).join('<span class="ar">→</span>') : `<span class="vz">Toque na saída e depois na chegada</span>`; });
+}
+function setRota(id, p) { $(id).value = p.join(" X "); atualizaDia(); renderRotas(); }
+document.addEventListener("click", e => {
+  const x = e.target.closest("[data-rx]"); if (x) { const [id, n] = x.dataset.rx.split("|"); const p = partesRota($(id).value); p.splice(+n, 1); setRota(id, p); return; }
+  const d = e.target.closest("[data-rdesf]"); if (d) { const p = partesRota($(d.dataset.rdesf).value); p.pop(); setRota(d.dataset.rdesf, p); return; }
+  const l = e.target.closest("[data-rlimpa]"); if (l) { setRota(l.dataset.rlimpa, []); return; }
+  const w = e.target.closest("[data-resc]"); if (w) { const v = (prompt("Escreva o lugar:") || "").trim().replace(/\s+/g, " "); if (!v) return;
+    config.lugaresV = [...new Set([...(config.lugaresV || []), v])]; gravar("config", config); setRota(w.dataset.resc, [...partesRota($(w.dataset.resc).value), v]); return; }
+  const v = e.target.closest("[data-vs]"); if (v) { const k = v.dataset.vs, qi = k !== "volta", qv = k !== "ida";
+    if (!qi && vIda) { $("trIda").value = ""; setH("embarque", []); } if (!qv && vVolta) { $("trVolta").value = ""; setH("desembarque", []); }
+    vIda = qi; vVolta = qv; mostra(); atualizaDia(); renderRotas(); }
+});
+$("vTrab").onclick = () => { $("fTipo").click(); setTimeout(() => { $("dMsg").textContent = "Escolha onde você trabalhou (Embarcado ou Terra). A viagem continua no dia."; }, 50); };
+/* ---------- confete ---------- */
+function confete() {
+  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+  const c = document.createElement("div"); c.className = "confete"; const cores = ["#1f6bff", "#22c55e", "#f97316", "#facc15", "#ec4899", "#18b4e8"];
+  c.innerHTML = Array.from({length: 90}, () => `<i style="left:${Math.random() * 100}%;background:${cores[Math.floor(Math.random() * cores.length)]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join("");
+  document.body.appendChild(c); setTimeout(() => c.remove(), 5000);
+}
 let seqTm = [];
 function montaTeste() {
   $("aTeste").hidden = !ehCriador(); if ($("aTst").childElementCount) return;
@@ -2921,7 +3085,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.26", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.28", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -2930,7 +3094,7 @@ function aplicaFonte() { const f = FONTES.find(x => x[0] === lsG("fonte", "padra
 function aplicaAparencia() { aplicaFonte(); document.documentElement.setAttribute("data-pal", lsG("pal", "oceano"));
   const t = lsG("tema", "auto"); if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
   const l = lsG("letra", "n"); document.body.style.zoom = l === "p" ? "0.92" : l === "g" ? "1.12" : "";
-  const c = lsG("climaOn", "1") === "1"; $("cena").style.display = c ? "" : "none"; $("btClima").style.display = c ? "" : "none";
+  const c = lsG("climaOn", "1") === "1"; $("cena").style.display = c ? "" : "none"; $("btClima").style.display = c ? "" : "none"; try { desenhaCena(); } catch (e) {}
 }
 function marcaSeg(id, v) { [...$(id).querySelectorAll("[data-v]")].forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
 function preencheAjustesExtra() {
@@ -3403,6 +3567,7 @@ function desenhaCena() {
   const real = clima === "auto" && tempo && tempoCid() && Date.now() - tempo.em < 3 * 3600 * 1000;
   const c = clima === "auto" ? (real ? codClima(tempo.cod, tempo.dia) : periodoDoDia()) : clima, top = document.querySelector(".top");
   const ceu = CEUS[c] || CEUS.tarde; top.style.backgroundColor = ceu; top.style.setProperty("--ceuAtual", ceu);
+  top.classList.toggle("comCeu", !lsG("climaOn", "1") !== "1" && !["manha", "tarde"].includes(c));
   top.style.backgroundImage = c === "tarde" || c === "sol" ? "linear-gradient(132deg,#103b72 0%,#1769d2 58%,#168dbb 100%)" : `linear-gradient(132deg,color-mix(in srgb,${ceu} 70%,#000) 0%,${ceu} 58%,color-mix(in srgb,${ceu} 82%,#fff) 100%)`;
   let h = "";
   if (c === "manha") h = sol("#FFE08A") + nuvens(2, "rgba(255,255,255,.28)");
@@ -3500,7 +3665,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.26"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.28"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
