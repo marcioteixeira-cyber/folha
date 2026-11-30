@@ -856,6 +856,20 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 .fcAnim.run .fcAv{animation:fcVoa 1.3s ease-in 1.6s forwards}@keyframes fcVoa{0%{opacity:0;transform:translate(-6px,34px) scale(.7)}25%{opacity:1;transform:translate(0,22px) scale(1)}100%{opacity:0;transform:translate(30px,-30px) rotate(-10deg)}}
 .fcRh{margin:-4px 0 6px;font-size:13px;font-weight:700;color:#1f6bff;opacity:0}.ov.on .fcRh{animation:fcTx .4s ease 2.2s forwards}@keyframes fcTx{to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.fcAnim .fcAr{stroke-dashoffset:0}.fcAnim .fcN,.fcRh{opacity:1!important}.fcAnim.run *{animation:none!important}}
+
+.dSem button i{display:grid;place-items:center;font-style:normal;color:#fff;font-size:0;font-weight:900}
+.dSem button.sv i{width:16px!important;height:16px!important;margin-top:2px!important;font-size:11px;background:#22c55e!important;animation:svPop .6s cubic-bezier(.3,1.7,.6,1)}
+@keyframes svPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.dbTag{display:inline-block;font-style:normal;background:#ea580c;color:#fff;font-weight:900;font-size:11px;letter-spacing:.04em;border-radius:6px;padding:2px 7px;margin-left:4px;transform:rotate(-6deg);animation:dbSelo .55s cubic-bezier(.3,1.6,.6,1) both;box-shadow:0 2px 6px rgba(234,88,12,.35)}
+@keyframes dbSelo{0%{transform:scale(2.2) rotate(-20deg);opacity:0}100%{transform:rotate(-6deg);opacity:1}}
+.dbG{float:right;margin:0 0 4px 8px;font-size:12px}
+.envTrack .tl{position:relative}.tlAv{position:absolute;left:-60px;top:-24px;width:22px;height:22px;animation:tlVoo 1.1s ease-in-out forwards;pointer-events:none}
+@keyframes tlVoo{0%{transform:translate(0,0);opacity:1}85%{opacity:1}100%{transform:translate(62px,26px) scale(.5);opacity:0}}
+.envTrack .tl.anEnv i{animation:svPop .5s cubic-bezier(.3,1.7,.6,1) 1s both}
+.envTrack .tl.anEnt i{position:relative;overflow:visible}.tlEnv{position:absolute;inset:-4px;width:32px;height:32px;animation:tlSome .3s ease 1.1s forwards}.tlAba{transform-origin:12px 7px;animation:tlAbre .5s ease .3s forwards}
+@keyframes tlAbre{to{transform:scaleY(-1)}}@keyframes tlSome{to{opacity:0;transform:scale(.4)}}
+.tlCk{opacity:0;animation:svPop .45s cubic-bezier(.3,1.7,.6,1) 1.25s forwards}.tlCk{animation-name:tlCkIn}@keyframes tlCkIn{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.dbTag,.tlAv,.tlEnv,.tlAba,.tlCk,.dSem button.sv i,.envTrack .tl.anEnv i{animation:none!important}.tlAv,.tlEnv{display:none}.tlCk{opacity:1}}
 </style>
 </head>
 <body>
@@ -1133,6 +1147,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.36</b> · Botão Atualizar corrigido e animações de dia salvo, envio, entrega e dobra.</li>
 <li><b>Versão 1.0.35</b> · Animação de folha completa e tutorial atualizado.</li>
 <li><b>Versão 1.0.34</b> · Tutorial não trava mais (caixa sempre na tela e X para fechar).</li>
 <li><b>Versão 1.0.33</b> · Meus valores com pensão dentro da prévia.</li>
@@ -1803,7 +1818,7 @@ function renderEscala() {
   if (escModo === "lista" || escFmt === "B") {
     $("blocos").innerHTML = `<div class="lst">${L.map(k => { const r = R[k], f = feriado(k), d = dt(k);
       const txt = r ? esc(r.tipo === "viagem" ? tituloDia(r) : descricao(r) || tituloDia(r)) : (k < hoje ? `<span class="mut">falta marcar</span>` : "");
-      return `<button data-k="${k}" class="${corDia(k)}${k === hoje ? " hoje" : ""}"><b>${SEM[d.getDay()]} ${ddmm(k)}${f ? `<small>${esc(f)}</small>` : ""}</b><span class="st ${r ? COR_T[r.tipo] || "" : ""}"></span><span>${txt}${r && r.copiado ? ' <em class="cpTag">copiado</em>' : ""}</span></button>`; }).join("")}</div>`;
+      return `<button data-k="${k}" class="${corDia(k)}${k === hoje ? " hoje" : ""}"><b>${SEM[d.getDay()]} ${ddmm(k)}${f ? `<small>${esc(f)}</small>` : ""}</b><span class="st ${r ? COR_T[r.tipo] || "" : ""}"></span><span>${txt}${r && r.copiado ? ' <em class="cpTag">copiado</em>' : ""}${C && C.info && C.info[k] && C.info[k].dobra ? ' <em class="dbTag">DOBRA</em>' : ""}</span></button>`; }).join("")}</div>`;
     return;
   }
   const sems = semanasDe(L); let h = "";
@@ -2209,13 +2224,13 @@ $("tgVolta").onclick = () => { vVolta = true; const ts = lerTurnos(), u = ts[ts.
 $("embarque3").addEventListener("change", () => { if ($("embarque3").value && $("ti0") && !$("ti0").value && (tipoEd === "terra" || tipoEd === "embarcado")) $("ti0").value = hhmm(min($("embarque3").value) + 1); atualizaDia(); });
 $("uni").addEventListener("change", osDaUni);
 $("t-dia").addEventListener("input", atualizaDia);
-$("salvar").onclick = salvarDia;
+$("salvar").onclick = () => { const k = diaSel; salvarDia(); if (dias[k]) { window.__salvo = k; try { renderSemana(); } catch (e) {} } };
 $("descTxt").addEventListener("input", () => { $("descTxt").dataset.ed = "1"; $("descVolta").hidden = false; });
 $("descVolta").onclick = () => { $("descTxt").dataset.ed = ""; $("descVolta").hidden = true; atualizaDia(); };
 $("asoFE").onchange = () => { if ($("asoFE").checked) $("asoFEsp").checked = false; atualizaDia(); };
 $("asoFEsp").onchange = () => { if ($("asoFEsp").checked) $("asoFE").checked = false; atualizaDia(); };
 $("asoBase").onchange = () => atualizaDia();
-$("salvarProx").onclick = () => { const fl = document.querySelector("#t-dia .salvaBar.falta #sbFalta [data-alvo]"); if (fl && !$("sbFalta").hidden) { fl.click(); return; } if (!tipoEd) { salvarDia(); return; } const i = C.L.indexOf(diaSel), nx = C.L[i + 1], pre = preenchendo; salvarDia(); if (pre) return; if (nx) setTimeout(() => { abrirDia(nx); $("dMsg").textContent = ""; sbToast(`Dia ${ddmm(C.L[i])} salvo!`, `Agora você está em ${ddmm(nx)} · ${SEM[dt(nx).getDay()]}`, C.L[i]); }, 450); };
+$("salvarProx").onclick = () => { const fl = document.querySelector("#t-dia .salvaBar.falta #sbFalta [data-alvo]"); if (fl && !$("sbFalta").hidden) { fl.click(); return; } if (!tipoEd) { salvarDia(); return; } const i = C.L.indexOf(diaSel), nx = C.L[i + 1], pre = preenchendo; salvarDia(); if (dias[C.L[i]]) window.__salvo = C.L[i]; if (pre) return; if (!nx) { try { renderSemana(); } catch (e) {} } if (nx) setTimeout(() => { abrirDia(nx); $("dMsg").textContent = ""; sbToast(`Dia ${ddmm(C.L[i])} salvo!`, `Agora você está em ${ddmm(nx)} · ${SEM[dt(nx).getDay()]}`, C.L[i]); }, 450); };
 $("limpar").onclick = () => { delete dias[diaSel]; mexidos.add(diaSel); salvarPeriodo(); renderTudo(); preencher(null); $("dMsg").textContent = "Dia limpo."; };
 $("copiar").onclick = () => { const i = C.L.indexOf(diaSel); const x = i > 0 ? dias[C.L[i - 1]] : null; if (!x) { $("dMsg").textContent = "O dia anterior está vazio."; return; } const c = norm(x); c.trIda = ""; c.embarque = []; c.trVolta = ""; c.desembarque = []; preencher(c); };
 $("dAnt").onclick = () => { const i = C.L.indexOf(diaSel); if (i > 0) abrirDia(C.L[i - 1]); };
@@ -2227,7 +2242,7 @@ function renderBordo(i, c) {
   if (!i || !i.bordo) { el.hidden = true; return; }
   el.hidden = false; el.classList.toggle("dob", !!i.dobra);
   const sl = Math.min(100, i.bordo / ESCALA * 100), rDob = ccf().dob || (+config.salario || 0) / 220 * 6;
-  if (i.dobra) el.innerHTML = `<b>${i.bordo}º dia a bordo · ${i.bordo - ESCALA}º dia de dobra</b><br>${rDob ? `Todas as horas trabalhadas hoje valem ${brl(rDob)}.` : "Todas as horas trabalhadas hoje contam como dobra."} A dobra continua até você desembarcar.<div class="bmeter"><i style="width:100%"></i></div>`;
+  if (i.dobra) el.innerHTML = `<em class="dbTag dbG">DOBRA</em><b>${i.bordo}º dia a bordo · ${i.bordo - ESCALA}º dia de dobra</b><br>${rDob ? `Todas as horas trabalhadas hoje valem ${brl(rDob)}.` : "Todas as horas trabalhadas hoje contam como dobra."} A dobra continua até você desembarcar.<div class="bmeter"><i style="width:100%"></i></div>`;
   else if (i.bordo === ESCALA + 1) el.innerHTML = `<b>${i.bordo}º dia · dia do desembarque</b><br>Fim da escala de ${ESCALA} dias. Se não desembarcar hoje, vira dobra.<div class="bmeter"><i style="width:100%"></i></div>`;
   else { const falta = ESCALA + 1 - i.bordo, prev = new Date(dt(diaSel)); prev.setDate(prev.getDate() + falta);
     el.innerHTML = `<b>Dia ${i.bordo} de ${ESCALA} a bordo</b><br>Faltam ${falta} dia(s) para descer · desembarque previsto: ${SEM[prev.getDay()]} ${dd(prev.getDate())}/${dd(prev.getMonth() + 1)}<div class="bmeter"><i style="width:${sl}%"></i></div>`; }
@@ -2518,10 +2533,13 @@ function renderEnviar() {
       <div class="dz">${falt.slice(0, 8).map(k => `<button type="button" data-vaidia="${k}">${ddmm(k)}</button>`).join("")}${falt.length > 8 ? `<span class="nota">+${falt.length - 8}</span>` : ""}</div></div>`;
     $("rhEnviar").classList.toggle("liberado", !vz); $("rhEnviar").textContent = vz ? "Enviar ao RH (complete os dias)" : "Enviar ao RH";
     const e = envGet()[chave()]; const tr = $("envTrack");
-    if (e && e.id) { const st = e.status, q = e.quando ? new Date(e.quando) : null, fq = q ? `${ddmm(iso(q))} ${dd(q.getHours())}:${dd(q.getMinutes())}` : "";
+    if (e && e.id) { const st = e.status, vk = "folha3:anim-" + chave(); let vis = ""; try { vis = localStorage.getItem(vk) || ""; } catch (x) {}
+      const anEnv = st !== "fila" && !/env/.test(vis), anEnt = st === "entregue" && !/ent/.test(vis);
+      try { localStorage.setItem(vk, (st !== "fila" ? "env " : "") + (st === "entregue" ? "ent" : "")); } catch (x) {}
+      const q = e.quando ? new Date(e.quando) : null, fq = q ? `${ddmm(iso(q))} ${dd(q.getHours())}:${dd(q.getMinutes())}` : "";
       tr.hidden = false; tr.innerHTML = `<div class="lbx" style="margin:0 0 4px">Esta folha · ${perTxtCurto()}</div>
-        <div class="tl ok"><i>✓</i>Preenchida</div><div class="tl ${st !== "fila" ? "ok" : "no"}"><i>${st !== "fila" ? "✓" : "…"}</i>${st === "fila" ? "Esperando internet para enviar" : "Enviada ao RH" + (fq ? " · " + fq : "")}</div>
-        <div class="tl ${st === "entregue" ? "ok" : "no"}"><i>${st === "entregue" ? "✓" : st === "voltou" ? "!" : "…"}</i>${st === "entregue" ? "Entregue" : st === "voltou" ? "Não chegou: envie de novo" : "Confirmando a entrega (até 10 min)"}</div>`; }
+        <div class="tl ok"><i>✓</i>Preenchida</div><div class="tl ${st !== "fila" ? "ok" : "no"}${st !== "fila" && anEnv ? " anEnv" : ""}"><i>${st !== "fila" ? "✓" : "…"}</i>${st !== "fila" && anEnv ? '<svg class="tlAv" viewBox="0 0 24 24"><path d="M3 11 L21 4 L15 21 L11 14 Z" fill="#1f6bff"/></svg>' : ""}${st === "fila" ? "Esperando internet para enviar" : "Enviada ao RH" + (fq ? " · " + fq : "")}</div>
+        <div class="tl ${st === "entregue" ? "ok" : "no"}${st === "entregue" && anEnt ? " anEnt" : ""}"><i>${st === "entregue" ? (anEnt ? '<svg class="tlEnv" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="#dbeafe" stroke="#1f6bff"/><path class="tlAba" d="M3 7 L12 14 L21 7 Z" fill="#93c5fd" stroke="#1f6bff"/></svg><b class="tlCk">✓</b>' : "✓") : st === "voltou" ? "!" : "…"}</i>${st === "entregue" ? "Entregue" : st === "voltou" ? "Não chegou: envie de novo" : "Confirmando a entrega (até 10 min)"}</div>`; }
     else tr.hidden = true; }
   $("vzBox").style.display = "none";
   $("vzBox").hidden = !vz; $("vzTxt").textContent = `Falta${vz > 1 ? "m" : ""} ${vz} dia${vz > 1 ? "s" : ""} para preencher`;
@@ -3031,7 +3049,8 @@ function renderSemana() {
   const i = C.L.indexOf(diaSel); let a = Math.max(0, Math.min(i - 3, C.L.length - 7)); const ks = C.L.slice(a, a + 7), hoje = iso(new Date());
   const SL = ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
   el.innerHTML = ks.map(k => { const r = dias[k], cor = r ? "#22c55e" : k < hoje ? "#f97316" : "#cbd5e1";
-    return `<button type="button" data-sk="${k}" class="${k === diaSel ? "on" : ""}" style="--c:${cor}">${SL[dt(k).getDay()]}<b>${+k.slice(8)}</b><i></i></button>`; }).join("");
+    const sv = window.__salvo === k; return `<button type="button" data-sk="${k}" class="${k === diaSel ? "on" : ""}${sv ? " sv" : ""}" style="--c:${cor}">${SL[dt(k).getDay()]}<b>${+k.slice(8)}</b><i>${sv ? "✓" : ""}</i></button>`; }).join("");
+  window.__salvo = null;
 }
 $("dSem").onclick = e => { const b = e.target.closest("[data-sk]"); if (b) abrirDia(b.dataset.sk); };
 function assin(r) { const t = (r.turnos || [])[0] || {}; return [r.tipo, r.unidade || "", t.i || "", t.f || "", t.a || "", t.b || ""].join("|"); }
@@ -3153,7 +3172,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.35", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.36", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3190,6 +3209,7 @@ $("aRest").onchange = async () => {
   const f = $("aRest").files[0]; if (!f) return;
   try { const d = JSON.parse(await f.text()); if (d.app !== "folha-de-ponto" || !d.itens) throw new Error("Esse arquivo não é uma cópia do app.");
     Object.entries(d.itens).forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch (e) {} });
+    if (d.enviadas && typeof d.enviadas === "object") { config.enviadas = Object.assign({}, d.enviadas, config.enviadas || {}); gravar("config", config); }
     if (d.itens["folha3:config"]) try { config = JSON.parse(d.itens["folha3:config"]); gravar("config", config); } catch (e) {}
     Object.entries(d.itens).forEach(([k, v]) => { if (k.startsWith("folha3:p-")) try { gravar(k.slice(7), JSON.parse(v)); } catch (e) {} });
     if (Array.isArray(d.arquivo)) await arqGravar(d.arquivo.map(x => { const b = atob(x.pdf), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return {...x, pdf: u.buffer}; }));
@@ -3733,7 +3753,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.35"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.36"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
@@ -3742,8 +3762,9 @@ setTimeout(talvezBoas, 11000);
   aplica(cfg||{recursos:{}});
   function nova(v,n){ var vista=null; try{vista=localStorage.getItem("folha3:verVista");}catch(e){}
     if(v===APP_VER){ try{localStorage.setItem("folha3:verVista",APP_VER);}catch(e){} var tem=false; try{tem=!!localStorage.getItem("folha3:config");}catch(e){} if((vista||tem)&&vista!==APP_VER){ document.getElementById("novaVerT").textContent="App atualizado para "+APP_VER; var n2=document.getElementById("novaVerN"); if(n){n2.textContent="O que mudou: "+n; n2.style.display="block";} var b=document.getElementById("novaVerB"); b.textContent="Entendi"; b.onclick=function(){document.getElementById("novaVer").style.display="none";}; document.getElementById("novaVer").style.display="flex"; } return; }
-    if(!v) return; document.getElementById("novaVerT").textContent="Nova versão "+v; var nn=document.getElementById("novaVerN"); if(n){nn.textContent="O que mudou: "+n; nn.style.display="block";} else nn.style.display="none"; document.getElementById("novaVer").style.display="flex"; }
-  document.getElementById("novaVerB").onclick=function(){ this.textContent="Atualizando…"; var fim=function(){location.reload();}; if(window.caches){caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x);}));}).then(fim,fim);} else fim(); };
+    if(!v) return; var bb=document.getElementById("novaVerB"); bb.textContent="Atualizar"; bb.onclick=atualizarAgora; document.getElementById("novaVerT").textContent="Nova versão "+v; var nn=document.getElementById("novaVerN"); if(n){nn.textContent="O que mudou: "+n; nn.style.display="block";} else nn.style.display="none"; document.getElementById("novaVer").style.display="flex"; }
+  function atualizarAgora(){ this.textContent="Atualizando…"; var fim=function(){location.reload();}; try{ if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update();});}); }catch(e){} if(window.caches){caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x);}));}).then(fim,fim);} else fim(); }
+  document.getElementById("novaVerB").onclick=atualizarAgora;
   window.checaVersao=function(){ return fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(c){ try{localStorage.setItem("folha3:cfgRemota",JSON.stringify(c));}catch(e){} aplica(c); nova(c.versao,c.nota); return c.versao; }); };
   window.checaVersao().catch(function(){});
   document.addEventListener("visibilitychange",function(){ if(!document.hidden) window.checaVersao().catch(function(){}); });
