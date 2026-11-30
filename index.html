@@ -933,6 +933,10 @@ body.naDia .salvaBar{bottom:calc(58px + var(--navB, 0px))!important}
 .relAlm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.relAlm span{font-size:13px;font-weight:800;color:var(--mut)}
 .relAlm button{border-radius:99px!important;min-height:36px!important;padding:0 12px!important;font-size:13.5px!important;font-weight:800;border:1.5px solid var(--line)!important;background:var(--card)!important;color:var(--tx)!important}
 .relAlm button.on{border-color:var(--pri,#1f6bff)!important;background:light-dark(#e6f0ff,#16365e)!important;color:var(--pri,#1f6bff)!important}.relAlm[hidden]{display:none!important}
+
+#salvarProx.faltaBt{background:#ea580c!important;color:#fff!important;flex:1}.salvaBar.falta .sbLinha .sbBtns{flex:1}
+.salvaBar.falta .sbBtns #salvarProx{background:#ea580c!important;color:#fff!important}
+#secObs{margin-top:10px}#secObs input{width:100%}
 </style>
 </head>
 <body>
@@ -1003,6 +1007,7 @@ body.naDia .salvaBar{bottom:calc(58px + var(--navB, 0px))!important}
       <label class="ck"><input type="checkbox" id="asoFE"> Estava de folga de embarque (fui chamado)</label>
       <label class="ck"><input type="checkbox" id="asoFEsp"> Estava de folga espontânea</label>
       <p class="nota" id="asoNota" style="margin:6px 0 0"></p></div>
+    <div id="secObs"><div class="lbx">Observação do dia <span style="font-weight:500">(opcional, vai na folha)</span></div><input type="text" id="obsDia" maxlength="120" autocomplete="off" placeholder="Ex.: aguardando helicóptero"></div>
     <div id="secDesc"><div class="lbx">Na folha vai sair <span style="font-weight:500">(pode editar)</span></div><input type="text" id="descTxt" autocomplete="off"><button type="button" class="lk" id="descVolta" hidden>Voltar ao texto automático</button></div>
     <div class="vSel" id="vSel"><p class="nota" style="margin:0 0 6px">Qual viagem você fez?</p><div class="vSeg"><button type="button" data-vs="ida">Só ida</button><button type="button" data-vs="volta">Só volta</button><button type="button" data-vs="ambas">Ida e volta</button></div><button type="button" class="lk" id="vTrab" style="margin-top:8px;font-size:14px;min-height:38px;padding:6px 12px">+ Trabalhei neste dia também</button><div hidden><button type="button" id="vsIda"></button><button type="button" id="vsVolta"></button></div></div>
     <div class="grupo e" id="gIda">
@@ -1220,6 +1225,7 @@ body.naDia .salvaBar{bottom:calc(58px + var(--navB, 0px))!important}
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.43</b> · Observações da folha mais curtas, caixinha de observação e botão Falta.</li>
 <li><b>Versão 1.0.42</b> · Largura corrigida, botão Hoje, barra de salvar em uma linha, rodapé fino no Dia, animação de passar folha em Ajustes e almoço padrão.</li>
 <li><b>Versão 1.0.41</b> · Deslizar página leve na Escala e no Dia.</li>
 <li><b>Versão 1.0.40</b> · Arrastar para o lado corrigido no iPhone.</li>
@@ -1795,6 +1801,12 @@ function calc() {
     if (inf.falta) ob.push(`Descanso de ${fmtH(inf.gap)} (mínimo 11h): ${fmtH(inf.falta)} a pagar.`);
     if (inf.dobra) ob.push(`Dia de dobra: ${inf.bordo}º dia a bordo (escala de ${ESCALA} dias). Todas as horas trabalhadas são dobra.`);
     if (inf.sobre) ob.push(`Sobreaviso de ${fmtH(inf.sobre)}: todas as horas são extra.`);
+    { const of = inf.obsF = [];
+      if (cont) of.push(`00:00 às ${hhmm(cont.f)}: continuação do dia ${ddmm(cont.de)}`);
+      const prx = listaDias()[idx + 1]; ts.filter(t => t.i && t.f && (min(t.f) < min(t.i) || t.mais1)).forEach(t => of.push(`Trabalhou até ${t.f} do dia ${prx ? ddmm(prx) : "seguinte"}`));
+      if (inf.falta) of.push(`Descansei apenas ${fmtH(inf.gap)}`);
+      if (inf.dobra) of.push(`Dia de dobra: ${inf.bordo}º dia`);
+      if (r && r.obsDia) of.push(String(r.obsDia).trim()); }
     if (inf.semDebito) ob.push(`Serviço em dia de ${r.tipo === "terra" || r.tipo === "plantao" ? (feriado(k) ? "feriado" : SEML[dt(k).getDay()]) : (FIXO[r.tipo] || "folga").toLowerCase()}: todas as horas são extra.`);
   });
   // totais
@@ -1969,6 +1981,7 @@ function recEditor() {
   r.desc = $("descTxt").dataset.ed === "1" ? $("descTxt").value.trim() : "";
   if (r.tipo === "folgaemb") { r.chamado = $("chamado").checked; r.fez = r.chamado ? $("fez").value.trim() : ""; }
   if (r.tipo === "folga" || (r.tipo === "folgaemb" && !r.chamado)) { r.unidade = ""; r.os = ""; r.trIda = ""; r.trVolta = ""; r.embarque = []; r.desembarque = []; r.turnos = []; }
+  const od = $("obsDia").value.trim(); if (od) r.obsDia = od;
   r.local = descricao(r); return r;
 }
 function chipsUni(alvo, tipo) {
@@ -2140,14 +2153,15 @@ function renderSalvaBar(a, H) {
   const bar = document.querySelector("#t-dia .salvaBar"); if (!bar || !diaSel) return;
   const i = C.L.indexOf(diaSel), nx = C.L[i + 1];
   bar.classList.toggle("falta", !!a);
-  $("sbFalta").hidden = !a; if (a) $("sbFalta").innerHTML = `Falta: <a data-alvo="${a}">${NOME_FALTA[a] || "completar o dia"}</a>`;
+  $("sbFalta").hidden = true; if (a) $("sbFalta").innerHTML = `Falta: <a data-alvo="${a}">${NOME_FALTA[a] || "completar o dia"}</a>`;
   const r = tipoEd ? recEditor() : null;
   $("sbRes").hidden = !!a || !r;
   if (!a && r) { const d = dt(diaSel); $("sbD").innerHTML = `${dd(d.getDate())}<small>${MESC[d.getMonth()]}</small>`;
     const ii = (C.info || {})[diaSel] || {}; $("sbT").textContent = [nomeTipo(r.tipo), r.unidade || (r.trIda || r.trVolta || "").replace(/\s+X\s+/gi, " → ")].filter(Boolean).join(" · ");
     const hv = r.tipo === "viagem" ? [r.embarque, r.desembarque].filter(x => x && x[0] && x[3]).map(x => x[0] + "–" + x[3]).join(", ") : ""; $("sbT").textContent = ($("sbT").textContent.split(" · ").slice(-1)[0] || $("sbT").textContent) + ((C.info || {})[diaSel] && C.info[diaSel].tot ? " · " + fmtH(C.info[diaSel].tot) : ""); $("sbS").textContent = (hv ? hv + " · " : "") + $("resumo").textContent.split(" · ").slice(r.unidade ? 2 : 1).join(" · "); }
-  $("salvarProx").innerHTML = nx ? "Próximo ›" : "Salvar";
-  $("salvar").hidden = !nx || !!a; $("salvarProx").hidden = !!a; $("sbPular").hidden = !a || !nx; $("sbPular").onclick = () => abrirDia(nx);
+  $("salvarProx").innerHTML = a ? `Falta: ${NOME_FALTA[a] || "completar"} ›` : nx ? "Próximo ›" : "Salvar";
+  $("salvarProx").classList.toggle("faltaBt", !!a);
+  $("salvar").hidden = !nx || !!a; $("salvarProx").hidden = false; $("sbPular").hidden = !a || !nx; $("sbPular").onclick = () => abrirDia(nx);
 }
 const MESC = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
 $("sbFalta").onclick = e => { const b = e.target.closest("[data-alvo]"); if (!b) return; const a = b.dataset.alvo;
@@ -2221,7 +2235,7 @@ function atualizaDia() {
 }
 function preencher(x) {
   const vazio = !x; x = norm(x) || {tipo: null, turnos: []};
-  $("uni").value = x.unidade || ""; $("os").value = x.os || ""; $("osDica").textContent = "";
+  $("uni").value = x.unidade || ""; $("os").value = x.os || ""; $("osDica").textContent = ""; $("obsDia").value = x.obsDia || "";
   $("trIda").value = x.trIda || ""; $("trVolta").value = x.trVolta || "";
   setH("embarque", x.embarque); setH("desembarque", x.desembarque);
   $("chamado").checked = !!x.chamado; $("fez").value = x.fez || "";
@@ -2519,7 +2533,7 @@ function payload() {
     const r = C.R[k], c = C.cols[k], i = C.info[k];
     let loc = r ? descricao(r) : "";
     if (!r && c[0]) { const ant = C.R[C.L[idx - 1]]; loc = ant ? (ant.unidade || descricao(ant)) : ""; }
-    d[k] = {local: loc, os: r ? r.os : "", embarque: r ? r.embarque : [], desembarque: r ? r.desembarque : [], trabalho: c, obs: i.obs.join(" ")};
+    d[k] = {local: loc, os: r ? r.os : "", embarque: r ? r.embarque : [], desembarque: r ? r.desembarque : [], trabalho: c, obs: (i.obsF || []).join(" · ")};
     if (feriado(k)) marcas[k] = "feriado"; else if (dt(k).getDay() === 6) marcas[k] = "sab"; else if (dt(k).getDay() === 0) marcas[k] = "fds";
   });
   return {inicio, nomeAba: $("nomeAba").value.trim() || nomeAbaPadrao(), nome: config.nome, dias: d, marcas};
@@ -2604,11 +2618,11 @@ function relatorioPDF() {
   [["Dias trabalhados", String(T.dias)], ["Horas trabalhadas", fmtH(T.tot)], ["Hora extra com adicional (embarcado)", fmtH(T.extraCom)], ["Hora extra sem adicional", fmtH(T.extraSem)], ["Descanso não cumprido (a pagar)", fmtH(T.faltaCom + T.faltaSem)], ["Horas de viagem (não geram débito)", fmtH(T.viagem)], ["Embarcou no período", T.emb ? "Sim" : "Não"]]
     .forEach(([a, b]) => { pula(7); P.texto(X, y, a, 10, false, 25); P.texto(X + W, y, b, 10, true, 25, true); P.linha(X, y + 1.8, X + W, y + 1.8); y += 6.5; });
   y += 4; linha("Dias que precisam de explicação", 13, true);
-  const esp = C.L.filter(k => C.info[k].obs.length);
+  const esp = C.L.filter(k => (C.info[k].obsF || []).length);
   if (!esp.length) linha("Nenhum. Todos os dias seguem o horário normal.", 10);
   esp.forEach(k => { const d = dt(k), r = C.R[k], i = C.info[k], dia = SEML[d.getDay()];
     linha(`${dia[0].toUpperCase() + dia.slice(1)}, ${ddmm(k)}${feriado(k) ? " (feriado: " + feriado(k) + ")" : ""} – ${r ? descricao(r) : "continuação do dia anterior"}${r && r.os ? " (OS " + r.os + ")" : ""}`, 10.5, true);
-    linha(i.obs.join(" ") + (i.tot ? ` Total trabalhado no dia: ${fmtH(i.tot)}.` : ""), 10); y += 1; });
+    linha((i.obsF || []).join(" · "), 10); y += 1; });
   y += 4; linha("Como ler a folha", 13, true);
   linha("Colunas verdes: viagem de ida (embarque). Colunas amarelas: horário de trabalho. Colunas azuis: viagem de volta (desembarque). Quando há dois turnos no mesmo dia, \"Início / Intervalo\" é o fim do 1º turno e \"Término / Intervalo\" é o início do 2º turno. Turno que passa da meia-noite aparece até 23:59 num dia e continua às 00:00 no dia seguinte. Nas colunas de data: sábado em verde, domingo em cinza e feriado em vermelho. A coluna ao lado do local explica, em palavras, cada dia diferente do normal.", 9.5, false, 70);
   return P.bytes();
@@ -3248,6 +3262,7 @@ function irHoje() { const h = iso(new Date());
 $("hojeFab").onclick = irHoje;
 (() => { let ult = 0; const dbl = () => { const n = Date.now(); if (n - ult < 400) { irHoje(); ult = 0; } else ult = n; }; $("perTxt").addEventListener("click", dbl); $("dTit").addEventListener("click", dbl); })();
 setInterval(hojeAtualiza, 700);
+$("obsDia").addEventListener("input", () => { try { atualizaDia(); } catch (e) {} });
 /* ---------- semana em cima + atalhos de 1 toque ---------- */
 function renderSemana() {
   const el = $("dSem"); if (!el || !diaSel) return;
@@ -3377,7 +3392,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.42", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.43", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3958,7 +3973,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.42"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.43"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
