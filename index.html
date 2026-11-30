@@ -762,6 +762,13 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
 .tpNow{font-size:14px;margin-top:2px}.tpNow b{font-size:22px;margin-right:4px}.tpDia{font-size:12.5px;opacity:.8;margin:2px 0 4px}
 .tpEd{margin-bottom:8px}.tpEd input{width:100%;min-height:42px;border-radius:10px;border:1.5px solid var(--line);padding:0 10px;font-size:15px;background:var(--card);color:var(--tx)}
 .tpBts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.tpBts button{min-height:40px;font-size:13px!important;justify-content:center}
+
+.mais1{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:10px 12px!important;border-radius:14px!important;border:2px solid var(--line)!important;background:var(--card)!important;color:var(--tx)!important;font-weight:800;font-size:14px;min-height:48px;text-align:left}
+.mais1 i{width:22px;height:22px;border-radius:50%;border:2px solid light-dark(#b6c3d9,#4a5d80);flex:none}
+.mais1.on{border-color:var(--pri,#1f6bff)!important;background:light-dark(#eaf1ff,#14315a)!important}
+.mais1.on i{border:0;background:var(--pri,#1f6bff) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:800;color:#1f4e8c;padding-right:0}
+.espRes{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:12px;margin:10px 4px 0;color:#111}.espRes span{display:flex;justify-content:space-between;border-bottom:1px dotted #ccc;padding:2px 0}
 </style>
 </head>
 <body>
@@ -804,7 +811,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
     <div class="ponto" id="ponto" hidden></div>
     <div class="bordo" id="bordo" hidden></div>
     <div class="passos" id="passos"></div>
-    <div class="rel2" id="relBox"><div class="rl" id="relL">Início</div><div class="big" id="relBig">--:--</div><div class="q4" id="relQ"></div><div class="kp2" id="relKp"></div><button type="button" class="lk" id="relSem">Sem intervalo hoje</button></div>
+    <div class="rel2" id="relBox"><div class="rl" id="relL">Início</div><div class="big" id="relBig">--:--</div><div class="q4" id="relQ"></div><div class="kp2" id="relKp"></div><button type="button" class="lk" id="relSem">Sem intervalo hoje</button><button type="button" class="mais1" id="relMais1" hidden><i></i><span>Termina no dia seguinte</span></button></div>
     <div id="secTipo"><div class="lbx">Tipo de serviço</div><div class="fRow"><button type="button" class="fdx" id="fTipo"><span class="ph2">Toque para escolher</span><i>⌄</i></button><input type="text" class="fIn" id="fTipoIn" autocomplete="off" placeholder="Escreva o que fez no dia" hidden><button type="button" class="edB" id="edTipo" aria-label="Escrever"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Escrever</span></button></div><p class="nota" id="tipoEnt" style="margin:6px 2px 0" hidden></p></div>
     <div class="selRow" id="tipoSel" hidden><span id="tipoSelT"></span><button type="button" class="lk" id="tipoTroca">trocar</button></div>
     <div class="tipos" id="tipos"></div>
@@ -1027,6 +1034,7 @@ input:focus,select:focus{border-color:#3988e9!important;box-shadow:0 0 0 3px rgb
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.26</b> · Espelho igual à folha da empresa, regra da Technip, turno até o dia seguinte e céu nublado à noite.</li>
 <li><b>Versão 1.0.25</b> · Tempo automático pela localização, com temperatura e nome do lugar. Função Manutenção/Operacional.</li>
 <li><b>Versão 1.0.23</b> · Função Técnicos no lugar de Operacional.</li>
 <li><b>Versão 1.0.22</b> · Ajustes em menu, previsão do tempo pela cidade e logo animado.</li>
@@ -1519,18 +1527,19 @@ function calc() {
   L.forEach((k, idx) => {
     const r = norm(dias[k]); R[k] = r; if (!r) return;
     const asoTx = r.tipo === "aso" ? semAc([r.desc, r.unidade, r.fez].join(" ")) : "", asoFE = r.asoFE || (/folga/.test(asoTx) && /embarq/.test(asoTx)), asoBase = r.asoBase || /\bbase\b/.test(asoTx);
-    const tp = r.tipo === "aso" ? (asoFE ? "folgaemb" : asoBase ? "terra" : "aso") : r.tipo;
+    let tp = r.tipo === "aso" ? (asoFE ? "folgaemb" : asoBase ? "terra" : "aso") : r.tipo;
     const inf = info[k];
+    if ((tp === "terra" || tp === "embarcado") && /technip/i.test(String(r.unidade || ""))) { tp = "technip"; inf.technip = true; }
     inf.viagem = durViagem(r.embarque || []) + durViagem(r.desembarque || []);
     const dw = dt(k).getDay(), livre = dw === 0 || dw === 6 || !!feriado(k) || !!FIXO[tp];
     const fimJ = dw === 5 ? 1020 : 1080;
     inf.vExtra = viagemExtra(r.embarque || [], livre, fimJ) + viagemExtra(r.desembarque || [], livre, fimJ);
-    inf.risco = tp === "embarcado" || (tp === "terra" && !!(config.risco || {})[r.unidade]);
+    inf.risco = tp === "embarcado" || ((tp === "terra" || tp === "technip") && !!(config.risco || {})[r.unidade]);
     if (tp === "viagem") return;
     const ts = (r.turnos || []).filter(t => t.i && t.f && t.i !== t.f);
     let ini = null, fim = null;
     ts.forEach(t => {
-      const i = min(t.i), f = t.f === "23:59" ? 1440 : min(t.f), cruza = f < i, a = min(t.a), b = min(t.b);
+      const i = min(t.i), f = t.f === "23:59" ? 1440 : min(t.f), cruza = f < i || (!!t.mais1 && f >= i), a = min(t.a), b = min(t.b);
       const ab = idx * 1440 + i, fb = idx * 1440 + (cruza ? 1440 + f : f);
       let w = fb - ab; if (a != null && b != null) w -= ((b - a) + 1440) % 1440;
       if (tp === "terra" || tp === "plantao") inf.dentro = (inf.dentro || 0) + dentroJanela(ab, fb, a, b, idx, L);
@@ -1545,7 +1554,7 @@ function calc() {
     });
     inf.turnos = ts;
     const d = dt(k), folgaBase = (tp === "terra" || tp === "plantao") && (d.getDay() === 0 || d.getDay() === 6 || feriado(k));
-    const base = FIXO[tp] || folgaBase || tp === "sobreaviso" ? 0 : tp === "embarcado" ? 720 : null;
+    const base = tp === "technip" ? (d.getDay() === 5 ? 480 : 540) : FIXO[tp] || folgaBase || tp === "sobreaviso" ? 0 : tp === "embarcado" ? 720 : null;
     if (tp === "sobreaviso") { inf.not = 0; inf.sobre = inf.tot; ini = null; fim = null; }
     inf.ini = ini; inf.fim = fim;
     inf.extra = base == null ? Math.max(0, inf.tot - (inf.dentro || 0)) : Math.max(0, inf.tot - base); if (tp === "aso") inf.extra = 0;
@@ -1740,7 +1749,8 @@ function turnoHTML(t, n) {
   <div class="nota" id="tn${n}"></div></div>`;
 }
 let nTurnos = 1, vIda = false, vVolta = false;
-const lerTurnos = () => { const o = []; for (let n = 0; n < nTurnos; n++) { if (!$("ti" + n)) continue; o.push({i: $("ti" + n).value, f: $("tf" + n).value, a: $("ta" + n).value, b: $("tb" + n).value}); } return o; };
+let relMais1 = false;
+const lerTurnos = () => { const o = []; for (let n = 0; n < nTurnos; n++) { if (!$("ti" + n)) continue; const t = {i: $("ti" + n).value, f: $("tf" + n).value, a: $("ta" + n).value, b: $("tb" + n).value}; if (n === 0 && relMais1 && t.i && t.f && t.f >= t.i) t.mais1 = true; o.push(t); } return o; };
 const setH = (id, v) => [0, 1, 2, 3].forEach(i => $(id + i).value = (v || [])[i] || "");
 const lerH = id => [0, 1, 2, 3].map(i => $(id + i).value || "");
 function recEditor() {
@@ -1817,7 +1827,12 @@ function renderRel() {
   $("relKp").style.display = relAt ? "" : "none";
   $("relKp").innerHTML = relAt ? [1, 2, 3, 4, 5, 6, 7, 8, 9, "⌫", 0, "OK"].map(k => `<button type="button" data-rk="${k}" class="${k === "OK" ? "okk" : ""}">${k}</button>`).join("") : "";
   $("relSem").style.display = relAt === "iv1" || relAt === "iv2" ? "" : "none";
+  const i0 = relV("ini"), f0 = relV("fim"), podeM1 = !!(i0 && f0 && f0 >= i0);
+  if (!podeM1) relMais1 = false;
+  $("relMais1").hidden = !podeM1 || !!relAt; $("relMais1").classList.toggle("on", relMais1);
+  if (podeM1) { const amanha = diaSel ? dt(diaSel) : null; if (amanha) amanha.setDate(amanha.getDate() + 1); $("relMais1").querySelector("span").textContent = "Termina no dia seguinte" + (amanha ? " (" + SEML[amanha.getDay()] + " " + ddmm(iso(amanha)) + ")" : ""); }
 }
+$("relMais1").onclick = () => { relMais1 = !relMais1; renderRel(); atualizaDia(); };
 function relGrava() {
   const h = +relKv.slice(0, 2), m = +relKv.slice(2);
   if (h > 23 || m > 59) { relKv = ""; $("relBox").classList.remove("shk"); void $("relBox").offsetWidth; $("relBox").classList.add("shk"); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} renderRel(); return; }
@@ -1978,7 +1993,7 @@ function preencher(x) {
   $("ivembarque").dataset.f = $("ivdesembarque").dataset.f = "";
   const ts = x.turnos && x.turnos.length ? x.turnos : [{}];
   nTurnos = ts.length; $("turnos").innerHTML = ts.map(turnoHTML).join("");
-  tipoEd = null; tiposAbertos = false; setTipo(vazio ? null : (x.tipo || "folga")); relInit(); atualizaDia();
+  tipoEd = null; tiposAbertos = false; relMais1 = !!(x && x.turnos && x.turnos[0] && x.turnos[0].mais1); setTipo(vazio ? null : (x.tipo || "folga")); relInit(); atualizaDia();
 }
 function setTipo(t) { if (t && t === tipoEd && !tiposAbertos) { tiposAbertos = true; mostra(); return; } if (t && t === tipoEd) t = null; tiposAbertos = false; tipoEd = t; [...$("tipos").children].forEach(b => b.classList.toggle("on", b.dataset.t === t)); chipsUni("chips", t); mostra(); atualizaDia(); }
 function abrirDia(k) {
@@ -2906,7 +2921,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.25", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.26", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3061,51 +3076,78 @@ $("bon").onchange = () => { config.bon = config.bon || {}; const v = numBR($("bo
 
 /* ---------- espelho de ponto ---------- */
 function espelhoLinhas() {
-  const out = [], S = {n: 0, c: 0, s: 0, no: 0, f: 0, d: 0};
+  const out = [], S = {nn: 0, nd: 0, ed: 0, en: 0, ch: 0, dob: 0, desc: 0, tot: 0};
   C.L.forEach(k => {
-    const r = C.R[k], i = C.info[k], c = C.cols[k], d = dt(k);
-    let h = c[1] || c[2] ? c.slice() : [c[0], c[3], "", ""];
-    if (!c[0] && r) { const e = r.embarque || [], v = r.desembarque || []; if (temAlgo(e)) h = [e[0] || "", e[3] || "", v[0] || "", v[3] || ""]; else if (temAlgo(v)) h = [v[0] || "", v[3] || "", "", ""]; }
-    const dob = i.dobra ? i.horasDobra || 0 : 0, vN = (i.viagem || 0) - (i.vExtra || 0);
-    const n = Math.max(0, i.tot - i.extra - dob) + vN, he = i.extra || 0;
-    const L = {k, data: ddmm(k), dia: SEM[d.getDay()].replace(".", ""), desc: r ? descricao(r) || "Viagem" : (c[0] ? "Continuação" : ""), h,
-      n, c: i.comAd ? he : 0, s: (i.comAd ? 0 : he) + (i.vExtra || 0), no: i.not || 0, f: i.falta || 0, d: dob,
-      cls: r && r.tipo === "embarcado" ? "emb" : feriado(k) ? "fer" : d.getDay() === 6 ? "sab" : d.getDay() === 0 ? "fds" : ""};
-    if (feriado(k)) L.desc = (L.desc ? L.desc + " · " : "") + "Feriado";
-    ["n", "c", "s", "no", "f", "d"].forEach(x => S[x] += L[x]); out.push(L);
+    const r = C.R[k], i = C.info[k], c = C.cols[k], d = dt(k), dw = d.getDay(), fer = feriado(k);
+    const ts = (i.turnos || []);
+    let marc = ts.map(t => [t.i, t.a, t.b, t.f].filter(Boolean).join(" ") + (t.mais1 ? " (+1)" : "")).join(" · ");
+    if (!marc && r) { const e = r.embarque || [], v = r.desembarque || []; marc = [...e, ...v].filter(Boolean).join(" "); }
+    const dob = i.dobra ? i.horasDobra || 0 : 0, vN = Math.max(0, (i.viagem || 0) - (i.vExtra || 0));
+    const normal = Math.max(0, i.tot - (i.extra || 0) - dob) + vN, ext = i.extra || 0, extN = Math.min(i.notExtra || 0, ext);
+    let nn = Math.min(Math.max(0, (i.not || 0) - extN), normal), nd = Math.max(0, normal - nn), ed = Math.max(0, ext - extN) + (i.vExtra || 0), en = extN;
+    if ((i.technip || (r && r.tipo === "embarcado")) && ts.length && !dob) { // conta na ordem do relógio: primeiro as normais, depois as extras
+      const lim = Math.max(0, i.tot - ext); let cont = 0; nn = 0; nd = 0; en = 0; ed = i.vExtra || 0;
+      ts.forEach(t => { const ini = min(t.i); let fim = t.f === "23:59" ? 1440 : min(t.f); if (fim < ini || (t.mais1 && fim >= ini)) fim += 1440;
+        let ia = min(t.a), ib = min(t.b); if (ia != null && ib != null) { if (ia < ini) ia += 1440; if (ib < ia) ib += 1440; }
+        for (let m = ini; m < fim; m++) { if (ia != null && ib != null && m >= ia && m < ib) continue;
+          const h = m % 1440, noite = h >= 1320 || h < 300; if (cont < lim) { if (noite) nn++; else nd++; } else { if (noite) en++; else ed++; } cont++; } });
+      nd += vN;
+    }
+    const util = dw >= 1 && dw <= 5 && !fer, ch = util ? (dw === 5 ? 480 : 540) : (i.technip && i.tot ? 540 : 0);
+    let desc = r ? (descricao(r) || "Viagem") : (c[0] ? "Continuação do turno anterior" : "");
+    if (fer) desc = desc ? desc + " · " + fer : fer;
+    if (dob) desc += (desc ? " · " : "") + "Dobra " + hm0(dob);
+    if (i.falta) desc += (desc ? " · " : "") + "Descanso não cumprido " + hm0(i.falta);
+    const L = {k, letra: ch ? "D" : "F", data: ddmm(k) + " " + SEM[dw].replace(".", ""), marc, desc, nn, nd, ed, en, ch,
+      cls: r && r.tipo === "embarcado" ? "emb" : fer ? "fer" : dw === 6 ? "sab" : dw === 0 ? "fds" : ""};
+    S.nn += nn; S.nd += nd; S.ed += ed; S.en += en; S.ch += ch; S.dob += dob; S.desc += i.falta || 0; S.tot += nn + nd + ed + en + dob;
+    out.push(L);
   });
   return {out, S};
 }
 const hm0 = m => m ? `${Math.floor(Math.round(m) / 60)}:${dd(Math.round(m) % 60)}` : "";
-const ESP_COL = ["Data", "Dia", "Descrição", "Ent.", "Saída", "Ent.", "Saída", "Normais", "HE c/ adic.", "HE s/ adic.", "Noturno", "Falta desc.", "Dobra"];
+const hmT = m => hm0(m) || "0:00";
+const ESP_COL = ["Data", "Marcações", "Descrição", "Normal noturna", "Normal diurna", "Extra diurna", "Extra noturna", "Atraso", "Falta", "Carga horária"];
+const ESP_VAL = L => [L.letra + " " + L.data, L.marc, L.desc, hm0(L.nn), hm0(L.nd), hm0(L.ed), hm0(L.en), "", "", hm0(L.ch)];
+const ESP_RES = S => [["Carga horária", hmT(S.ch)], ["Extra diurna paga", hmT(S.ed)], ["Normal diurna", hmT(S.nd)], ["Extra noturna paga", hmT(S.en)], ["Normal noturna", hmT(S.nn)], ["Falta", "0:00"], ["Atraso", "0:00"], ["Total trabalhado", hmT(S.tot)]]
+  .concat(S.dob ? [["Horas de dobra", hmT(S.dob)]] : []).concat(S.desc ? [["Descanso não cumprido", hmT(S.desc)]] : []);
+const funcTxt = () => config.funcao === "adm" ? "Administrativo e Motorista" : "Manutenção/Operacional";
 const perTxtE = () => { const f = fimPer(); return `20/${dd(inicio.getMonth() + 1)} a 19/${dd(f.getMonth() + 1)}/${f.getFullYear()}`; };
 $("verEsp").onclick = () => {
   const {out, S} = espelhoLinhas(), td = (v, c = "") => `<td class="${c}">${esc(v)}</td>`;
-  let h = `<table class="esp"><tr><td colspan="13" style="text-align:left;border:0;padding:6px 4px"><b style="font-size:14px">Espelho de ponto · Tecnofink</b><br>${esc(config.nome || "")} · Período ${perTxtE()}</td></tr><tr>${ESP_COL.map(c => `<th>${c}</th>`).join("")}</tr>`;
-  out.forEach(L => { h += `<tr class="${L.cls}">${td(L.data)}${td(L.dia)}${td(L.desc, "l")}${L.h.map(x => td(x)).join("")}${["n", "c", "s", "no", "f", "d"].map(x => td(hm0(L[x]))).join("")}</tr>`; });
-  h += `<tr class="tot"><td colspan="7" style="text-align:left">Totais do período</td>${["n", "c", "s", "no", "f", "d"].map(x => `<td>${hm0(S[x]) || "0:00"}</td>`).join("")}</tr>`;
-  h += `<tr><td colspan="13" style="border:0;padding:30px 4px 6px"><div style="display:flex;gap:30px"><div style="flex:1;border-top:1px solid #000;padding-top:3px">Assinatura do empregado</div><div style="flex:1;border-top:1px solid #000;padding-top:3px">Assinatura da empresa</div></div></td></tr>`;
-  $("prevE").innerHTML = h + "</table>"; $("eMsg").textContent = ""; $("ovE").classList.add("on");
+  let h = `<table class="esp"><tr><td colspan="10" style="text-align:left;border:0;padding:6px 4px"><b style="font-size:15px">Espelho de ponto</b><br>Nome: ${esc(config.nome || "")} · Função: ${esc(funcTxt())} · Período: ${perTxtE()}</td></tr><tr>${ESP_COL.map(c => `<th>${c.replace(" ", "<br>")}</th>`).join("")}</tr>`;
+  out.forEach(L => { const v = ESP_VAL(L); h += `<tr class="${L.cls}"><td class="l" style="white-space:nowrap"><b style="color:#1f4e8c">${L.letra}</b> ${esc(L.data)}</td>${td(v[1])}${td(v[2], "l")}${v.slice(3).map(x => td(x)).join("")}</tr>`; });
+  h += `<tr class="tot"><td colspan="3" style="text-align:left">Totais do período</td>${[S.nn, S.nd, S.ed, S.en].map(x => `<td>${hmT(x)}</td>`).join("")}<td>0:00</td><td>0:00</td><td>${hmT(S.ch)}</td></tr></table>`;
+  h += `<div class="espRes">${ESP_RES(S).map(([a, b]) => `<span>${a}<b>${b}</b></span>`).join("")}</div>`;
+  h += `<div style="font-size:11px;color:#666;margin:8px 4px">D = dia de trabalho · F = folga, fim de semana ou feriado</div>`;
+  h += `<div style="display:flex;gap:30px;padding:30px 4px 6px"><div style="flex:1;border-top:1px solid #000;padding-top:3px">Assinatura do empregado</div><div style="flex:1;border-top:1px solid #000;padding-top:3px">Assinatura da empresa</div></div>`;
+  $("prevE").innerHTML = h; $("eMsg").textContent = ""; $("ovE").classList.add("on");
 };
 $("eFechar").onclick = () => $("ovE").classList.remove("on");
 $("eCopiar").onclick = async () => {
   const {out, S} = espelhoLinhas(), m = $("eMsg"); m.className = "msg";
-  const t = [`Espelho de ponto - ${config.nome || ""} - ${perTxtE()}`, ESP_COL.join("\t"), ...out.map(L => [L.data, L.dia, L.desc, ...L.h, ...["n", "c", "s", "no", "f", "d"].map(x => hm0(L[x]))].join("\t")), ["Totais", "", "", "", "", "", "", ...["n", "c", "s", "no", "f", "d"].map(x => hm0(S[x]) || "0:00")].join("\t")].join("\n");
+  const t = [`Espelho de ponto - ${config.nome || ""} - ${perTxtE()}`, ESP_COL.join("\t"), ...out.map(L => ESP_VAL(L).join("\t")),
+    ["Totais", "", "", hmT(S.nn), hmT(S.nd), hmT(S.ed), hmT(S.en), "0:00", "0:00", hmT(S.ch)].join("\t"), "", ...ESP_RES(S).map(x => x.join(": "))].join("\n");
   try { await navigator.clipboard.writeText(t); m.textContent = "Copiado. Cole no WhatsApp, e-mail ou planilha."; }
   catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (x) {} a.remove(); m.className = ok ? "msg" : "msg err"; m.textContent = ok ? "Copiado. Cole no WhatsApp, e-mail ou planilha." : "Não deu para copiar nesta tela."; }
 };
 function espelhoPDF() {
   const P = miniPDF(), {out, S} = espelhoLinhas(), X = 8;
-  const W = [11, 8, 48, 10, 10, 10, 10, 14, 16, 16, 14, 15, 12];
+  const W = [19, 36, 40, 14, 14, 14, 14, 13, 12, 18];
   let y = 14;
-  P.texto(X, y, "Espelho de ponto · Tecnofink", 13, true, 25); y += 6;
-  P.texto(X, y, `${config.nome || ""} · Período ${perTxtE()}`, 9, false, 60); y += 7;
-  const lin = (vals, b, cor) => { if (cor) P.ret(X, y - 3.6, 194, 5, ...cor); let x = X; vals.forEach((v, n) => { const t = String(v); const fit = n === 2 ? (P.largura(t, 6.5, b) > W[2] - 1 ? t.slice(0, Math.floor(t.length * (W[2] - 1) / P.largura(t, 6.5, b))) : t) : t; P.texto(n === 2 ? x + 0.8 : x + W[n] / 2 - P.largura(fit, 6.5, b) / 2, y, fit, 6.5, b, 20); x += W[n]; }); P.linha(X, y + 1.4, X + 194, y + 1.4); y += 5; };
-  lin(ESP_COL, true, [230, 230, 230]);
+  P.texto(X, y, "Espelho de ponto", 13, true, 25); y += 6;
+  P.texto(X, y, `Nome: ${config.nome || ""} · Função: ${funcTxt()} · Período: ${perTxtE()}`, 9, false, 60); y += 7;
+  const corta = (t, w, b) => { t = String(t); if (P.largura(t, 6.3, b) <= w - 1) return t; let n = t.length; while (n > 1 && P.largura(t.slice(0, n) + "…", 6.3, b) > w - 1) n--; return t.slice(0, n) + "…"; };
+  const lin = (vals, b, cor, sem) => { if (cor) P.ret(X, y - 3.6, 194, 5, ...cor); let x = X; vals.forEach((v, n) => { const fit = corta(v, W[n], b); P.texto(n <= 2 ? x + 0.8 : x + W[n] / 2 - P.largura(fit, 6.3, b) / 2, y, fit, 6.3, b, 20); x += W[n]; }); if (!sem) P.linha(X, y + 1.4, X + 194, y + 1.4); y += sem ? 3.4 : 5; };
+  lin(["", "", "", "Normal", "Normal", "Extra", "Extra", "", "", "Carga"], true, [215, 225, 240], true);
+  lin(["Data", "Marcações", "Descrição", "noturna", "diurna", "diurna", "noturna", "Atraso", "Falta", "horária"], true, [215, 225, 240]);
   const CORES = {emb: [219, 233, 251], sab: [198, 239, 206], fds: [217, 217, 217], fer: [248, 200, 200]};
-  out.forEach(L => lin([L.data, L.dia, L.desc, ...L.h, ...["n", "c", "s", "no", "f", "d"].map(x => hm0(L[x]))], false, CORES[L.cls]));
-  lin(["Totais", "", "", "", "", "", "", ...["n", "c", "s", "no", "f", "d"].map(x => hm0(S[x]) || "0:00")], true, [235, 235, 235]);
-  y += 22; P.linha(X, y, X + 85, y); P.linha(X + 109, y, X + 194, y);
+  out.forEach(L => lin(ESP_VAL(L), false, CORES[L.cls]));
+  lin(["Totais", "", "", hmT(S.nn), hmT(S.nd), hmT(S.ed), hmT(S.en), "0:00", "0:00", hmT(S.ch)], true, [235, 235, 235]);
+  y += 3; const R = ESP_RES(S);
+  R.forEach((p, n) => { const cx = X + (n % 2) * 100; if (n % 2 === 0 && n) y += 4.6; P.texto(cx, y, p[0] + ":", 8, false, 40); P.texto(cx + 60, y, p[1], 8, true, 40); });
+  y += 8; P.texto(X, y, "D = dia de trabalho · F = folga, fim de semana ou feriado", 7, false, 70);
+  y += 18; P.linha(X, y, X + 85, y); P.linha(X + 109, y, X + 194, y);
   P.texto(X, y + 4, "Assinatura do empregado", 8, false, 60); P.texto(X + 109, y + 4, "Assinatura da empresa", 8, false, 60);
   return P.bytes();
 }
@@ -3300,7 +3342,7 @@ const ICO = {
   trovoada: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 14h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 14zM13 14l-3 5h4l-2 4"/></svg>',
   neve: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/></svg>',
   noite: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg>'};
-const CEUS = {manha: "#3a86cf", tarde: "#185FA5", entardecer: "#b5562a", noite: "#042C53", nublado: "#3b5670", chuva: "#2b4257", trovoada: "#1c2633", neve: "#5b7894"};
+const CEUS = {nubNoite: "#1d2a3d", noiteNuvem: "#0b2340", manha: "#3a86cf", tarde: "#185FA5", entardecer: "#b5562a", noite: "#042C53", nublado: "#3b5670", chuva: "#2b4257", trovoada: "#1c2633", neve: "#5b7894"};
 const lsClima = () => { try { return localStorage.getItem("folha3:clima") || "auto"; } catch (e) { return "auto"; } };
 try { if (localStorage.getItem("folha3:climaMig") !== "2") { localStorage.setItem("folha3:clima", "auto"); localStorage.setItem("folha3:climaOn", "1"); localStorage.setItem("folha3:climaMig", "2"); } } catch (e) {}
 let clima = lsClima();
@@ -3317,7 +3359,8 @@ const tempoCid = () => { try { return JSON.parse(localStorage.getItem("folha3:te
 function codClima(cod, dia) {
   if (cod >= 95) return "trovoada"; if ((cod >= 71 && cod <= 77) || cod === 85 || cod === 86) return "neve";
   if ((cod >= 51 && cod <= 67) || (cod >= 80 && cod <= 82)) return "chuva";
-  if (cod === 2 || cod === 3 || cod === 45 || cod === 48) return dia ? "nublado" : "noite";
+  if (cod === 3 || cod === 45 || cod === 48) return dia ? "nublado" : "nubNoite";
+  if (cod === 2) return dia ? "nublado" : "noiteNuvem";
   return dia ? periodoDoDia().replace("noite", "tarde") : "noite";
 }
 const NOME_COD = c => c >= 95 ? "Trovoada" : (c >= 71 && c <= 77) || c === 85 || c === 86 ? "Neve" : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? "Chuva" : c === 45 || c === 48 ? "Neblina" : c === 3 ? "Nublado" : c === 2 ? "Parcialmente nublado" : "Céu limpo";
@@ -3366,12 +3409,14 @@ function desenhaCena() {
   else if (c === "tarde" || c === "sol") h = sol() + nuvens(c === "sol" ? 1 : 2, "rgba(255,255,255,.25)");
   else if (c === "entardecer") h = sol("#FFB347") + nuvens(2, "rgba(255,220,190,.3)");
   else if (c === "noite") h = estrelas(16) + lua();
+  else if (c === "noiteNuvem") h = estrelas(6) + lua() + nuvens(4, "rgba(150,165,190,.32)");
+  else if (c === "nubNoite") h = nuvens(7, "rgba(140,155,180,.34)");
   else if (c === "nublado") h = nuvens(6, "rgba(220,230,240,.35)");
   else if (c === "chuva") h = nuvens(4, "rgba(200,210,225,.3)") + gotas(45, "gota");
   else if (c === "trovoada") h = '<div class="flash"></div>' + nuvens(5, "rgba(160,170,190,.35)") + gotas(55, "gota") + '<svg class="raio" viewBox="0 0 22 40"><path d="M13 0 L3 22 H11 L7 40 L20 14 H12 L17 0Z" fill="#FFE08A"/></svg>';
   else if (c === "neve") h = nuvens(3, "rgba(255,255,255,.35)") + gotas(35, "floco");
   $("cena").innerHTML = h;
-  $("btClima").innerHTML = `<span style="width:22px;height:22px;display:inline-flex">${ICO[clima === "auto" ? (c === "noite" ? "noite" : c === "manha" || c === "tarde" || c === "entardecer" ? "sol" : c) : clima]}</span>` + (real ? `<span class="tpTx"><b class="tpT">${tempo.t}°</b><small>${esc(String(tempo.cid).split(" - ")[0])}</small></span>` : "");
+  $("btClima").innerHTML = `<span style="width:22px;height:22px;display:inline-flex">${ICO[clima === "auto" ? (c === "noite" || c === "noiteNuvem" ? "noite" : c === "nubNoite" ? "nublado" : c === "manha" || c === "tarde" || c === "entardecer" ? "sol" : c) : clima]}</span>` + (real ? `<span class="tpTx"><b class="tpT">${tempo.t}°</b><small>${esc(String(tempo.cid).split(" - ")[0])}</small></span>` : "");
   $("btClima").classList.toggle("comT", !!real);
   $("btClima").setAttribute("aria-label", "Clima: " + (clima === "auto" ? "automático" : CLIMAS.find(x => x[0] === clima)[1]));
 }
@@ -3455,7 +3500,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.25"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.26"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
