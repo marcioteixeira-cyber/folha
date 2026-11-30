@@ -3134,7 +3134,7 @@ $("aRest").onchange = async () => {
   const f = $("aRest").files[0]; if (!f) return;
   try { const d = JSON.parse(await f.text()); if (d.app !== "folha-de-ponto" || !d.itens) throw new Error("Esse arquivo não é uma cópia do app.");
     Object.entries(d.itens).forEach(([k, v]) => { try { localStorage.setItem(k, v); } catch (e) {} });
-    try { config = JSON.parse(d.itens["folha3:config"] || "{}"); gravar("config", config); } catch (e) {}
+    if (d.itens["folha3:config"]) try { config = JSON.parse(d.itens["folha3:config"]); gravar("config", config); } catch (e) {}
     Object.entries(d.itens).forEach(([k, v]) => { if (k.startsWith("folha3:p-")) try { gravar(k.slice(7), JSON.parse(v)); } catch (e) {} });
     if (Array.isArray(d.arquivo)) await arqGravar(d.arquivo.map(x => { const b = atob(x.pdf), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return {...x, pdf: u.buffer}; }));
     $("aMsg").className = "msg"; $("aMsg").textContent = "Cópia restaurada. Recarregando…"; setTimeout(() => location.reload(), 1200);
