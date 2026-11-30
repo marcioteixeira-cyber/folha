@@ -1,6 +1,6 @@
 {
- "versao": "1.0.41",
- "nota": "Passar de folha e de dia ficou leve: um toque r\u00e1pido para o lado j\u00e1 desliza a p\u00e1gina, como no \u00e1lbum de fotos.",
+ "versao": "1.0.42",
+ "nota": "Tela de volta na largura certa, bot\u00e3o Hoje para voltar, barra de salvar e rodap\u00e9 menores na aba Dia, escolher a anima\u00e7\u00e3o de passar folha em Ajustes e almo\u00e7o 12h \u00e0s 13h autom\u00e1tico no embarque (liga em Ajustes).",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
