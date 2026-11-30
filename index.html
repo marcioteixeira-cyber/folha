@@ -1106,7 +1106,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
-<li><b>Versão 1.0.29</b> · Dias na Technip contam periculosidade 30% proporcional.</li>
+<li><b>Versão 1.0.29</b> · Periculosidade igual ao contracheque: embarque cheio no mês e Technip proporcional em linha separada.</li>
 <li><b>Versão 1.0.28</b> · Viagem tocando nos lugares (ida, volta ou as duas), botão Salvar e ir para o próximo dia, semana com bolinhas, atalhos de 1 toque, Enviar com anel de progresso e acompanhamento do envio. Topo compacto, colado no recorte do iPhone e tutorial não trava mais no final.</li>
 <li><b>Versão 1.0.27</b> · Céu do topo com a cor do tempo de verdade, topo abaixo da barra do iPhone e logo maior.</li>
 <li><b>Versão 1.0.26</b> · Espelho igual à folha da empresa, regra da Technip, turno até o dia seguinte e céu nublado à noite.</li>
@@ -1670,10 +1670,10 @@ function calc() {
     if (inf.semDebito) ob.push(`Serviço em dia de ${r.tipo === "terra" || r.tipo === "plantao" ? (feriado(k) ? "feriado" : SEML[dt(k).getDay()]) : (FIXO[r.tipo] || "folga").toLowerCase()}: todas as horas são extra.`);
   });
   // totais
-  const T = {not: 0, notExtra: 0, vExtra: 0, risco: 0, dias: 0, emb: false, tot: 0, extraCom: 0, extraSem: 0, faltaCom: 0, faltaSem: 0, viagem: 0, especiais: 0, dobra: 0, diasDobra: 0};
+  const T = {not: 0, notExtra: 0, vExtra: 0, risco: 0, riscoTech: 0, riscoTerra: 0, dias: 0, emb: false, tot: 0, extraCom: 0, extraSem: 0, faltaCom: 0, faltaSem: 0, viagem: 0, especiais: 0, dobra: 0, diasDobra: 0};
   L.forEach(k => { const i = info[k], r = R[k];
     if (i.tot) T.dias++; if (r && r.tipo === "embarcado") T.emb = true;
-    T.tot += i.tot; T.viagem += i.viagem; T.vExtra += i.vExtra || 0; T.not += i.not || 0; T.notExtra += i.notExtra || 0; if (i.risco) T.risco++;
+    T.tot += i.tot; T.viagem += i.viagem; T.vExtra += i.vExtra || 0; T.not += i.not || 0; T.notExtra += i.notExtra || 0; if (i.risco) { T.risco++; if (!(r && r.tipo === "embarcado")) { if (i.technip || /technip/i.test(String((r && r.unidade) || ""))) T.riscoTech++; else T.riscoTerra++; } }
     if (i.dobra) { T.dobra += i.horasDobra || 0; T.diasDobra++; }
     if (i.comAd) { T.extraCom += i.extra; T.faltaCom += i.falta; } else { T.extraSem += i.extra; T.faltaSem += i.falta; }
     if (i.obs.length) T.especiais++; });
@@ -2320,12 +2320,16 @@ function irrf(bruto, inssV, dep) {
 }
 function pagamento() {
   const c = ccf(), s = +config.salario || 0, T = C.T;
-  const qui = s * c.qui / 100, con = T.emb ? s * c.con / 100 : 0, dRisco = Math.min(30, T.risco), per = dRisco ? (s + con) * c.per / 100 * dRisco / 30 : 0;
+  const qui = s * c.qui / 100, con = T.emb ? s * c.con / 100 : 0, perCheia = s * c.per / 100;
+  const perEmb = T.emb ? perCheia : 0, dTech = Math.min(30, T.riscoTech || 0), perTech = perCheia * dTech / 30, dTerra = Math.min(30, T.riscoTerra || 0), perTerra = perCheia * dTerra / 30, per = perEmb + perTech + perTerra;
   const rCom = (s + qui + s * c.per / 100 + s * c.con / 100) / 220 * 2, rSem = (s + qui) / 220 * 2;
   const pr = premiacoes(), fd = fatorDSR();
   const V = [["Salário", s]];
   if (qui) V.push([`Quinquênio ${txtBR(c.qui)}%`, qui]);
-  if (per) V.push([`Periculosidade ${txtBR(c.per)}%<small>${dRisco} dia${dRisco > 1 ? "s" : ""} com ${txtBR(c.per)}% proporcional ÷ 30</small>`, per]);
+  const nD = n => `${n} dia${n > 1 ? "s" : ""}`;
+  if (perEmb) V.push([`Periculosidade ${txtBR(c.per)}% · embarque<small>embarcou no mês: valor cheio</small>`, perEmb]);
+  if (perTech) V.push([`Periculosidade ${txtBR(c.per)}% · Technip<small>${nD(dTech)} proporcional (÷ 30)</small>`, perTech]);
+  if (perTerra) V.push([`Periculosidade ${txtBR(c.per)}% · área de risco<small>${nD(dTerra)} proporcional (÷ 30)</small>`, perTerra]);
   if (con) V.push([`Adicional de confinamento ${txtBR(c.con)}%`, con]);
   pr.lista.forEach(p => V.push([`Premiação ${p.pct}%<small>embarque de ${ddmm(p.de)} a ${ddmm(p.ate)} · ${p.dias} dias</small>`, s * p.pct / 100]));
   const heC = T.extraCom / 60 * rCom, heS = (T.extraSem + T.vExtra) / 60 * rSem, sv = T.faltaCom / 60 * rCom + T.faltaSem / 60 * rSem;
