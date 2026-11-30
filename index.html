@@ -870,6 +870,15 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 @keyframes tlAbre{to{transform:scaleY(-1)}}@keyframes tlSome{to{opacity:0;transform:scale(.4)}}
 .tlCk{opacity:0;animation:svPop .45s cubic-bezier(.3,1.7,.6,1) 1.25s forwards}.tlCk{animation-name:tlCkIn}@keyframes tlCkIn{0%{opacity:0;transform:scale(0)}100%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.dbTag,.tlAv,.tlEnv,.tlAba,.tlCk,.dSem button.sv i,.envTrack .tl.anEnv i{animation:none!important}.tlAv,.tlEnv{display:none}.tlCk{opacity:1}}
+
+.selo.env{background:#dcfce7!important;color:#166534!important}
+body.folhaFechada #t-dia .sbBtns,body.folhaFechada #t-dia #sbFalta,body.folhaFechada #t-dia #sbRes,body.folhaFechada #dAtal,body.folhaFechada #novoBloco,body.folhaFechada #rhEnviar,body.folhaFechada #vzBox,body.folhaFechada #envProg .dz{display:none!important}
+body.folhaFechada #t-dia :is(#passos,#tipos,#secUni,#relBox,#campos,#vSel,#gIda,#gVolta,#gTrab,#secDesc,.dnav ~ .card){pointer-events:none;opacity:.6}
+.fechBar{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#dcfce7;color:#166534;border:1.5px solid #86efac;border-radius:12px;padding:8px 10px;margin-bottom:8px;font-weight:700;font-size:14px}
+body.folhaReaberta .fechBar{background:#fff7ed;color:#9a3412;border-color:#fdba74}.fechBar .lk{font-weight:800;white-space:nowrap}.fechBar .pri{min-height:36px!important;padding:0 12px!important;font-size:14px!important;white-space:nowrap}
+.fechBox{margin-top:10px}.fbOk{background:#dcfce7;border:1.5px solid #86efac;color:#166534;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:16px}
+.fbRa{background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412;border-radius:12px;padding:10px;text-align:center;font-weight:800;margin-bottom:8px}.fbRe{width:100%}
+.fechBox[hidden],.fechBar[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -979,7 +988,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
     <div class="repRow" id="repRow"><div><label class="f" for="repetir">Repetir este dia até</label><select id="repetir"></select></div><button id="copiar">Copiar dia anterior</button></div>
     <div class="acts"><button id="limpar">Limpar dia</button></div>
     </details>
-    <div class="salvaBar"><div class="sbToast" id="sbToast" hidden></div><div class="sbFalta" id="sbFalta" hidden></div><div class="sbRes" id="sbRes" hidden><div class="sbD" id="sbD"></div><div style="min-width:0"><b id="sbT"></b><span id="sbS"></span></div></div><div class="msg" id="dMsg"></div><div id="resumo" hidden></div><div class="sbBtns"><button class="pri" id="salvarProx">Salvar e ir para o próximo ›</button><button id="salvar">Só salvar este dia</button></div><button type="button" class="sbVolta" id="sbPular" hidden>Pular este dia ›</button><button type="button" class="sbVolta" id="sbVolta" hidden></button></div>
+    <div class="salvaBar"><div class="fechBar" id="fechBarD" hidden></div><div class="sbToast" id="sbToast" hidden></div><div class="sbFalta" id="sbFalta" hidden></div><div class="sbRes" id="sbRes" hidden><div class="sbD" id="sbD"></div><div style="min-width:0"><b id="sbT"></b><span id="sbS"></span></div></div><div class="msg" id="dMsg"></div><div id="resumo" hidden></div><div class="sbBtns"><button class="pri" id="salvarProx">Salvar e ir para o próximo ›</button><button id="salvar">Só salvar este dia</button></div><button type="button" class="sbVolta" id="sbPular" hidden>Pular este dia ›</button><button type="button" class="sbVolta" id="sbVolta" hidden></button></div>
   </section>
 
   <section class="tab" id="t-horas">
@@ -1006,7 +1015,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
       <div class="okL" id="okL" hidden></div>
       <div class="okBox" id="okBox" hidden style="display:none!important"><b>Folha completa!</b><p>Confira se está tudo certo e envie.</p><div><button type="button" id="okConf">1. Conferir a folha</button><button type="button" class="pri" id="okEnv">2. Enviar</button></div></div>
       <label class="f" for="rhMsg">Mensagem para o RH (opcional)</label><textarea id="rhMsg" rows="2" placeholder="Ex.: Segue minha folha de dezembro."></textarea>
-      <button class="pri add" id="rhEnviar" style="margin-top:10px">Enviar ao RH</button>
+      <div class="fechBox" id="fechBox" hidden></div><button class="pri add" id="rhEnviar" style="margin-top:10px">Enviar ao RH</button>
       <div class="msg" id="rhStatus"></div>
       <details class="ajd"><summary>Mais opções</summary>
         <button class="add" id="verFolha" style="margin-top:8px">Ver folha</button>
@@ -1073,6 +1082,10 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 
 <!-- ajustes / boas-vindas -->
 <div class="whOv" id="whOv"><div class="whSh"><div class="whT"><span id="whTi"></span><button type="button" id="whOk">OK</button></div><div class="whW"><div class="wh" id="wh"></div><div class="whBar"></div></div><div class="whDg" id="whDg"><input type="text" id="whIn" autocomplete="off" placeholder="Não está na lista? Digite aqui"><button type="button" id="whUse">Usar</button></div></div></div>
+<div class="ov" id="ovFech"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px;text-align:center">
+  <h3 style="margin:4px 0 4px;font-size:19px" id="fchT">Terminar a edição</h3><p class="nota" id="fchP" style="margin:0 0 14px"></p>
+  <div class="eBt" id="fchBt"></div>
+</div></div>
 <div class="ov" id="ovCompleta"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px;text-align:center">
   <svg class="fcAnim" id="fcAnim" viewBox="0 0 200 130" aria-hidden="true"><circle cx="100" cy="66" r="46" fill="none" stroke="#e3e9f3" stroke-width="12"/><circle class="fcAr" cx="100" cy="66" r="46" fill="none" stroke="#1f9d55" stroke-width="12" stroke-linecap="round" stroke-dasharray="290" transform="rotate(-90 100 66)"/><text class="fcN" id="fcN" x="100" y="73" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">30/30</text><g class="fcAv"><path d="M150 40 l34 -13 l-10 34 l-8 -12z" fill="#1f6bff"/><path d="M166 49 l8 -22" stroke="#0b4fd6" stroke-width="2"/></g></svg>
   <p class="fcRh" id="fcRh">pronta para o RH</p>
@@ -1147,6 +1160,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.37</b> · Folha enviada fica fechada com cadeado; reabrir para editar.</li>
 <li><b>Versão 1.0.36</b> · Botão Atualizar corrigido e animações de dia salvo, envio, entrega e dobra.</li>
 <li><b>Versão 1.0.35</b> · Animação de folha completa e tutorial atualizado.</li>
 <li><b>Versão 1.0.34</b> · Tutorial não trava mais (caixa sempre na tela e X para fechar).</li>
@@ -1761,8 +1775,10 @@ function renderSelo() {
   const a = iso(inicioAtual()), v = iso(inicio), el = $("selo");
   if (v === a) { el.className = "selo at"; el.textContent = "atual"; }
   else { el.className = "selo ou"; el.textContent = v < a ? "anterior" : "próxima"; }
+  try { const k = "p-" + v; if (enviada(k)) { el.className = "selo env"; el.textContent = reaberta(k) ? "reaberta 🔓" : "enviada 🔒"; } } catch (e) {}
 }
 function renderTudo() {
+  try { aplicaFechada(); } catch (e) {}
   try { aplicaCadeado(); checaAvisos(); } catch (e) {}
   C = calc(); renderSelo();
   const f = fimPer();
@@ -2158,6 +2174,7 @@ function abrirDia(k) {
   irPara("dia");
 }
 function salvarDia() {
+  if (fechada()) { $("dMsg").textContent = "Esta folha já foi enviada. Toque em Reabrir para editar."; return; }
   const faltavaAntes = C.L.some(k => !C.R[k]);
   if (!tipoEd) { $("dMsg").textContent = "Escolha primeiro o tipo do dia (ex.: Folga espontânea)."; return; }
   const r = recEditor();
@@ -2967,7 +2984,7 @@ const AVISOS = {
 };
 const inicioReal = () => { const h = new Date(); return h.getDate() >= 20 ? new Date(h.getFullYear(), h.getMonth(), 20) : new Date(h.getFullYear(), h.getMonth() - 1, 20); };
 const enviada = k => !!(config.enviadas || {})[k];
-function marcaEnviada(k) { config.enviadas = config.enviadas || {}; config.enviadas[k] = new Date().toISOString(); gravar("config", config); checaAvisos(); try { window.osSync && window.osSync(); } catch (e) {} }
+function marcaEnviada(k) { if (config.reabertas) delete config.reabertas[k]; config.enviadas = config.enviadas || {}; config.enviadas[k] = new Date().toISOString(); gravar("config", config); checaAvisos(); try { window.osSync && window.osSync(); } catch (e) {} }
 const desdeUso = () => { try { let d = localStorage.getItem("folha3:desde"); if (!d) { d = iso(new Date()); localStorage.setItem("folha3:desde", d); } return d; } catch (e) { return iso(new Date()); } };
 let urgTeste = false;
 function avisoAgora() {
@@ -3043,6 +3060,34 @@ $("aConv").onclick = async () => {
   } catch (e) { m.className = "msg err"; m.textContent = "Não deu para abrir o compartilhamento."; }
 };
 
+
+/* ---------- folha enviada = fechada (cadeado) ---------- */
+const reaberta = k => !!((config.reabertas || {})[k]);
+const fechada = (k = chave()) => enviada(k) && !reaberta(k);
+function dataEnvio(k) { const v = (config.enviadas || {})[k], e = envGet()[k]; const q = (e && e.quando) || (typeof v === "string" && /^\d{4}-/.test(v) ? v : ""); return q ? new Date(q).toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit"}) : ""; }
+function aplicaFechada() {
+  const k = chave(), f = fechada(k), ra = enviada(k) && reaberta(k);
+  document.body.classList.toggle("folhaFechada", f); document.body.classList.toggle("folhaReaberta", ra);
+  const de = dataEnvio(k);
+  $("fechBarD").hidden = !(f || ra);
+  $("fechBarD").innerHTML = f ? `<span>🔒 Folha enviada${de ? " em " + de : ""} · só para ver</span><button type="button" class="lk" data-fch="reabrir">Reabrir para editar</button>`
+    : ra ? `<span>🔓 Folha reaberta para editar</span><button type="button" class="pri" data-fch="terminar">Terminar edição</button>` : "";
+  $("fechBox").hidden = !(f || ra);
+  $("fechBox").innerHTML = f ? `<div class="fbOk">Folha enviada${de ? " em " + de : ""} ✓</div><p class="nota" style="margin:8px 0 4px;text-align:center">Precisa corrigir algo?</p><button type="button" class="fbRe" data-fch="reabrir">🔓 Reabrir para editar</button>`
+    : ra ? `<div class="fbRa">🔓 Folha reaberta para editar</div><button type="button" class="pri fbRe" data-fch="terminar">Terminar edição</button>` : "";
+  $("rhEnviar").textContent = ra ? "Enviar correção ao RH" : $("rhEnviar").textContent.replace("Enviar correção ao RH", "Enviar ao RH");
+  try { renderSelo(); } catch (e) {}
+}
+function fchAbre(t, p, bts) { $("fchT").textContent = t; $("fchP").textContent = p; $("fchBt").innerHTML = bts; $("ovFech").classList.add("on"); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fch]"); if (!b) return; const a = b.dataset.fch, k = chave();
+  if (a === "reabrir") fchAbre("Essa folha já foi enviada ao RH", "Reabrir para editar? Quando terminar, você escolhe se só salva ou se manda a correção.", `<button type="button" class="pri" data-fch="simReabrir" style="background:#D85A30!important">Reabrir</button><button type="button" data-fch="nao">Cancelar</button>`);
+  else if (a === "simReabrir") { config.reabertas = Object.assign({}, config.reabertas, {[k]: true}); gravar("config", config); $("ovFech").classList.remove("on"); aplicaFechada(); }
+  else if (a === "terminar") fchAbre("Terminar a edição", "O que você quer fazer com as mudanças?", `<button type="button" class="pri" data-fch="soSalvar">🔒 Só salvar e fechar</button><button type="button" data-fch="enviarCorr">Enviar correção ao RH</button><button type="button" data-fch="nao">Continuar editando</button>`);
+  else if (a === "soSalvar") { if (config.reabertas) delete config.reabertas[k]; gravar("config", config); $("ovFech").classList.remove("on"); aplicaFechada(); renderTudo(); }
+  else if (a === "enviarCorr") { $("ovFech").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); }
+  else if (a === "nao") $("ovFech").classList.remove("on");
+});
 /* ---------- semana em cima + atalhos de 1 toque ---------- */
 function renderSemana() {
   const el = $("dSem"); if (!el || !diaSel) return;
@@ -3172,7 +3217,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.36", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.37", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3753,7 +3798,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.36"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.37"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}

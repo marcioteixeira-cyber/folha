@@ -1,6 +1,6 @@
 {
- "versao": "1.0.36",
- "nota": "Bot\u00e3o Atualizar voltou no aviso de nova vers\u00e3o. Novas anima\u00e7\u00f5es: dia salvo fica verde com \u2713, avi\u00e3ozinho quando a folha \u00e9 enviada, envelope quando o RH recebe e selo DOBRA no 15\u00ba dia a bordo.",
+ "versao": "1.0.37",
+ "nota": "Folha enviada fica fechada com cadeado (s\u00f3 para ver). D\u00e1 para reabrir para editar e, no fim, escolher s\u00f3 salvar ou enviar a corre\u00e7\u00e3o.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
