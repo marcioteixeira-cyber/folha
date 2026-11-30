@@ -771,7 +771,7 @@ table.esp th{line-height:1.15;vertical-align:bottom}table.esp td.lt{font-weight:
 .espRes{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:12px;margin:10px 4px 0;color:#111}.espRes span{display:flex;justify-content:space-between;border-bottom:1px dotted #ccc;padding:2px 0}
 
 /* topo: respeita a barra do iPhone, logo maior e céu de verdade por cima do tema */
-.top{padding-top:calc(max(env(safe-area-inset-top), 0px) + 12px)!important}
+.top{padding-top:max(calc(env(safe-area-inset-top) - 10px),10px)!important}
 .logoTop{width:58px!important;height:58px!important;border-radius:15px!important}
 html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,color-mix(in srgb,var(--ceuAtual) 72%,#000) 100%)!important}
 
@@ -1094,7 +1094,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
-<li><b>Versão 1.0.28</b> · Viagem tocando nos lugares (ida, volta ou as duas), botão Salvar e ir para o próximo dia, semana com bolinhas, atalhos de 1 toque, Enviar com anel de progresso e acompanhamento do envio.</li>
+<li><b>Versão 1.0.28</b> · Viagem tocando nos lugares (ida, volta ou as duas), botão Salvar e ir para o próximo dia, semana com bolinhas, atalhos de 1 toque, Enviar com anel de progresso e acompanhamento do envio. Topo mais rente ao recorte do iPhone e tutorial não trava mais no final.</li>
 <li><b>Versão 1.0.27</b> · Céu do topo com a cor do tempo de verdade, topo abaixo da barra do iPhone e logo maior.</li>
 <li><b>Versão 1.0.26</b> · Espelho igual à folha da empresa, regra da Technip, turno até o dia seguinte e céu nublado à noite.</li>
 <li><b>Versão 1.0.25</b> · Tempo automático pela localização, com temperatura e nome do lugar. Função Manutenção/Operacional.</li>
@@ -1901,7 +1901,7 @@ function relGrava() {
   const id = REL.find(x => x[0] === relAt)[1]; $(id).value = relKv.slice(0, 2) + ":" + relKv.slice(2);
   if (relAt === "iv1" || relAt === "iv2") $("tiv0").classList.add("on");
   relKv = ""; relAt = relProx(); renderRel(); atualizaDia();
-  if (!relAt && !tipoEd) setTimeout(() => $("fTipo").click(), 300);
+  if (!relAt && !tipoEd) setTimeout(() => { if (!$("tut").classList.contains("on") && $("t-dia").classList.contains("on")) $("fTipo").click(); }, 300);
 }
 $("relQ").onclick = e => { const b = e.target.closest("[data-rq]"); if (!b) return; const k = b.dataset.rq; if ((k === "iv1" || k === "iv2") && relSemIv) relSemIv = false; relAt = k; relKv = ""; renderRel(); };
 $("relKp").onclick = e => { const b = e.target.closest("[data-rk]"); if (!b) return; const k = b.dataset.rk; try { navigator.vibrate && navigator.vibrate(8); } catch (x) {}
@@ -1909,7 +1909,7 @@ $("relKp").onclick = e => { const b = e.target.closest("[data-rk]"); if (!b) ret
   else if (k === "OK") { if (relKv) { const d = relKv, h = d.length <= 2 ? +d : +d.slice(0, d.length - 2), m = d.length <= 2 ? 0 : +d.slice(-2); relKv = String(h).padStart(2, "0") + String(m).padStart(2, "0"); return relGrava(); } if (relV(relAt)) { relAt = relProx(); } return renderRel(); }
   else if (relKv.length < 4) { relKv += k; if (relKv.length === 4) return relGrava(); }
   renderRel(); };
-$("relSem").onclick = () => { relSemIv = true; $("ta0").value = ""; $("tb0").value = ""; $("tiv0").classList.remove("on"); relKv = ""; relAt = relProx(); renderRel(); atualizaDia(); if (!relAt && !tipoEd) setTimeout(() => $("fTipo").click(), 300); };
+$("relSem").onclick = () => { relSemIv = true; $("ta0").value = ""; $("tb0").value = ""; $("tiv0").classList.remove("on"); relKv = ""; relAt = relProx(); renderRel(); atualizaDia(); if (!relAt && !tipoEd) setTimeout(() => { if (!$("tut").classList.contains("on") && $("t-dia").classList.contains("on")) $("fTipo").click(); }, 300); };
 let whCb = null;
 function abreRoleta(tit, lista, atual, cb, digita) {
   $("whTi").textContent = tit; whCb = cb;
@@ -3060,7 +3060,7 @@ const TUT = [
 let tutI = 0;
 const visivel = el => el && el.offsetParent !== null && el.getBoundingClientRect().height > 0;
 function tutVai(n) {
-  tutI = n; const st = TUT[n]; irPara(st.tab);
+  tutI = n; try { fechaRoleta(); } catch (e) {} const st = TUT[n]; irPara(st.tab);
   if (st.tab === "dia" && !diaSel) abrirDia(iso(new Date()));
   if (st.tab === "dia") irPara("dia");
   let el = st.sel ? document.querySelector(st.sel) : null; if (!visivel(el)) el = null;
@@ -3077,7 +3077,7 @@ function tutVai(n) {
   }, 260);
 }
 function tutAbre() { $("tut").classList.add("on"); tutVai(0); }
-function tutFecha() { $("tut").classList.remove("on"); try { localStorage.setItem("folha3:tut", "1"); } catch (e) {} irPara("escala"); setTimeout(cardAoAbrir, 400); }
+function tutFecha() { $("tut").classList.remove("on"); $("tutH").style.cssText = ""; try { fechaRoleta(); fechaCard(); } catch (e) {} document.querySelectorAll(".ov.on").forEach(o => o.classList.remove("on")); $("ovA").classList.remove("on"); try { localStorage.setItem("folha3:tut", "1"); } catch (e) {} irPara("escala"); setTimeout(cardAoAbrir, 400); }
 $("tutPro").onclick = () => { if (tutI < TUT.length - 1) tutVai(tutI + 1); else tutFecha(); };
 $("tutVol").onclick = () => { if (tutI) tutVai(tutI - 1); };
 $("tutPul").onclick = tutFecha;
