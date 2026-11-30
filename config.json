@@ -1,6 +1,6 @@
 {
- "versao": "1.0.29",
- "nota": "Periculosidade igual ao contracheque: embarcou no m\u00eas vem cheia, e os dias na Technip somam separado.",
+ "versao": "1.0.30",
+ "nota": "Aba Horas separada: embarque com adicional 50% cheio, Technip proporcional s\u00f3 nos dias trabalhados, hora extra a bordo e em terra separadas. Agora avisa quando o app se atualizar.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
