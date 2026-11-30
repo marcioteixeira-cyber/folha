@@ -818,6 +818,19 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 @keyframes confCai{to{transform:translateY(110vh) rotate(720deg)}}
 #t-dia .salvaBar{display:block!important}.salvaBar [hidden],.envTrack[hidden]{display:none!important}.salvaBar .sbBtns{display:flex!important;width:100%}.salvaBar .sbBtns button{width:100%!important;flex:none!important}
 .vSel>div[hidden]{display:none!important}.vSel .vSeg button{min-height:42px!important;flex-direction:row!important;outline:0!important}.vSel .vSeg button::after{content:none!important}
+
+/* topo compacto 1.0.28 */
+.top{padding-top:max(calc(env(safe-area-inset-top) - 14px),8px)!important;padding-bottom:10px!important}
+.logoTop{width:38px!important;height:38px!important;border-radius:11px!important}
+.topl{gap:8px!important;min-height:0!important}
+#titulo{font-size:15px!important;letter-spacing:.06em}
+.top #btClima,.top #btAj{min-height:36px!important;height:36px!important}
+.top #btAj{width:36px!important}
+.per{margin-top:8px!important;gap:8px!important}
+.per button{width:38px!important;height:38px!important;min-height:38px!important;font-size:20px!important;border-radius:11px!important}
+.perMid{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+.per .big{flex:none!important;font-size:clamp(19px,5.4vw,24px)!important;letter-spacing:-.03em!important;white-space:nowrap}
+.per .selo{margin:0!important;font-size:11px!important;padding:2px 8px!important;flex:none}
 </style>
 </head>
 <body>
@@ -830,8 +843,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 <header class="top">
   <div class="cena" id="cena" aria-hidden="true"></div>
   <div class="topl"><span class="logoTop"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".35"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><line class="lgH" x1="70" y1="68" x2="70" y2="62.5" stroke="#0c1a33" stroke-width="3" stroke-linecap="round"/><line class="lgM" x1="70" y1="68" x2="70" y2="59.5" stroke="#0c1a33" stroke-width="2.4" stroke-linecap="round"/><circle cx="70" cy="68" r="1.8" fill="#0c1a33"/></svg></span><h1 id="titulo">Folha</h1><button id="btClima" aria-haspopup="true" aria-expanded="false" aria-label="Clima" style="width:44px;padding:0"></button><button id="btAj" class="btGear" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
-  <span class="selo" id="selo"></span>
-  <div class="per" id="perBar"><button id="ant" aria-label="Período anterior">‹</button><div class="big" id="perTxt">—</div><button id="prox" aria-label="Próximo período">›</button></div>
+  <div class="per" id="perBar"><button id="ant" aria-label="Período anterior">‹</button><div class="perMid"><div class="big" id="perTxt">—</div><span class="selo" id="selo"></span></div><button id="prox" aria-label="Próximo período">›</button></div>
 </header>
 <div class="climas" id="climas" hidden></div>
 <div class="faixa"><i></i><i></i><i></i></div>
@@ -1094,7 +1106,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
-<li><b>Versão 1.0.28</b> · Viagem tocando nos lugares (ida, volta ou as duas), botão Salvar e ir para o próximo dia, semana com bolinhas, atalhos de 1 toque, Enviar com anel de progresso e acompanhamento do envio. Topo mais rente ao recorte do iPhone e tutorial não trava mais no final.</li>
+<li><b>Versão 1.0.28</b> · Viagem tocando nos lugares (ida, volta ou as duas), botão Salvar e ir para o próximo dia, semana com bolinhas, atalhos de 1 toque, Enviar com anel de progresso e acompanhamento do envio. Topo compacto, colado no recorte do iPhone e tutorial não trava mais no final.</li>
 <li><b>Versão 1.0.27</b> · Céu do topo com a cor do tempo de verdade, topo abaixo da barra do iPhone e logo maior.</li>
 <li><b>Versão 1.0.26</b> · Espelho igual à folha da empresa, regra da Technip, turno até o dia seguinte e céu nublado à noite.</li>
 <li><b>Versão 1.0.25</b> · Tempo automático pela localização, com temperatura e nome do lugar. Função Manutenção/Operacional.</li>
@@ -1697,15 +1709,15 @@ const ondeSalvou = r => r === "nuvem" ? "Salvo na nuvem ✓" : r === "local" ? "
 const inicioAtual = () => { const h = new Date(); return h.getDate() >= 20 ? new Date(h.getFullYear(), h.getMonth(), 20) : new Date(h.getFullYear(), h.getMonth() - 1, 20); };
 function renderSelo() {
   const a = iso(inicioAtual()), v = iso(inicio), el = $("selo");
-  if (v === a) { el.className = "selo at"; el.textContent = "● Folha atual"; }
-  else { el.className = "selo ou"; el.textContent = v < a ? "Folha anterior" : "Próxima folha"; }
+  if (v === a) { el.className = "selo at"; el.textContent = "atual"; }
+  else { el.className = "selo ou"; el.textContent = v < a ? "anterior" : "próxima"; }
 }
 function renderTudo() {
   try { aplicaCadeado(); checaAvisos(); } catch (e) {}
   C = calc(); renderSelo();
   const f = fimPer();
   $("perTxt").textContent = `20/${dd(inicio.getMonth() + 1)} a 19/${dd(f.getMonth() + 1)}/${f.getFullYear()}`;
-  $("titulo").textContent = "Folha · " + ((config.nome || "").trim().split(/\s+/)[0] || "");
+  $("titulo").textContent = ((config.nome || "").trim().split(/\s+/)[0] || "Folha");
   renderEscala(); renderHoras(); renderEnviar();
   if (diaSel && !C.L.includes(diaSel)) diaSel = C.L[0];
 }
