@@ -1,6 +1,6 @@
 {
- "versao": "1.0.40",
- "nota": "Arrastar para o lado corrigido: agora a tela acompanha o dedo, e funciona mesmo arrastando devagar.",
+ "versao": "1.0.41",
+ "nota": "Passar de folha e de dia ficou leve: um toque r\u00e1pido para o lado j\u00e1 desliza a p\u00e1gina, como no \u00e1lbum de fotos.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
