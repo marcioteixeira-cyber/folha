@@ -1,6 +1,6 @@
 {
- "versao": "1.0.31",
- "nota": "A bordo: jornada normal de 06h \u00e0s 18h com 1h de almo\u00e7o (11h). O que passar disso conta como extra com adicional.",
+ "versao": "1.0.32",
+ "nota": "Pr\u00e9via do contracheque pede o sal\u00e1rio direto ali, e agora d\u00e1 para colocar sua foto no c\u00edrculo do perfil em Ajustes.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
