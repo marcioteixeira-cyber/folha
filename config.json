@@ -1,6 +1,6 @@
 {
- "versao": "1.0.37",
- "nota": "Folha enviada fica fechada com cadeado (s\u00f3 para ver). D\u00e1 para reabrir para editar e, no fim, escolher s\u00f3 salvar ou enviar a corre\u00e7\u00e3o.",
+ "versao": "1.0.38",
+ "nota": "\u00cdcones das abas um pouco maiores quando ficam s\u00f3 3 abas, e o cadeado grande saiu da tela (fica s\u00f3 em Ajustes).",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
