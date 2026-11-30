@@ -842,6 +842,9 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 .ccSal .pri{width:100%;margin-top:8px}.ccSal small{display:block;margin-top:6px;font-size:12px;color:light-dark(#92400e,#fde68a)}.ccSal[hidden]{display:none!important}
 #ajIni{position:relative;cursor:pointer;background-size:cover;background-position:center;overflow:visible}#ajIni.temFoto{color:transparent!important}
 #ajIni .cam{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#1f6bff;font-size:11px;display:grid;place-items:center;border:2px solid var(--card);color:#fff}
+
+#aCCbox.fechado{display:none!important}#ccSlot #aCCbox{background:light-dark(#fef9e7,#2a2110)!important;border:1.5px solid light-dark(#fcd34d,#7c5a12)!important;box-shadow:none!important;margin:8px 0}
+.ccEd{display:block;margin:6px 0 2px;font-weight:800}.ccEd[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -963,7 +966,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
     <div class="card" style="margin-top:10px"><b>Horas por dia</b><div class="bars" id="bars"></div><div class="bl"><span id="lg1"></span><span>amarelo = hora extra</span><span id="lg2"></span></div></div>
     <button class="pri add" id="verEsp" style="margin-top:10px">Ver espelho de ponto</button>
     
-    <div id="ccCard"><div class="card" style="margin-top:10px"><b>Prévia do contracheque</b><div class="ccSal" id="ccSal" hidden><p>Digite seu salário base para ver os valores</p><div class="ccSalG"><label>Salário base (R$)<input type="text" id="ccSalIn" inputmode="decimal" placeholder="4.227,60"></label><label>Quinquênio (%)<input type="text" id="ccQuiIn" inputmode="decimal" placeholder="0"></label></div><button type="button" class="pri" id="ccSalOk">Salvar e calcular</button><small>Fica guardado só no seu celular.</small></div><div id="ccAviso" class="nota"></div><table class="cc" id="cc"></table><label class="f" for="bon">Bonificação deste mês (R$, se tiver)</label><input type="text" id="bon" inputmode="decimal" placeholder="0,00"><div class="nota" id="fgts"></div><p class="nota" id="ccNota">Prévia feita com as regras do seu contracheque. O valor certo é sempre o que o RH paga.</p></div>
+    <div id="ccCard"><div class="card" style="margin-top:10px"><b>Prévia do contracheque</b><button type="button" class="lk ccEd" id="ccEd">✏️ Editar meus valores</button><div id="ccSlot"></div><div id="ccAviso" class="nota"></div><table class="cc" id="cc"></table><label class="f" for="bon">Bonificação deste mês (R$, se tiver)</label><input type="text" id="bon" inputmode="decimal" placeholder="0,00"><div class="nota" id="fgts"></div><p class="nota" id="ccNota">Prévia feita com as regras do seu contracheque. O valor certo é sempre o que o RH paga.</p></div>
   <button type="button" id="ccTrancar" style="width:100%;margin-top:12px;min-height:46px">Trancar</button></div>
   </section>
 
@@ -1075,25 +1078,26 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <label class="f" for="aTel">Seu telefone com DDD</label><input type="tel" id="aTel" autocomplete="tel" inputmode="tel">
   <label class="f">Modelo da folha</label><div class="nota" id="aArqTxt"></div>
   <details class="ajd"><summary>Usar outro arquivo (só se a empresa mudar o modelo)</summary><input type="file" id="aArq" accept=".xlsx"><button type="button" class="lk" id="aBaseVolta" hidden>Voltar a usar o modelo do app</button></details>
-  <div id="aCCbox" class="card hcCard"><div class="hcTop"><b>Salário e valores</b><button type="button" class="lk" id="hcTranca">Trancar</button></div>
-  <label class="f" for="aSal">Salário da carteira (R$)</label><input type="text" id="aSal" inputmode="decimal" placeholder="4.227,60">
+  <div id="aCCbox" class="card hcCard"><div class="hcTop"><b>Meus valores</b><button type="button" class="lk" id="hcTranca">Trancar</button></div>
+  <p class="nota" style="margin:0 0 4px">Digite seu salário base para ver os valores. Fica guardado só no seu celular.</p>
+  <div class="aj2"><div style="grid-column:1/-1"><label class="f" for="aSal">Salário base (R$)</label><input type="text" id="aSal" inputmode="decimal" placeholder="4.227,60"></div>
+  <div><label class="f" for="aQui">Quinquênio (%)</label><input type="text" id="aQui" inputmode="decimal" placeholder="0"></div>
+  <div><label class="f" for="aPen">Pensão (%)</label><input type="text" id="aPen" inputmode="decimal" placeholder="0"></div></div>
   <label class="f">Pega adiantamento?</label>
   <div class="tipos" id="aAdiOn" style="margin:0"><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
   <div id="aAdiBox"><label class="f" for="aAdi">Adiantamento (% do salário)</label><input type="text" id="aAdi" inputmode="decimal"></div>
-  <details class="ajd"><summary>Mais descontos e percentuais</summary>
+  <details class="ajd"><summary>Mais opções</summary>
     <p class="nota">Copie do seu contracheque. Deixe 0 no que você não tem.</p>
     <div class="aj2">
-      <div><label class="f" for="aQui">Quinquênio (%)</label><input type="text" id="aQui" inputmode="decimal"></div>
       <div><label class="f" for="aPer">Periculosidade (%)</label><input type="text" id="aPer" inputmode="decimal"></div>
       <div><label class="f" for="aCon">Confinamento (%)</label><input type="text" id="aCon" inputmode="decimal"></div>
-      <div><label class="f" for="aPen">Pensão (%)</label><input type="text" id="aPen" inputmode="decimal"></div>
       <div><label class="f" for="aDep">Dependentes no IR</label><input type="text" id="aDep" inputmode="numeric"></div>
       <div><label class="f" for="aOut">Plano de saúde e outros (R$)</label><input type="text" id="aOut" inputmode="decimal"></div>
       <div><label class="f" for="aDob">Hora da dobra (R$)</label><input type="text" id="aDob" inputmode="decimal" placeholder="automático"></div>
     </div>
     <p class="nota">Plano médico, odontológico, seguro de vida etc., somados.</p>
   </details>
-  <button type="button" class="pri" id="hcSalvar" style="width:100%;margin-top:12px">Salvar valores</button><div class="msg" id="hcMsg"></div>
+  <button type="button" class="pri" id="hcSalvar" style="width:100%;margin-top:12px">Salvar e calcular</button><div class="msg" id="hcMsg"></div>
   </div></section>
   <section class="ajS"><h3 class="ajH">Aparência</h3>
   <label class="f">Cores</label><div class="pals" id="aPal"><button type="button" data-v="oceano"><i style="background:linear-gradient(135deg,#0b5cff,#19b5ff)"></i>Oceano</button><button type="button" data-v="offshore"><i style="background:linear-gradient(135deg,#062a4d,#00b4d8)"></i>Offshore</button><button type="button" data-v="sol"><i style="background:linear-gradient(135deg,#ff5f6d,#ff9a3d)"></i>Pôr do sol</button><button type="button" data-v="menta"><i style="background:linear-gradient(135deg,#0a8f73,#3fd0e0)"></i>Menta</button></div>
@@ -1117,6 +1121,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.33</b> · Meus valores com pensão dentro da prévia.</li>
 <li><b>Versão 1.0.32</b> · Salário direto na prévia e foto no perfil.</li>
 <li><b>Versão 1.0.31</b> · A bordo, 11h trabalhadas com 1h de almoço é o normal; o que passar é extra com adicional.</li>
 <li><b>Versão 1.0.30</b> · Aba Horas com embarque e Technip separados e aviso de app atualizado.</li>
@@ -2378,7 +2383,7 @@ function renderHoras() {
   $("bars").innerHTML = C.L.map(k => { const i = C.info[k], n = i.tot - i.extra; return `<div title="${ddmm(k)}: ${fmtH(i.tot)}"><i style="height:${n / mx * 100}%"></i><i class="x" style="height:${(i.extra + i.falta) / mx * 100}%"></i></div>`; }).join("");
   $("lg1").textContent = ddmm(C.L[0]); $("lg2").textContent = ddmm(C.L[C.L.length - 1]);
   const p = pagamento();
-  $("ccSal").hidden = !!config.salario; $("cc").style.display = config.salario ? "" : "none";
+  $("cc").style.display = config.salario ? "" : "none"; ccPainel();
   $("ccAviso").textContent = !config.salario ? "" : p.pend ? `Embarque em andamento no fim do período (${p.pend.dias} dias até agora): a premiação dele vai para a próxima folha.` : "";
   const ln = (l, cl = "") => `<tr class="${cl}"><td>${l[0]}</td><td>${brl(l[1])}</td></tr>`;
   $("cc").innerHTML = `<tr class="sec"><td>Vencimentos</td><td></td></tr>` + p.V.map(l => ln(l)).join("") + `<tr class="tot"><td>Total bruto</td><td>${brl(p.bruto)}</td></tr>`
@@ -2821,11 +2826,11 @@ function erroCad() {
   $("ccLockTx").textContent = $("hcTx").textContent = ate ? "Aguarde 30 segundos." : "Senha incorreta.";
 }
 function bloqueado() { try { const x = JSON.parse(localStorage.getItem("folha3:ccErros") || "{}"); const r = Math.ceil(((x.ate || 0) - Date.now()) / 1000); return r > 0 ? r : 0; } catch (e) { return 0; } }
-$("hcSlot").appendChild($("aCCbox")); try { preencheValores(); } catch (e) {}
+$("ccSlot").appendChild($("aCCbox")); try { preencheValores(); } catch (e) {}
 $("hcLock").onclick = () => $("ccLock").onclick();
 function preencheValores() { $("aSal").value = config.salario ? (+config.salario).toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2}) : ""; const c = ccf(); [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => $(i).value = txtBR(c[k])); $("aDob").value = c.dob ? txtBR(c.dob) : ""; $("aDob").placeholder = "automático: " + txtBR((+config.salario || 0) / 220 * 6); setAdi(c.adiOn === 0 ? 0 : 1); $("hcMsg").textContent = ""; }
 function gravaValores() { const sal = numBR($("aSal").value); config.salario = sal; config.cc = {}; [["aQui", "qui"], ["aPer", "per"], ["aCon", "con"], ["aAdi", "adi"], ["aPen", "pen"], ["aDep", "dep"], ["aOut", "out"]].forEach(([i, k]) => config.cc[k] = numBR($(i).value)); config.cc.adiOn = adiOn; config.cc.dob = $("aDob").value.trim() ? numBR($("aDob").value) : 0; }
-$("hcSalvar").onclick = () => { gravaValores(); gravar("config", config); renderTudo(); preencheValores(); $("hcMsg").className = "msg ok"; $("hcMsg").textContent = "Valores salvos."; };
+$("hcSalvar").onclick = () => { const v = numBR($("aSal").value); if (!v) { $("hcMsg").className = "msg err"; $("hcMsg").textContent = "Digite o salário base."; $("aSal").focus(); return; } gravaValores(); gravar("config", config); ccEditando = false; renderTudo(); preencheValores(); $("hcMsg").textContent = ""; $("ccCard").scrollIntoView({block: "start", behavior: "smooth"}); };
 $("hcTranca").onclick = () => { try { localStorage.removeItem("folha3:ccAberto"); } catch (e) {} aplicaCadeado(); renderTudo(); if (window.aplicaFlags && !(JSON.parse(localStorage.getItem("folha3:cfgRemota") || "{}").recursos || {}).horas) irPara("dia"); };
 $("ccLock").onclick = () => {
   const r = bloqueado(); if (r) { $("ccLockTx").textContent = `Aguarde ${r} segundos.`; return; }
@@ -3060,9 +3065,10 @@ document.addEventListener("click", e => {
 });
 $("vTrab").onclick = () => { $("fTipo").click(); setTimeout(() => { $("dMsg").textContent = "Escolha onde você trabalhou (Embarcado ou Terra). A viagem continua no dia."; }, 50); };
 
-/* ---------- salário direto na prévia ---------- */
-$("ccSalOk").onclick = () => { const v = numBR($("ccSalIn").value); if (!v) { $("ccSalIn").focus(); $("ccSalIn").style.borderColor = "#dc2626"; return; }
-  config.salario = v; const q = numBR($("ccQuiIn").value); config.cc = Object.assign({}, config.cc || {}, {qui: q || 0}); gravar("config", config); try { preencheValores(); } catch (e) {} renderTudo(); };
+/* ---------- meus valores dentro da prévia ---------- */
+let ccEditando = false;
+function ccPainel() { const b = $("aCCbox"); if (!b) return; const abre = !config.salario || ccEditando; b.classList.toggle("fechado", !abre); $("ccEd").hidden = abre; }
+$("ccEd").onclick = () => { ccEditando = true; ccPainel(); try { preencheValores(); } catch (e) {} $("aCCbox").scrollIntoView({block: "center", behavior: "smooth"}); };
 /* ---------- foto do perfil ---------- */
 function mostraFoto() { const el = $("ajIni"); if (!el) return; let f = null; try { f = localStorage.getItem("folha3:foto"); } catch (e) {}
   el.classList.toggle("temFoto", !!f); el.style.backgroundImage = f ? `url(${f})` : ""; if (!el.querySelector(".cam")) el.insertAdjacentHTML("beforeend", '<span class="cam">📷</span>'); }
@@ -3136,7 +3142,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.32", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.33", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3716,7 +3722,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.32"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.33"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
