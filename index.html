@@ -884,6 +884,20 @@ body.folhaReaberta .fechBar{background:#fff7ed;color:#9a3412;border-color:#fdba7
 .nav:has(button[data-tab="horas"][style*="none"]) button svg{width:34px!important;height:34px!important}
 .nav:has(button[data-tab="horas"][style*="none"]) button{font-size:15px!important}
 #hcLock{display:none!important}
+
+.swL{animation:swL .32s ease}.swR{animation:swR .32s ease}@keyframes swL{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}@keyframes swR{from{transform:translateX(-40px);opacity:.4}to{transform:none;opacity:1}}
+#blocos [data-k],#blocos [data-sel]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.modoSel #blocos [data-k],body.modoSel #blocos [data-sel]{position:relative;padding-left:40px!important}
+body.modoSel #blocos [data-k]::before,body.modoSel #blocos [data-sel]::before{content:"";position:absolute;left:10px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid #94a3b8;background:var(--card)}
+#blocos .selOn{background:light-dark(#e6f0ff,#16365e)!important;border-color:#1f6bff!important}
+body.modoSel #blocos .selOn::before{background:#1f6bff!important;border-color:#1f6bff!important;content:"✓"!important;color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center}
+.selBar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:45;background:var(--card);border:1.5px solid #1f6bff;border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:psPop .3s}
+.selBar .sbT{font-size:15px;margin-bottom:8px}.selBar .sbT b{color:#1f6bff}.selBar .sbT span{color:var(--mut);font-size:13px}
+.selBar .sbG{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.selBar .sbG .pri{background:#1f9d55!important;border-color:#1f9d55!important}.selBar .lk{display:block;width:100%;margin-top:4px}
+.selBar[hidden]{display:none!important}
+.selOp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.selOp button{min-height:48px;font-weight:800}
+
+html,body{overscroll-behavior-x:none}
 </style>
 </head>
 <body>
@@ -1087,6 +1101,8 @@ body.folhaReaberta .fechBar{background:#fff7ed;color:#9a3412;border-color:#fdba7
 
 <!-- ajustes / boas-vindas -->
 <div class="whOv" id="whOv"><div class="whSh"><div class="whT"><span id="whTi"></span><button type="button" id="whOk">OK</button></div><div class="whW"><div class="wh" id="wh"></div><div class="whBar"></div></div><div class="whDg" id="whDg"><input type="text" id="whIn" autocomplete="off" placeholder="Não está na lista? Digite aqui"><button type="button" id="whUse">Usar</button></div></div></div>
+<div class="selBar" id="selBar" hidden><div class="sbT"><b id="selN">0 dias marcados</b><span id="selF"></span></div><div class="sbG"><button type="button" class="pri" data-sa="folga">Folga espontânea</button><button type="button" data-sa="outro">Outro tipo…</button></div><button type="button" class="lk" data-sa="cancelar">Cancelar</button></div>
+<div class="ov" id="ovSel"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px"><h3 style="margin:2px 0 4px;font-size:19px">Aplicar nos dias marcados</h3><p class="nota" id="ovSelP" style="margin:0 0 10px"></p><div class="selOp" id="selOp"></div><button type="button" data-sa="fechaOv" style="width:100%;margin-top:8px">Voltar</button></div></div>
 <div class="ov" id="ovFech"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px;text-align:center">
   <h3 style="margin:4px 0 4px;font-size:19px" id="fchT">Terminar a edição</h3><p class="nota" id="fchP" style="margin:0 0 14px"></p>
   <div class="eBt" id="fchBt"></div>
@@ -1165,6 +1181,7 @@ body.folhaReaberta .fechBar{background:#fff7ed;color:#9a3412;border-color:#fdba7
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.39</b> · Arrastar para o lado e marcar vários dias de uma vez.</li>
 <li><b>Versão 1.0.38</b> · Cadeado só em Ajustes e ícones maiores com 3 abas.</li>
 <li><b>Versão 1.0.37</b> · Folha enviada fica fechada com cadeado; reabrir para editar.</li>
 <li><b>Versão 1.0.36</b> · Botão Atualizar corrigido e animações de dia salvo, envio, entrega e dobra.</li>
@@ -1784,6 +1801,7 @@ function renderSelo() {
   try { const k = "p-" + v; if (enviada(k)) { el.className = "selo env"; el.textContent = reaberta(k) ? "reaberta 🔓" : "enviada 🔒"; } } catch (e) {}
 }
 function renderTudo() {
+  if (typeof selModo !== "undefined" && selModo) setTimeout(selRender, 0);
   try { aplicaFechada(); } catch (e) {}
   try { aplicaCadeado(); checaAvisos(); } catch (e) {}
   C = calc(); renderSelo();
@@ -1880,6 +1898,7 @@ function renderEscala() {
 }
 $("escModo").onclick = () => { escModo = escModo === "cal" ? "lista" : "cal"; renderEscala(); };
 $("blocos").onclick = e => {
+  if (selModo) { const q = e.target.closest("[data-k],[data-sel]"); if (q) selToggle(q.dataset.k || q.dataset.sel); return; }
   const sl = e.target.closest("[data-sel]"); if (sl) { escSel = sl.dataset.sel; const y = window.scrollY, st = $("strip"), sx = st ? st.scrollLeft : 0; renderEscala(); window.scrollTo(0, y); if ($("strip")) $("strip").scrollLeft = sx; return; }
   const d = e.target.closest("[data-k]"); if (d) { abrirDia(d.dataset.k); return; }
   const b = e.target.closest("[data-b]"); if (!b) return;
@@ -3094,6 +3113,59 @@ document.addEventListener("click", e => {
   else if (a === "enviarCorr") { $("ovFech").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); }
   else if (a === "nao") $("ovFech").classList.remove("on");
 });
+
+/* ---------- arrastar para o lado: Escala troca de folha, Dia troca de dia ---------- */
+(function () {
+  let x0 = 0, y0 = 0, t0 = 0, ok = false, alvo = null;
+  const NAO = "input,textarea,select,.dSem,.dAtal,.chips,.lugV,.rotaV,.vSeg,#relBox,.cid,#strip,.bigIc,.sbBtns,.ov,.whOv,[data-noswipe]";
+  document.addEventListener("touchstart", e => { if (e.touches.length !== 1) { ok = false; return; } const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+    alvo = $("t-escala").classList.contains("on") && e.target.closest("#t-escala") ? "escala" : $("t-dia").classList.contains("on") && e.target.closest("#t-dia") ? "dia" : null;
+    ok = !!alvo && !e.target.closest(NAO) && !selModo && !document.querySelector(".ov.on") && x0 > 18 && x0 < innerWidth - 18; }, {passive: true});
+  document.addEventListener("touchend", e => { if (!ok) return; ok = false; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8 || Date.now() - t0 > 700) return;
+    const prox = dx < 0, el = alvo === "escala" ? $("blocos") : $("t-dia");
+    if (alvo === "escala") $(prox ? "prox" : "ant").click(); else { const b = $(prox ? "dProx" : "dAnt"); if (b.disabled) return; b.click(); }
+    el.classList.remove("swL", "swR"); void el.offsetWidth; el.classList.add(prox ? "swL" : "swR"); setTimeout(() => el.classList.remove("swL", "swR"), 400);
+  }, {passive: true});
+})();
+/* ---------- marcar vários dias (segurar o dedo na Escala) ---------- */
+let selModo = false; const selDias = new Set(); let selTm = null, selX = 0, selY = 0;
+function selRender() {
+  document.querySelectorAll("#blocos [data-k],#blocos [data-sel]").forEach(b => b.classList.toggle("selOn", selDias.has(b.dataset.k || b.dataset.sel)));
+  document.body.classList.toggle("modoSel", selModo); $("selBar").hidden = !selModo;
+  const ks = [...selDias].sort(); $("selN").textContent = `${ks.length} dia${ks.length === 1 ? "" : "s"} marcado${ks.length === 1 ? "" : "s"}`;
+  $("selF").textContent = ks.length ? (ks.length > 1 ? ` · ${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}` : ` · ${ddmm(ks[0])}`) : " · toque nos dias";
+}
+function selToggle(k) { if (!k) return; selDias.has(k) ? selDias.delete(k) : selDias.add(k); selRender(); }
+function selSai() { selModo = false; selDias.clear(); selRender(); }
+$("blocos").addEventListener("touchstart", e => { const q = e.target.closest("[data-k],[data-sel]"); if (!q || selModo || fechada()) return; const t = e.touches[0]; selX = t.clientX; selY = t.clientY;
+  clearTimeout(selTm); selTm = setTimeout(() => { selModo = true; selDias.clear(); selDias.add(q.dataset.k || q.dataset.sel); selRender(); try { navigator.vibrate && navigator.vibrate(30); } catch (x) {} q.dataset.semClique = "1"; setTimeout(() => delete q.dataset.semClique, 700); }, 550); }, {passive: true});
+$("blocos").addEventListener("touchmove", e => { const t = e.touches[0]; if (Math.abs(t.clientX - selX) > 10 || Math.abs(t.clientY - selY) > 10) clearTimeout(selTm); }, {passive: true});
+$("blocos").addEventListener("touchend", () => clearTimeout(selTm), {passive: true});
+$("blocos").addEventListener("click", e => { const q = e.target.closest("[data-sem-clique]"); if (q) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+$("blocos").addEventListener("contextmenu", e => { if (e.target.closest("[data-k],[data-sel]")) e.preventDefault(); });
+function selAplica(modelo, nome) {
+  const ks = [...selDias].sort(); if (!ks.length) return;
+  const cheios = ks.filter(k => dias[k] && dias[k].tipo);
+  if (cheios.length && !confirm(`${cheios.length} dia${cheios.length > 1 ? "s já estão preenchidos" : " já está preenchido"} (${cheios.map(ddmm).join(", ")}). Trocar por "${nome}"?`)) return;
+  ks.forEach(k => { const c = JSON.parse(JSON.stringify(modelo)); delete c.desc; c.repetir = ""; c.trIda = ""; c.embarque = []; c.trVolta = ""; c.desembarque = []; c.vIda = false; c.vVolta = false; c.local = descricao(c); dias[k] = c; mexidos.add(k); });
+  salvarPeriodo(); $("ovSel").classList.remove("on"); selSai(); renderTudo();
+  try { sbToast(`${ks.length} dia${ks.length > 1 ? "s" : ""} preenchido${ks.length > 1 ? "s" : ""}: ${nome}`, ks.length > 1 ? `${ddmm(ks[0])} a ${ddmm(ks[ks.length - 1])}` : ddmm(ks[0])); } catch (e) {}
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-sa]"); if (!b) return; const a = b.dataset.sa;
+  if (a === "cancelar") selSai();
+  else if (a === "fechaOv") $("ovSel").classList.remove("on");
+  else if (a === "folga") selAplica({tipo: "folga", turnos: []}, nomeTipo("folga") || "Folga espontânea");
+  else if (a === "outro") { if (!selDias.size) return; $("ovSelP").textContent = `${selDias.size} dia${selDias.size > 1 ? "s" : ""}. Escolha o que vai em todos:`;
+    const base = tiposAtuais().filter(t => ["folga", "folgaemb", "ferias", "atestado"].includes(t[0])).map(t => ({m: {tipo: t[0], turnos: []}, n: t[1]}));
+    const lab = r => { const t = (r.turnos || [])[0] || {}; return (r.unidade && !FIXO[r.tipo] ? r.unidade.split("/")[0].trim() : nomeTipo(r.tipo)) + (t.i && t.f ? " " + t.i + "–" + t.f : ""); };
+    const at = (config.atalhos || []).filter(r => r.tipo && !["folga", "folgaemb", "ferias", "atestado", "viagem"].includes(r.tipo)).slice(0, 6).map(r => ({m: r, n: lab(r)}));
+    window.__selOp = [...base, ...at];
+    $("selOp").innerHTML = window.__selOp.map((o, i) => `<button type="button" data-so="${i}">${esc(o.n)}</button>`).join("") + `<p class="nota" style="grid-column:1/-1;margin:4px 0 0">Para viagem ou dias diferentes, preencha um por um na aba Dia.</p>`;
+    $("ovSel").classList.add("on"); }
+});
+document.addEventListener("click", e => { if (selModo && e.target.closest(".nav button,#ant,#prox")) selSai(); }, true);
+$("selOp").onclick = e => { const b = e.target.closest("[data-so]"); if (!b) return; const o = window.__selOp[+b.dataset.so]; selAplica(o.m, o.n); };
 /* ---------- semana em cima + atalhos de 1 toque ---------- */
 function renderSemana() {
   const el = $("dSem"); if (!el || !diaSel) return;
@@ -3223,7 +3295,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.38", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.39", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3804,7 +3876,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.38"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.39"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}

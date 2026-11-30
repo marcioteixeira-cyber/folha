@@ -1,6 +1,6 @@
 {
- "versao": "1.0.38",
- "nota": "\u00cdcones das abas um pouco maiores quando ficam s\u00f3 3 abas, e o cadeado grande saiu da tela (fica s\u00f3 em Ajustes).",
+ "versao": "1.0.39",
+ "nota": "Arraste para o lado para trocar de folha (Escala) ou de dia (Dia). Segure o dedo num dia da Escala para marcar v\u00e1rios e preencher todos de uma vez.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
