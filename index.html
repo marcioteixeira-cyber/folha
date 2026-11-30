@@ -845,6 +845,17 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 
 #aCCbox.fechado{display:none!important}#ccSlot #aCCbox{background:light-dark(#fef9e7,#2a2110)!important;border:1.5px solid light-dark(#fcd34d,#7c5a12)!important;box-shadow:none!important;margin:8px 0}
 .ccEd{display:block;margin:6px 0 2px;font-weight:800}.ccEd[hidden]{display:none!important}
+
+.tutX{position:absolute;top:6px;right:6px;width:34px!important;height:34px!important;min-height:34px!important;border-radius:50%!important;background:#eef2f8!important;color:#0c1a33!important;border:0!important;font-size:15px;padding:0!important}
+.tutB p{padding-right:34px}
+
+.fcAnim{width:200px;height:130px;display:block;margin:0 auto}
+.fcAnim .fcAr{stroke-dashoffset:290}.fcAnim .fcN,.fcAnim .fcAv{opacity:0}.fcAnim .fcN,.fcAnim .fcAv{transform-box:fill-box;transform-origin:center}
+.fcAnim.run .fcAr{animation:fcAnel 1.2s ease-out .15s forwards}@keyframes fcAnel{to{stroke-dashoffset:0}}
+.fcAnim.run .fcN{animation:fcPop .45s cubic-bezier(.3,1.6,.6,1) 1.25s forwards}@keyframes fcPop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.fcAnim.run .fcAv{animation:fcVoa 1.3s ease-in 1.6s forwards}@keyframes fcVoa{0%{opacity:0;transform:translate(-6px,34px) scale(.7)}25%{opacity:1;transform:translate(0,22px) scale(1)}100%{opacity:0;transform:translate(30px,-30px) rotate(-10deg)}}
+.fcRh{margin:-4px 0 6px;font-size:13px;font-weight:700;color:#1f6bff;opacity:0}.ov.on .fcRh{animation:fcTx .4s ease 2.2s forwards}@keyframes fcTx{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.fcAnim .fcAr{stroke-dashoffset:0}.fcAnim .fcN,.fcRh{opacity:1!important}.fcAnim.run *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -869,7 +880,7 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="avBt"><button type="button" class="pri" id="avEnv">Enviar agora</button><button type="button" id="avJa">Já enviei</button><button type="button" id="avOk">Entendi</button></div>
 </div></div>
 <div class="toast" id="toast"><svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1769d2"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><path d="M70 62v6l4 3" stroke="#0c1a33" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><div class="tH"><span>FOLHA DE PONTO</span><span id="toH">agora</span></div><b id="toT"></b><p id="toP"></p></div></div>
-<div class="tut" id="tut"><div class="tutH" id="tutH"></div><div class="tutB" id="tutB" role="dialog" aria-live="polite"><p id="tutTx"></p><div class="tutF"><button type="button" id="tutPul" class="lk">Pular</button><span id="tutN"></span><button type="button" id="tutVol">‹</button><button type="button" class="pri" id="tutPro">Próximo ›</button></div></div></div>
+<div class="tut" id="tut"><div class="tutH" id="tutH"></div><div class="tutB" id="tutB" role="dialog" aria-live="polite"><button type="button" class="tutX" id="tutX" aria-label="Fechar tutorial">✕</button><p id="tutTx"></p><div class="tutF"><button type="button" id="tutPul" class="lk">Pular</button><span id="tutN"></span><button type="button" id="tutVol">‹</button><button type="button" class="pri" id="tutPro">Próximo ›</button></div></div></div>
 <main class="wrap">
   <section class="tab on" id="t-escala">
     <div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">Escala do período</h2><button id="escModo" class="escModo">Ver lista</button></div>
@@ -1049,7 +1060,8 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
 <!-- ajustes / boas-vindas -->
 <div class="whOv" id="whOv"><div class="whSh"><div class="whT"><span id="whTi"></span><button type="button" id="whOk">OK</button></div><div class="whW"><div class="wh" id="wh"></div><div class="whBar"></div></div><div class="whDg" id="whDg"><input type="text" id="whIn" autocomplete="off" placeholder="Não está na lista? Digite aqui"><button type="button" id="whUse">Usar</button></div></div></div>
 <div class="ov" id="ovCompleta"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px;text-align:center">
-  <div style="width:64px;height:64px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:900;margin:4px auto 10px">✓</div>
+  <svg class="fcAnim" id="fcAnim" viewBox="0 0 200 130" aria-hidden="true"><circle cx="100" cy="66" r="46" fill="none" stroke="#e3e9f3" stroke-width="12"/><circle class="fcAr" cx="100" cy="66" r="46" fill="none" stroke="#1f9d55" stroke-width="12" stroke-linecap="round" stroke-dasharray="290" transform="rotate(-90 100 66)"/><text class="fcN" id="fcN" x="100" y="73" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">30/30</text><g class="fcAv"><path d="M150 40 l34 -13 l-10 34 l-8 -12z" fill="#1f6bff"/><path d="M166 49 l8 -22" stroke="#0b4fd6" stroke-width="2"/></g></svg>
+  <p class="fcRh" id="fcRh">pronta para o RH</p>
   <h3 style="margin:0 0 4px;font-size:21px">Folha completa!</h3><p class="nota" id="compTxt" style="margin:0 0 14px"></p>
   <div class="eBt"><button type="button" class="pri" id="compEnviar">Enviar para o RH</button><button type="button" id="compConf">Conferir antes</button><button type="button" id="compDepois">Depois</button></div>
 </div></div>
@@ -1121,6 +1133,8 @@ html[data-pal] .top.comCeu{background:linear-gradient(160deg,var(--ceuAtual) 0%,
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.35</b> · Animação de folha completa e tutorial atualizado.</li>
+<li><b>Versão 1.0.34</b> · Tutorial não trava mais (caixa sempre na tela e X para fechar).</li>
 <li><b>Versão 1.0.33</b> · Meus valores com pensão dentro da prévia.</li>
 <li><b>Versão 1.0.32</b> · Salário direto na prévia e foto no perfil.</li>
 <li><b>Versão 1.0.31</b> · A bordo, 11h trabalhadas com 1h de almoço é o normal; o que passar é extra com adicional.</li>
@@ -2500,7 +2514,7 @@ function renderEnviar() {
   { const tot = C.L.length, ok = tot - vz, pct = tot ? Math.round(ok / tot * 100) : 0, cor = vz ? "#1f6bff" : "#22c55e", hoje = iso(new Date());
     const falt = vzL.filter(k => k <= hoje), fut = vz - falt.length;
     $("envProg").innerHTML = `<div class="envRing" style="background:conic-gradient(${cor} 0 ${pct}%,light-dark(#e3ebf8,#24344d) ${pct}% 100%)"><div>${ok}<small>de ${tot} dias</small></div></div>
-      <div style="min-width:0"><b>${!vz ? "Folha completa! 🎉" : falt.length ? (pct >= 70 ? "Quase lá!" : "Continue preenchendo") : "Tudo em dia!"}</b><div class="nota" style="margin:3px 0 0">${!vz ? "Pode enviar ao RH." : falt.length ? `Falta${falt.length > 1 ? "m" : ""} ${falt.length} dia${falt.length > 1 ? "s" : ""} já passado${falt.length > 1 ? "s" : ""}` + (fut ? ` · ${fut} ainda vão chegar` : "") : `${fut} dia${fut > 1 ? "s" : ""} ainda vão chegar`}</div>
+      <div style="min-width:0"><b>${!vz ? "Folha completa!" : falt.length ? (pct >= 70 ? "Quase lá!" : "Continue preenchendo") : "Tudo em dia!"}</b><div class="nota" style="margin:3px 0 0">${!vz ? "Pode enviar ao RH." : falt.length ? `Falta${falt.length > 1 ? "m" : ""} ${falt.length} dia${falt.length > 1 ? "s" : ""} já passado${falt.length > 1 ? "s" : ""}` + (fut ? ` · ${fut} ainda vão chegar` : "") : `${fut} dia${fut > 1 ? "s" : ""} ainda vão chegar`}</div>
       <div class="dz">${falt.slice(0, 8).map(k => `<button type="button" data-vaidia="${k}">${ddmm(k)}</button>`).join("")}${falt.length > 8 ? `<span class="nota">+${falt.length - 8}</span>` : ""}</div></div>`;
     $("rhEnviar").classList.toggle("liberado", !vz); $("rhEnviar").textContent = vz ? "Enviar ao RH (complete os dias)" : "Enviar ao RH";
     const e = envGet()[chave()]; const tr = $("envTrack");
@@ -2799,7 +2813,7 @@ function folhaCompletaAviso() {
   if (!C.L.length || C.L.some(k => !C.R[k])) return;
   const e = envGet()[chave()]; if (e && e.status !== "voltou" && e.status !== "fila") return;
   $("compTxt").textContent = `${C.L.length} de ${C.L.length} dias marcados (${perTxtCurto()}). Quer enviar agora?`;
-  $("ovCompleta").classList.add("on");
+  $("fcN").textContent = `${C.L.length}/${C.L.length}`; const fa = $("fcAnim"); fa.classList.remove("run"); void fa.getBBox(); $("ovCompleta").classList.add("on"); requestAnimationFrame(() => fa.classList.add("run"));
 }
 $("compEnviar").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); }; // só abre a tela de confirmar
 $("compConf").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("verFolha").click(), 250); };
@@ -3082,13 +3096,6 @@ fotoIn.onchange = () => { const f = fotoIn.files[0]; if (!f) return; const img =
     g.drawImage(img, (img.width - k) / 2, (img.height - k) / 2, k, k, 0, 0, S, S); URL.revokeObjectURL(u);
     try { localStorage.setItem("folha3:foto", c.toDataURL("image/jpeg", .82)); } catch (x) { alert("Não deu para guardar a foto."); } mostraFoto(); };
   img.src = u; };
-/* ---------- confete ---------- */
-function confete() {
-  try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
-  const c = document.createElement("div"); c.className = "confete"; const cores = ["#1f6bff", "#22c55e", "#f97316", "#facc15", "#ec4899", "#18b4e8"];
-  c.innerHTML = Array.from({length: 90}, () => `<i style="left:${Math.random() * 100}%;background:${cores[Math.floor(Math.random() * cores.length)]};animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join("");
-  document.body.appendChild(c); setTimeout(() => c.remove(), 5000);
-}
 let seqTm = [];
 function montaTeste() {
   $("aTeste").hidden = !ehCriador(); if ($("aTst").childElementCount) return;
@@ -3105,14 +3112,15 @@ const TUT = [
   {tab: "escala", sel: "#perBar", tx: "Esta é a sua folha atual, do dia 20 ao dia 19. Use ‹ › para ver as outras folhas."},
   {tab: "escala", sel: "#blocos", tx: "Aqui ficam todos os dias da folha. Toque num dia para marcar ou editar."},
   {tab: "escala", sel: "#escModo", tx: "\"Ver calendário\" mostra o mês em calendário, no formato que você escolheu."},
-  {tab: "escala", sel: "#novoBloco", tx: "Novo bloco: marque vários dias de uma vez, como um embarque inteiro."},
-  {tab: "dia", sel: "#tipos", tx: "Na aba Dia, escolha o que você fez: embarcado, terra, viagem ou folga."},
+  {tab: "dia", sel: "#dSem", tx: "Na aba Dia, a semana fica no topo: verde já está feito, laranja falta. Toque num dia para trocar."},
+  {tab: "dia", sel: "#dAtal", tx: "Atalhos de 1 toque: \"Igual a ontem\" e os dias que você mais repete."},
+  {tab: "dia", sel: "#tipos", tx: "Escolha o que você fez: embarcado, terra, viagem ou folga. Na viagem, monte a rota tocando nos lugares."},
   {tab: "dia", sel: "#ponto", tx: "Bater o ponto: toque em Comecei e coloque a hora. Depois, almoço e Terminei."},
-  {tab: "dia", sel: "#salvar", tx: "Sempre toque em Salvar dia para guardar."},
-  {tab: "horas", sel: "#hSt", tx: "Na aba Horas ficam suas horas do período: normais, extras, noturno e descanso."},
-  {tab: "enviar", sel: "#baixar", tx: "No fim do período, gere a folha no modelo da empresa e envie por aqui."},
-  {tab: "escala", sel: "#btAj", tx: "Em Ajustes: seu nome, o formato do calendário, o som dos avisos e mais."},
-  {tab: "escala", sel: null, tx: "Pronto! Agora é com você. Bom trabalho! "}
+  {tab: "dia", sel: "#salvarProx", tx: "Toque em \"Salvar e ir para o próximo dia\". Se faltar alguma coisa, o app mostra em laranja o que é."},
+  {tab: "horas", sel: "#hSt", tx: "Na aba Horas ficam suas horas do período e a prévia do contracheque."},
+  {tab: "enviar", sel: "#envProg", tx: "Na aba Enviar você vê quantos dias faltam. Com a folha completa, o botão Enviar ao RH fica verde."},
+  {tab: "escala", sel: "#btAj", tx: "Em Ajustes: seus dados, sua foto, a previsão do tempo, os avisos e mais."},
+  {tab: "escala", sel: null, tx: "Pronto! Agora é com você. Bom trabalho!"}
 ];
 let tutI = 0;
 const visivel = el => el && el.offsetParent !== null && el.getBoundingClientRect().height > 0;
@@ -3126,23 +3134,26 @@ function tutVai(n) {
   $("tutVol").style.visibility = n ? "visible" : "hidden"; $("tutPro").textContent = n === TUT.length - 1 ? "Começar" : "Próximo ›"; $("tutPul").style.visibility = n === TUT.length - 1 ? "hidden" : "visible";
   setTimeout(() => {
     const H = $("tutH"), B = $("tutB"), vh = window.innerHeight;
-    if (!el) { H.style.cssText = `left:50%;top:40%;width:0;height:0;border:0`; B.style.top = (vh / 2 - B.offsetHeight / 2) + "px"; return; }
-    const r = el.getBoundingClientRect(), p = 6;
+    let r = el ? el.getBoundingClientRect() : null;
+    if (r && (r.bottom < 0 || r.top > vh || r.height === 0)) r = null; // alvo fora da tela: mostra o texto no meio
+    if (!r) { H.style.cssText = `left:50%;top:40%;width:0;height:0;border:0`; B.style.top = Math.max(10, vh / 2 - B.offsetHeight / 2) + "px"; return; }
+    const p = 6;
     H.style.cssText = `left:${r.left - p}px;top:${r.top - p}px;width:${r.width + p * 2}px;height:${Math.min(r.height, vh * .6) + p * 2}px`;
     const bh = B.offsetHeight, abaixo = r.top + Math.min(r.height, vh * .6) + 16;
-    B.style.top = (abaixo + bh < vh - 10 ? abaixo : Math.max(10, r.top - bh - 16)) + "px";
+    let tp = abaixo + bh < vh - 10 ? abaixo : r.top - bh - 16;
+    B.style.top = Math.min(Math.max(10, tp), Math.max(10, vh - bh - 10)) + "px"; // nunca sai da tela
   }, 260);
 }
 function tutAbre() { $("tut").classList.add("on"); tutVai(0); }
 function tutFecha() { $("tut").classList.remove("on"); $("tutH").style.cssText = ""; try { fechaRoleta(); fechaCard(); } catch (e) {} document.querySelectorAll(".ov.on").forEach(o => o.classList.remove("on")); $("ovA").classList.remove("on"); try { localStorage.setItem("folha3:tut", "1"); } catch (e) {} irPara("escala"); setTimeout(cardAoAbrir, 400); }
 $("tutPro").onclick = () => { if (tutI < TUT.length - 1) tutVai(tutI + 1); else tutFecha(); };
 $("tutVol").onclick = () => { if (tutI) tutVai(tutI - 1); };
-$("tutPul").onclick = tutFecha;
+$("tutPul").onclick = tutFecha; $("tutX").onclick = tutFecha;
 $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.33", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.35", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3722,7 +3733,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.33"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.35"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
