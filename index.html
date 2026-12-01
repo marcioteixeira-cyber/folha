@@ -945,6 +945,10 @@ body.naDia .salvaBar{bottom:calc(58px + var(--navB, 0px))!important}
 .lst .lsI{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);font-weight:700}
 .lst .lsW{font-style:normal;color:#ea580c;font-weight:900;white-space:nowrap}
 .lst button:has(.lsW){outline:2px solid #ea580c!important;outline-offset:-2px;border-radius:12px}
+
+.lst .lsV{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:light-dark(#0e7490,#67e8f9)}.lst .lsV b{flex:none;font-size:13px}
+
+.lst button .lsT{color:var(--tx)!important}.lst button .lsV,.lst button .lsV b{color:light-dark(#0e7490,#67e8f9)!important}
 </style>
 </head>
 <body>
@@ -1233,6 +1237,8 @@ body.naDia .salvaBar{bottom:calc(58px + var(--navB, 0px))!important}
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.46</b> · Horas de viagem na Escala.</li>
+<li><b>Versão 1.0.45</b> · Localização só quando você pedir.</li>
 <li><b>Versão 1.0.44</b> · Horários e horas na Escala, com aviso de possível erro.</li>
 <li><b>Versão 1.0.43</b> · Observações da folha mais curtas, caixinha de observação e botão Falta.</li>
 <li><b>Versão 1.0.42</b> · Largura corrigida, botão Hoje, barra de salvar em uma linha, rodapé fino no Dia, animação de passar folha em Ajustes e almoço padrão.</li>
@@ -3276,7 +3282,7 @@ $("obsDia").addEventListener("input", () => { try { atualizaDia(); } catch (e) {
 
 /* ---------- Escala: horário do dia + aviso ---------- */
 function linhaHoras(k, r) {
-  if (!r || r.tipo === "viagem") return "";
+  if (!r) return "";
   const i = (C && C.info && C.info[k]) || {}, ts = (r.turnos || []).filter(t => t.i || t.f), L = listaDias(), prx = L[L.indexOf(k) + 1];
   let hs = "", warn = "", info = [];
   if (ts.length) hs = ts.map(t => { const cruza = t.i && t.f && (min(t.f) < min(t.i) || t.mais1);
@@ -3292,8 +3298,11 @@ function linhaHoras(k, r) {
   if (i.extra > 0 && !i.dobra) info.push(`+${fmtH(i.extra)} extra`);
   if (i.falta && i.gap != null) info.push(`descanso ${fmtH(i.gap)}`);
   const tot = i.tot > 0 ? `<b class="lsT">${fmtH(i.tot)}</b>` : "";
-  if (!hs && !warn) return tot ? `<span class="lsH"><span></span>${tot}</span>` : "";
-  return `<span class="lsH"><span>${esc(hs)}</span>${tot}</span>${info.length || warn ? `<span class="lsI"><span>${info.join(" · ")}</span>${warn ? `<em class="lsW">⚠ ${warn}</em>` : ""}</span>` : ""}`;
+  const vg = [["embarque", "ida"], ["desembarque", "volta"]].map(([c, n]) => { const v = r[c] || []; if (!v.some(Boolean)) return "";
+      const h = v[1] && v[2] ? `${v[0] || "?"}–${v[1]} · ${v[2]}–${v[3] || "?"}` : `${v[0] || v[2] || "?"}–${v[3] || v[1] || "?"}`, du = durViagem(v);
+      return `<span class="lsV"><span>🚐 Viagem ${n} ${esc(h)}</span>${du > 0 ? `<b>${fmtH(du)}</b>` : ""}</span>`; }).join("");
+  if (!hs && !warn) return (tot ? `<span class="lsH"><span></span>${tot}</span>` : "") + vg;
+  return `<span class="lsH"><span>${esc(hs)}</span>${tot}</span>${vg}${info.length || warn ? `<span class="lsI"><span>${info.join(" · ")}</span>${warn ? `<em class="lsW">⚠ ${warn}</em>` : ""}</span>` : ""}`;
 }
 /* ---------- semana em cima + atalhos de 1 toque ---------- */
 function renderSemana() {
@@ -3424,7 +3433,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.44", VERSAO_DATA = "28/11/2026";
+const VERSAO = "1.0.46", VERSAO_DATA = "28/11/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3785,14 +3794,14 @@ function ajMonta() {
     <p class="nota">Já vem no automático: o céu do topo mostra o tempo de onde você estiver (sol, nublado, chuva ou trovoada), com a temperatura e o nome do lugar. Se quiser, fixe uma cidade.</p>
     <div class="tpBox" id="ajTpAt"></div>
     <label class="f" for="ajTpIn">Sua cidade</label><input type="text" id="ajTpIn" placeholder="Ex.: Itaboraí" autocomplete="off">
-    <div class="tpBts"><button type="button" class="pri" id="ajTpOk">Buscar cidade</button><button type="button" id="ajTpGps">Automático (onde eu estiver)</button></div>
+    <div class="tpBts"><button type="button" class="pri" id="ajTpOk">Buscar cidade</button><button type="button" id="ajTpGps">📍 Usar minha localização</button></div>
     <div class="msg" id="ajTpMsg"></div>`;
   tp.querySelector(".ajVolta").onclick = () => ajIr("");
   const tg = $("aClimaOn") && $("aClimaOn").closest("label"); if (tg) tp.appendChild(tg);
   if (mapa.apar) mapa.apar.after(tp); else sh.appendChild(tp); ajPgs.tempo = tp;
   const salvaCid = async cd => { localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); lsS("climaOn", "1"); $("aClimaOn").checked = true; aplicaAparencia(); $("ajTpMsg").className = "msg"; $("ajTpMsg").textContent = "Buscando a previsão…"; await buscaTempo(true); desenhaCena(); ajTempoTela(); $("ajTpMsg").className = "msg ok"; $("ajTpMsg").textContent = "Pronto! O céu do topo já mostra o tempo de " + cd.nome + "."; };
   tp.querySelector("#ajTpOk").onclick = async () => { const n = $("ajTpIn").value.trim(); if (!n) return; $("ajTpMsg").className = "msg"; $("ajTpMsg").textContent = "Procurando…"; try { await salvaCid(await achaCidade(n)); } catch (x) { $("ajTpMsg").className = "msg err"; $("ajTpMsg").textContent = "Não achei essa cidade. Confira o nome."; } };
-  tp.querySelector("#ajTpGps").onclick = () => { $("ajTpMsg").className = "msg"; $("ajTpMsg").textContent = "Pegando a localização…"; navigator.geolocation.getCurrentPosition(async p => { const lat = +p.coords.latitude.toFixed(3), lon = +p.coords.longitude.toFixed(3); salvaCid({nome: await nomeDoLugar(lat, lon), lat, lon, auto: true}); }, () => { $("ajTpMsg").className = "msg err"; $("ajTpMsg").textContent = "Não deu para pegar a localização. Digite a cidade."; }, {timeout: 10000}); };
+  tp.querySelector("#ajTpGps").onclick = () => { $("ajTpMsg").className = "msg"; $("ajTpMsg").textContent = "Pegando a localização…"; navigator.geolocation.getCurrentPosition(async p => { const lat = +p.coords.latitude.toFixed(3), lon = +p.coords.longitude.toFixed(3); salvaCid({nome: await nomeDoLugar(lat, lon), lat, lon, gps: true}); }, () => { $("ajTpMsg").className = "msg err"; $("ajTpMsg").textContent = "Não deu para pegar a localização. Digite a cidade."; }, {timeout: 10000}); };
   const home = document.createElement("div"); home.className = "ajHome"; home.id = "ajHome";
   const it = (k, nome, dir) => `<button type="button" class="ajIt" data-aj="${k}"><span class="ic" style="background:${AJ_IC[k][0]}"><svg viewBox="0 0 24 24">${AJ_IC[k][1]}</svg></span>${nome}<span class="r"><span id="ajR_${k}">${dir || ""}</span><span class="ch">›</span></span></button>`;
   home.innerHTML = `<div class="ajPf" data-aj="perfil"><div class="av" id="ajIni" role="button" aria-label="Trocar foto">?</div><div style="min-width:0"><b id="ajNome">Seu nome</b><small id="ajMail"></small></div><span class="ed">Editar</span></div>
@@ -3874,16 +3883,11 @@ async function nomeDoLugar(lat, lon) {
 }
 let tpPegando = false;
 function localAuto() {
-  return new Promise(ok => {
-    const atual = tempoCid(); if (atual && !atual.auto) return ok(atual);
-    if (!navigator.geolocation || tpPegando) { if (!atual) localStorage.setItem("folha3:tempoCid", JSON.stringify(BASE_TP)); return ok(tempoCid()); }
-    tpPegando = true;
-    navigator.geolocation.getCurrentPosition(async p => {
-      const lat = +p.coords.latitude.toFixed(3), lon = +p.coords.longitude.toFixed(3);
-      let cd = atual && atual.auto && Math.abs(atual.lat - lat) < 0.05 && Math.abs(atual.lon - lon) < 0.05 && atual.nome !== BASE_TP.nome ? atual : {nome: await nomeDoLugar(lat, lon), lat, lon, auto: true};
-      localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); tpPegando = false; ok(cd);
-    }, () => { tpPegando = false; if (!atual) localStorage.setItem("folha3:tempoCid", JSON.stringify(BASE_TP)); ok(tempoCid()); }, {timeout: 12000, maximumAge: 20 * 60 * 1000});
-  });
+  /* 1.0.45: o app nunca pede a localização sozinho. Sem cidade: base (Itaboraí). Cidade antiga "automática": fica fixa. */
+  let a = tempoCid();
+  if (!a) { localStorage.setItem("folha3:tempoCid", JSON.stringify(BASE_TP)); a = tempoCid(); }
+  else if (a.auto) { delete a.auto; a.gps = true; localStorage.setItem("folha3:tempoCid", JSON.stringify(a)); }
+  return Promise.resolve(a);
 }
 async function buscaTempo(forcar) {
   if (!navigator.onLine) return; if (!tempoCid() || tempoCid().auto) await localAuto();
@@ -3941,7 +3945,7 @@ $("climas").onclick = async e => { e.stopPropagation(); const tp = e.target.clos
     if (tp.dataset.tp === "ok") { const n = $("tpIn").value.trim(); if (!n) return; m.textContent = "Procurando…";
       try { const cd = await achaCidade(n); localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); await buscaTempo(true); abreClimas(); } catch (x) { m.textContent = "Não achei essa cidade. Confira o nome."; } return; }
     if (tp.dataset.tp === "gps") { m.textContent = "Pegando a localização…";
-      navigator.geolocation.getCurrentPosition(async p => { const la = +p.coords.latitude.toFixed(3), lo = +p.coords.longitude.toFixed(3), cd = {nome: await nomeDoLugar(la, lo), lat: la, lon: lo, auto: true};
+      navigator.geolocation.getCurrentPosition(async p => { const la = +p.coords.latitude.toFixed(3), lo = +p.coords.longitude.toFixed(3), cd = {nome: await nomeDoLugar(la, lo), lat: la, lon: lo, gps: true};
         localStorage.setItem("folha3:tempoCid", JSON.stringify(cd)); clima = "auto"; localStorage.setItem("folha3:clima", "auto"); await buscaTempo(true); abreClimas(); },
         () => { m.textContent = "Não deu para pegar a localização. Digite a cidade."; }, {timeout: 10000}); return; }
     return; }
@@ -4005,7 +4009,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.44"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.46"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}

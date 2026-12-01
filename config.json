@@ -1,6 +1,6 @@
 {
- "versao": "1.0.44",
- "nota": "Escala mostra o hor\u00e1rio e as horas de cada dia, com aviso laranja quando algo parece errado (sem almo\u00e7o, sem t\u00e9rmino, sa\u00edda igual \u00e0 entrada).",
+ "versao": "1.0.46",
+ "nota": "A Escala agora mostra tamb\u00e9m as horas de viagem (ida e volta), al\u00e9m do hor\u00e1rio de trabalho.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
