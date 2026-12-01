@@ -1,6 +1,6 @@
 {
- "versao": "1.0.47",
- "nota": "Trabalho na folga de embarque agora mostra o selo DOBRA, e a Escala avisa quando falta o hor\u00e1rio de um dia de trabalho.",
+ "versao": "1.0.48",
+ "nota": "A aba Horas tamb\u00e9m troca de folha arrastando para o lado, e o dia aberto salta para frente na semana da aba Dia.",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
