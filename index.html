@@ -958,6 +958,125 @@ body.naDia .salvaBar{bottom:calc(58px + var(--navB, 0px))!important}
 @keyframes semSalta{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-6px) scale(1.24)}}
 .dSem button u{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%) scale(.8);text-decoration:none;font-size:11px;font-weight:900;color:var(--pri,#1f6bff);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.dSem button.on{animation:none}}
+/* ===== REDESIGN 1.0.49 · identidade azul (etapa 2) — só paleta Oceano; topo compacto e barra de abas ===== */
+html[data-pal=oceano]{--bg:light-dark(#F4F7FB,#081321)!important;--card:light-dark(#FFFFFF,#101E30)!important;--ink:light-dark(#142238,#EDF4FF)!important;--mut:light-dark(#5F6F86,#9AACC4)!important;--line:light-dark(#E1E8F1,#263951)!important;--pri:#1769D2!important}
+html[data-pal=oceano] body{background:var(--bg)!important}
+/* topo: uma linha, rente ao notch, sempre azul */
+html[data-pal=oceano] .top,html[data-pal=oceano] .top.comCeu{display:flex!important;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 4px) 12px 8px!important;background:linear-gradient(135deg,light-dark(#0F3B73,#0B2A52),light-dark(#1769D2,#1458B0))!important;box-shadow:0 4px 14px rgba(10,47,94,.14)!important}
+html[data-pal=oceano] .top .topl{display:contents!important}
+html[data-pal=oceano] .top .topl>*{position:relative;z-index:1}
+html[data-pal=oceano] .top .logoTop{order:0;width:34px!important;height:34px!important;border-radius:10px!important}
+html[data-pal=oceano] .top #titulo{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html[data-pal=oceano] .top .per{order:1;flex:1;min-width:0;margin:0!important;gap:6px!important;position:relative;z-index:1}
+html[data-pal=oceano] .top #btClima{order:2}html[data-pal=oceano] .top #btAj{order:3}
+html[data-pal=oceano] .top .per button,html[data-pal=oceano] .top #btClima,html[data-pal=oceano] .top #btAj{width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:12px!important;background:rgba(255,255,255,.12)!important;border:0!important;color:#fff!important;flex:none}
+html[data-pal=oceano] .top .perMid{flex-direction:column;gap:2px!important;line-height:1.1}
+html[data-pal=oceano] .top .per .big{font-family:Archivo,Inter,system-ui,sans-serif;font-size:18px!important;font-weight:700!important;letter-spacing:-.01em!important;font-variant-numeric:tabular-nums}
+html[data-pal=oceano] .top .per .selo{font-size:11px!important;padding:1px 8px!important;margin:0!important;box-shadow:none!important}
+html[data-pal=oceano] .faixa{display:none!important}
+html[data-pal=oceano] .top .cena{opacity:.35}
+html[data-pal=oceano] .top .cena .astro{top:calc(env(safe-area-inset-top) + 6px);right:112px;width:32px;height:32px}
+/* barra de abas: mesmo tamanho e posição, ícones de uma cor, aba ativa azul */
+html[data-pal=oceano] .nav{background:var(--card)!important;border-color:var(--line)!important;box-shadow:0 8px 24px rgba(10,40,80,.12)!important}
+html[data-pal=oceano] .nav button{color:var(--mut)!important}
+html[data-pal=oceano] .nav button svg,html[data-pal=oceano] .nav button svg *{stroke:currentColor}
+html[data-pal=oceano] .nav button[data-tab=dia] svg rect:first-child{fill:none;stroke:currentColor;stroke-width:2.2}
+html[data-pal=oceano] .nav button[data-tab=dia] svg rect:not(:first-child){fill:currentColor;stroke:none}
+html[data-pal=oceano] .nav button[data-tab=dia] svg text{fill:currentColor;stroke:none}
+html[data-pal=oceano] .nav button.on{background:light-dark(#EAF2FF,#142B49)!important;color:light-dark(#1769D2,#6AAEFF)!important;font-weight:700!important}
+/* etapa 3 · aba Escala: cartões limpos, sábado verde, domingo/feriado vermelho, botões grandes */
+html[data-pal=oceano] #t-escala h2{font-family:Archivo,Inter,system-ui,sans-serif;font-size:22px;letter-spacing:-.02em}
+html[data-pal=oceano] #t-escala .escModo{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:light-dark(#1769D2,#6AAEFF);font-weight:600}
+html[data-pal=oceano] #t-escala .cal,html[data-pal=oceano] #t-escala .lst{border:1px solid var(--line)!important;border-radius:16px;background:var(--card);box-shadow:none}
+html[data-pal=oceano] #t-escala .cal{padding:10px}
+html[data-pal=oceano] #t-escala .calH.wS{color:light-dark(#1A7F45,#5FD08F)}html[data-pal=oceano] #t-escala .calH.wD{color:light-dark(#C2302F,#FF8A88)}
+html[data-pal=oceano] #t-escala .calD{height:50px;border-radius:10px;font-family:Archivo,Inter,system-ui,sans-serif;font-size:16px;font-weight:700}
+html[data-pal=oceano] #t-escala .calG>.calD:nth-child(6){background:light-dark(#E3F5E9,#173A28);color:light-dark(#1A7F45,#5FD08F);border-color:light-dark(#BFE3CC,#24563B)}
+html[data-pal=oceano] #t-escala .calG>.calD:nth-child(7),html[data-pal=oceano] #t-escala .calD.fer{background:light-dark(#FDEAEA,#4A2030);color:light-dark(#C2302F,#FF8A88);border-color:light-dark(#F5C6C6,#6A2C40)}
+html[data-pal=oceano] #t-escala .calD.hoje{outline:2px solid light-dark(#1769D2,#6AAEFF);outline-offset:1px}
+html[data-pal=oceano] #t-escala .calD.selv{background:#1769D2;border-color:#1769D2;color:#fff}
+html[data-pal=oceano] #t-escala .lst button.sab b{color:light-dark(#1A7F45,#5FD08F)!important}
+html[data-pal=oceano] #t-escala .lst button.dom b,html[data-pal=oceano] #t-escala .lst button.fer b{color:light-dark(#C2302F,#FF8A88)!important}
+html[data-pal=oceano] #t-escala .lst button.fer,html[data-pal=oceano] #t-escala .lst button.fer:has(.st){background:light-dark(#FDEAEA,#4A2030)!important}
+html[data-pal=oceano] #t-escala .lst button.hoje{outline:2px solid light-dark(#1769D2,#6AAEFF)}
+html[data-pal=oceano] #t-escala .acts button{min-height:52px;border-radius:14px;font-size:16px}
+html[data-pal=oceano] #t-escala #novoBloco{background:#1769D2!important;border-color:#1769D2!important;color:#fff;box-shadow:none}
+html[data-pal=oceano] #t-escala #marcarDia{background:var(--card);border:1.5px solid light-dark(#1769D2,#6AAEFF);color:light-dark(#1769D2,#6AAEFF)}
+/* etapa 3 · aba Dia: título com sábado/domingo/feriado, campos e horários grandes, cartões limpos, salvar azul */
+html[data-pal=oceano] #t-dia .dnav h2{font-family:Archivo,Inter,system-ui,sans-serif;font-size:20px;letter-spacing:-.02em}
+html[data-pal=oceano] #t-dia #dTit span.sab{color:light-dark(#1A7F45,#5FD08F);background:light-dark(#E3F5E9,#173A28);border-radius:12px;padding:2px 12px}
+html[data-pal=oceano] #t-dia #dTit span.dom,html[data-pal=oceano] #t-dia #dTit span.fer{color:light-dark(#C2302F,#FF8A88);background:light-dark(#FDEAEA,#4A2030);border-radius:12px;padding:2px 12px}
+html[data-pal=oceano] #t-dia #dFer{color:light-dark(#C2302F,#FF8A88);font-weight:600}
+html[data-pal=oceano] #t-dia .dnav>button{width:44px;height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+html[data-pal=oceano] #t-dia .dSem button b{font-family:Archivo,Inter,system-ui,sans-serif}
+html[data-pal=oceano] #t-dia .dAtal button{border-radius:22px!important;border:1px solid var(--line)!important;min-height:40px;font-weight:700}
+html[data-pal=oceano] #t-dia .card,html[data-pal=oceano] #t-dia .grupo{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+html[data-pal=oceano] #t-dia .grupo>h3{border-radius:15px 15px 0 0;font-family:Archivo,Inter,system-ui,sans-serif;font-size:16px}
+html[data-pal=oceano] #t-dia .lbx,html[data-pal=oceano] #t-dia label.f{font-size:13px;font-weight:700;color:var(--mut)}
+html[data-pal=oceano] #t-dia .fdx{min-height:52px;border:1px solid var(--line);border-radius:12px;background:light-dark(#F7F9FC,#0C1929);font-size:16px}
+html[data-pal=oceano] #t-dia .fdx i{color:light-dark(#1769D2,#6AAEFF)}
+html[data-pal=oceano] #t-dia .fdx.at{border-color:#1769D2;box-shadow:0 0 0 3px rgba(23,105,210,.16)}
+html[data-pal=oceano] #t-dia .tipos button,html[data-pal=oceano] #t-dia .chips button{min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+html[data-pal=oceano] #t-dia .tipos button.on,html[data-pal=oceano] #t-dia .chips button.on{background:light-dark(#EAF2FF,#142B49);border-color:light-dark(#1769D2,#6AAEFF);color:light-dark(#0F4FA8,#A9D0FF);box-shadow:none}
+html[data-pal=oceano] #t-dia .h2 label{font-size:12px;font-weight:600;color:var(--mut)}
+html[data-pal=oceano] #t-dia input.hr{min-height:58px;font-family:Archivo,Inter,system-ui,sans-serif;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;border:1px solid var(--line);border-radius:12px;background:light-dark(#F7F9FC,#0C1929)}
+html[data-pal=oceano] #t-dia input.hr:focus{border-color:#1769D2}
+html[data-pal=oceano] #t-dia .rel2 .big{font-family:Archivo,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html[data-pal=oceano] #t-dia input[type=checkbox]{accent-color:#1769D2}
+html[data-pal=oceano] #t-dia .salvaBar{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 6px 20px rgba(10,28,52,.12)}
+html[data-pal=oceano] #t-dia .salvaBar:not(.falta) .pri:not(.faltaBt){background:#1769D2!important;border-color:#1769D2!important;color:#fff!important;box-shadow:none!important;min-height:52px}
+/* etapa 3 · aba Enviar: um botão principal claro, ações secundárias discretas, cartões limpos */
+html[data-pal=oceano] #t-enviar>h2{font-family:Archivo,Inter,system-ui,sans-serif;font-size:22px;letter-spacing:-.02em;padding-bottom:0;margin-bottom:12px}
+html[data-pal=oceano] #t-enviar>h2:after{display:none}
+html[data-pal=oceano] #t-enviar .card{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+html[data-pal=oceano] #t-enviar .ctit{font-family:Archivo,Inter,system-ui,sans-serif;font-size:17px}
+html[data-pal=oceano] #t-enviar .ctit .nb{background:#1769D2!important;border-radius:9px}
+html[data-pal=oceano] #t-enviar .envProg{border-radius:14px;box-shadow:none}
+html[data-pal=oceano] #t-enviar .toBox{background:light-dark(#EAF2FF,#142B49);color:light-dark(#0F4FA8,#A9D0FF)}
+html[data-pal=oceano] #t-enviar textarea{border:1px solid var(--line);border-radius:12px;background:light-dark(#F7F9FC,#0C1929);font-size:16px}
+html[data-pal=oceano] #t-enviar #rhEnviar{min-height:56px;border-radius:14px;font-size:18px;font-weight:700;background:#1769D2!important;border-color:#1769D2!important;color:#fff!important;box-shadow:none!important;animation:none!important}
+html[data-pal=oceano] #t-enviar #rhEnviar.travado{background:light-dark(#E3E9F3,#253650)!important;border-color:transparent!important;color:light-dark(#5F6F86,#9AACC4)!important;opacity:1}
+html[data-pal=oceano] #t-enviar #preencher{background:light-dark(#EAF2FF,#142B49)!important;border:1.5px solid light-dark(#1769D2,#6AAEFF)!important;color:light-dark(#0F4FA8,#A9D0FF)!important;box-shadow:none!important}
+html[data-pal=oceano] #t-enviar details.ajd>summary{min-height:44px;display:flex;align-items:center;color:light-dark(#1769D2,#6AAEFF);font-weight:600}
+html[data-pal=oceano] #t-enviar details .add,html[data-pal=oceano] #t-enviar .g3c button{min-height:48px;border-radius:12px;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--ink)!important;font-weight:600;box-shadow:none}
+html[data-pal=oceano] #t-enviar .bigIc button{min-height:80px;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:none!important}
+html[data-pal=oceano] #t-enviar #escComp i,html[data-pal=oceano] #t-enviar #escAbrir i{background:#1769D2!important}
+/* etapa 3 · abas Horas e Contracheque: números grandes, gráfico azul/amarelo, contracheque organizado */
+html[data-pal=oceano] #t-horas>h2{font-family:Archivo,Inter,system-ui,sans-serif;font-size:22px;letter-spacing:-.02em;padding-bottom:0;margin-bottom:12px}
+html[data-pal=oceano] #t-horas>h2:after{display:none}
+html[data-pal=oceano] #t-horas .card,html[data-pal=oceano] #t-horas #hSt>div{border:1px solid var(--line);border-radius:16px;box-shadow:none}
+html[data-pal=oceano] #t-horas #hSt b{font-family:Archivo,Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+html[data-pal=oceano] #t-horas .banco .saldo{color:light-dark(#1769D2,#6AAEFF);font-variant-numeric:tabular-nums}
+html[data-pal=oceano] #t-horas .bars{gap:3px}
+html[data-pal=oceano] #t-horas .bars i{background:light-dark(#1769D2,#6AAEFF);opacity:1}
+html[data-pal=oceano] #t-horas .bars i.x{background:#F2B705}
+html[data-pal=oceano] #t-horas .bl{font-size:12px;color:var(--mut)}
+html[data-pal=oceano] #t-horas #verEsp{min-height:52px;border-radius:14px;background:var(--card)!important;border:1.5px solid light-dark(#1769D2,#6AAEFF)!important;color:light-dark(#1769D2,#6AAEFF)!important;box-shadow:none!important;font-weight:600}
+html[data-pal=oceano] #t-horas #ccEd{color:light-dark(#1769D2,#6AAEFF);font-weight:600}
+html[data-pal=oceano] #t-horas table.cc{font-variant-numeric:tabular-nums}
+html[data-pal=oceano] #t-horas table.cc td{padding-top:7px;padding-bottom:7px;font-size:15px}
+html[data-pal=oceano] #t-horas table.cc td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+html[data-pal=oceano] #t-horas table.cc tr.sec td{font-size:13px;font-weight:700;color:var(--mut);padding-top:14px}
+html[data-pal=oceano] #t-horas table.cc tr.ds td:last-child{color:light-dark(#C2302F,#FF8A88)}
+html[data-pal=oceano] #t-horas table.cc tr.tot td{font-weight:700}
+html[data-pal=oceano] #t-horas table.cc tr.liq td{background:light-dark(#EAF2FF,#142B49);color:light-dark(#0F4FA8,#A9D0FF);font-size:22px;padding:12px 14px}
+html[data-pal=oceano] #t-horas #ccTrancar{min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+/* etapa 3 · Ajustes: lista organizada, ícones azuis de uma cor, botões claros */
+html[data-pal=oceano] #ovA .ajSh>h2,html[data-pal=oceano] #ovA .ajPg .ajH{font-family:Archivo,Inter,system-ui,sans-serif;letter-spacing:-.02em}
+html[data-pal=oceano] #ovA .ajPf{background:linear-gradient(135deg,light-dark(#0F3B73,#0B2A52),light-dark(#1769D2,#1458B0));border-radius:16px}
+html[data-pal=oceano] #ovA .ajPf .av{color:#1769D2}
+html[data-pal=oceano] #ovA .ajGr{border-radius:14px;border:1px solid var(--line);box-shadow:none}
+html[data-pal=oceano] #ovA .ajIt{min-height:52px;font-size:16px;font-weight:500}
+html[data-pal=oceano] #ovA .ajIt .ic{background:light-dark(#EAF2FF,#142B49)!important}
+html[data-pal=oceano] #ovA .ajIt .ic svg{stroke:light-dark(#1769D2,#6AAEFF)}
+html[data-pal=oceano] #ovA .ajVolta{min-height:44px;color:light-dark(#1769D2,#6AAEFF)}
+html[data-pal=oceano] #ovA .ajS .f{font-size:13px;font-weight:700;color:var(--mut)}
+html[data-pal=oceano] #ovA input[type=text],html[data-pal=oceano] #ovA input[type=email],html[data-pal=oceano] #ovA input[type=tel]{min-height:48px;border:1px solid var(--line);border-radius:12px;background:light-dark(#F7F9FC,#0C1929);font-size:16px}
+html[data-pal=oceano] #ovA .pri{background:#1769D2!important;border-color:#1769D2!important;color:#fff!important;box-shadow:none!important;min-height:50px;border-radius:14px}
+html[data-pal=oceano] #ovA .ajB{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+html[data-pal=oceano] #ovA details.ajd>summary{min-height:44px;display:flex;align-items:center;color:light-dark(#1769D2,#6AAEFF);font-weight:600}
+html[data-pal=oceano] #ovA .ccLock{width:44px;height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+/* ===== fim do redesign 1.0.49 · etapas 2 e 3 ===== */
 </style>
 </head>
 <body>
