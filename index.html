@@ -1663,13 +1663,14 @@ const FX = (() => {
     };
     const marca = dados.marcas || {};
     let s = await get("xl/worksheets/" + moldeFile);
-    if (dados.nome) { const m2 = s.match(/<row r="2"[\s\S]*?<\/row>/); if (m2) { let r2 = m2[0]; try { r2 = setCell(r2, "K2", `<is><t>${esc(dados.nome)}</t></is>`, "inlineStr"); s = s.slice(0, m2.index) + r2 + s.slice(m2.index + m2[0].length); } catch (e) {} } }
-    s = s.replace(/ tabSelected="1"/g, "").replace(/<selection [^>]*\/>/g, '<selection activeCell="A5" sqref="A5"/>').replace(/topLeftCell="[A-Z]+\d+"/, 'topLeftCell="A1"');
+    { const nm = String(dados.nome || "").trim(), m2 = s.match(/<row r="2"[\s\S]*?<\/row>/); if (m2) { let r2 = m2[0]; try { r2 = setCell(r2, "K2", nm ? `<is><t>${esc(nm)}</t></is>` : null, nm ? "inlineStr" : null); s = s.slice(0, m2.index) + r2 + s.slice(m2.index + m2[0].length); } catch (e) {} } } // E2: sem nome antigo do modelo
+    s = s.replace(/ tabSelected="1"/g, "").replace(/<selection [^>]*\/>/g, '<selection activeCell="A5" sqref="A5"/>').replace(/topLeftCell="[A-Z]+\d+"/, 'topLeftCell="A1"').replace(/ view="pageBreakPreview"/g, ""); // E4: abre no modo Normal
     const ini = dados.inicio, fim = new Date(ini.getFullYear(), ini.getMonth() + 1, 19);
     const total = Math.round((fim - ini) / 864e5) + 1;
     for (let i = 0; i < 31; i++) {
       const r = 5 + i, m = s.match(new RegExp(`<row r="${r}"[\\s\\S]*?</row>`));
       let row = m[0], dia = {};
+      row = row.replace(/^<row ([^>]*)>/, (_, at) => `<row ${at.replace(/\s*ht="[^"]*"/, "").replace(/\s*customHeight="\d"/, "")} ht="18.6" customHeight="1">`); // E3: altura igual
       if (i < total) {
         const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i);
         row = setCell(row, "A" + r, `<v>${serial(d)}</v>`);
@@ -1700,6 +1701,16 @@ const FX = (() => {
       }
       s = s.slice(0, m.index) + row + s.slice(m.index + m[0].length);
     }
+    for (let r = 36; r <= 57; r++) { // E2: dados antigos do modelo nas linhas ocultas
+      const m = s.match(new RegExp(`<row r="${r}"[^>]*>[\\s\\S]*?</row>`)); if (!m) continue;
+      const lim = m[0].replace(/<c r="([A-Z]+\d+)"( s="\d+")?(?: t="\w+")?\s*(?:\/>|>[\s\S]*?<\/c>)/g, (_, ref, st) => `<c r="${ref}"${st || ""}/>`);
+      s = s.slice(0, m.index) + lim + s.slice(m.index + m[0].length);
+    }
+    const areaImp = (w, idx, nm) => { // E1: imprime só a folha oficial A1:P60
+      const dn = `<definedName name="_xlnm.Print_Area" localSheetId="${idx}">'${esc(nm).replace(/'/g, "''")}'!$A$1:$P$60</definedName>`;
+      w = w.replace(new RegExp(`<definedName name="_xlnm\\.Print_Area" localSheetId="${idx}"[^>]*>[^<]*</definedName>`), "");
+      return /<definedNames>/.test(w) ? w.replace("<definedNames>", "<definedNames>" + dn) : w.replace("</sheets>", "</sheets><definedNames>" + dn + "</definedNames>");
+    };
 
     const mudou = {};
     if (novos.length) {
@@ -1711,7 +1722,7 @@ const FX = (() => {
     }
     if (existente) {
       mudou["xl/worksheets/" + alvoDe(existente)] = s;
-      mudou["xl/workbook.xml"] = wb.replace(/activeTab="\d+"/, `activeTab="${lista.indexOf(existente)}"`);
+      mudou["xl/workbook.xml"] = areaImp(wb.replace(/activeTab="\d+"/, `activeTab="${lista.indexOf(existente)}"`), lista.indexOf(existente), existente.nome);
       const saida = [];
       for (const e of ents) {
         if (e.name in mudou) saida.push(await novaEntrada(e.name, mudou[e.name]));
@@ -1733,7 +1744,7 @@ const FX = (() => {
     wb = wb.replace(molde.tag, molde.tag + `<sheet name="${esc(nome)}" sheetId="${nId}" r:id="rId${nR}"/>`)
       .replace(/localSheetId="(\d+)"/g, (_, v) => `localSheetId="${+v >= pos ? +v + 1 : v}"`)
       .replace(/activeTab="\d+"/, `activeTab="${pos}"`).replace(/firstSheet="\d+"/, 'firstSheet="0"');
-    mudou["xl/workbook.xml"] = wb;
+    mudou["xl/workbook.xml"] = areaImp(wb, pos, nome);
     mudou["xl/_rels/workbook.xml.rels"] = rels.replace("</Relationships>", `<Relationship Id="rId${nR}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${nS}.xml"/></Relationships>`);
     let ct = await get("[Content_Types].xml");
     ct = ct.replace("</Types>", `<Override PartName="/xl/worksheets/sheet${nS}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>` + (dOld ? `<Override PartName="/xl/drawings/drawing${nD}.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>` : "") + "</Types>");
@@ -1767,7 +1778,8 @@ const FX = (() => {
       const alvo = rel[0].match(/Target="(?:\/xl\/)?(worksheets\/sheet\d+\.xml)"/)[1];
       wb = wb.replace(a.tag, ""); rels = rels.replace(rel[0], ""); fora.add("xl/" + alvo); fora.add("xl/worksheets/_rels/" + alvo.split("/")[1] + ".rels");
       ct = ct.replace(new RegExp(`<Override PartName="/xl/${alvo.replace(/\./g, "\\.")}"[^>]*/>`), ""); }
-    wb = wb.replace(/<definedNames>[\s\S]*?<\/definedNames>/, "").replace(/activeTab="\d+"/, 'activeTab="0"').replace(/firstSheet="\d+"/, 'firstSheet="0"');
+    const iF = lista.indexOf(fica), pa = (wb.match(new RegExp(`<definedName name="_xlnm\\.Print_Area" localSheetId="${iF}"[^>]*>[^<]*</definedName>`)) || [])[0]; // E1: mantém a área de impressão da aba que fica
+    wb = wb.replace(/<definedNames>[\s\S]*?<\/definedNames>/, pa ? `<definedNames>${pa.replace(/localSheetId="\d+"/, 'localSheetId="0"')}</definedNames>` : "").replace(/activeTab="\d+"/, 'activeTab="0"').replace(/firstSheet="\d+"/, 'firstSheet="0"');
     const saida = [];
     for (const e of ents) {
       if (fora.has(e.name)) continue;
