@@ -1076,7 +1076,30 @@ html[data-pal=oceano] #ovA .pri{background:#1769D2!important;border-color:#1769D
 html[data-pal=oceano] #ovA .ajB{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
 html[data-pal=oceano] #ovA details.ajd>summary{min-height:44px;display:flex;align-items:center;color:light-dark(#1769D2,#6AAEFF);font-weight:600}
 html[data-pal=oceano] #ovA .ccLock{width:44px;height:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-/* ===== fim do redesign 1.0.49 · etapas 2 e 3 ===== */
+/* etapa 4 · tutorial vídeo guiado (vale para todas as paletas: sem imagens, funciona sem internet) */
+.tutP{display:flex;gap:4px;margin:0 40px 10px 0}
+.tutP i{flex:1;height:4px;border-radius:2px;background:#e3e9f3;overflow:hidden;display:block}
+.tutP i b{display:block;height:100%;width:0;background:#1769D2}
+.tutP i.ok b{width:100%}
+.tutP i.at b{animation:tutEnche linear forwards}
+@keyframes tutEnche{from{width:0}to{width:100%}}
+.tut.pausa .tutP i.at b,.tut.pausa .tutDedo i,.tut.pausa .tutDedo b{animation-play-state:paused}
+.tutDedo{position:fixed;width:44px;height:44px;z-index:96;pointer-events:none;transition:left .3s ease,top .3s ease}
+.tutDedo[hidden]{display:none}
+.tutDedo i{position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:tutAnel 1.4s ease-out infinite}
+.tutDedo b{position:absolute;inset:6px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.35);animation:tutToque 1.4s ease-in-out infinite}
+@keyframes tutAnel{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes tutToque{0%,100%{transform:scale(1)}45%{transform:scale(.8)}}
+.tutB p{font-size:17px;line-height:1.4;font-weight:600}
+.tutF{flex-wrap:wrap}
+.tutF #tutPa{min-height:44px!important;padding:0 14px;border-radius:12px;background:#eef2f8;color:#0c1a33;border:0;font-weight:600}
+.tutF #tutPul{min-height:44px!important;font-weight:600;color:#3d4f66}
+.tutF #tutPro{min-height:44px!important;border-radius:12px}
+.tut.pausa .tutB:before{content:"Pausado · toque na tela para continuar";display:block;font-size:12px;font-weight:700;color:#1769D2;margin:-2px 0 6px}
+@media (prefers-reduced-motion:reduce){.tutDedo i,.tutDedo b{animation:none}.tutDedo i{opacity:.6}}
+html[data-pal=oceano] .tutH{border-color:#6AAEFF}
+html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1769D2!important;box-shadow:none!important}
+/* ===== fim do redesign 1.0.49 · etapas 2, 3 e 4 ===== */
 </style>
 </head>
 <body>
@@ -1101,7 +1124,7 @@ html[data-pal=oceano] #ovA .ccLock{width:44px;height:44px;min-height:44px;border
   <div class="avBt"><button type="button" class="pri" id="avEnv">Enviar agora</button><button type="button" id="avJa">Já enviei</button><button type="button" id="avOk">Entendi</button></div>
 </div></div>
 <div class="toast" id="toast"><svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1769d2"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><path d="M70 62v6l4 3" stroke="#0c1a33" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><div class="tH"><span>FOLHA DE PONTO</span><span id="toH">agora</span></div><b id="toT"></b><p id="toP"></p></div></div>
-<div class="tut" id="tut"><div class="tutH" id="tutH"></div><div class="tutB" id="tutB" role="dialog" aria-live="polite"><button type="button" class="tutX" id="tutX" aria-label="Fechar tutorial">✕</button><p id="tutTx"></p><div class="tutF"><button type="button" id="tutPul" class="lk">Pular</button><span id="tutN"></span><button type="button" id="tutVol">‹</button><button type="button" class="pri" id="tutPro">Próximo ›</button></div></div></div>
+<div class="tut" id="tut"><div class="tutH" id="tutH"></div><div class="tutDedo" id="tutDedo" aria-hidden="true" hidden><i></i><b></b></div><div class="tutB" id="tutB" role="dialog" aria-live="polite"><div class="tutP" id="tutPg" aria-hidden="true"></div><button type="button" class="tutX" id="tutX" aria-label="Fechar tutorial">✕</button><p id="tutTx"></p><div class="tutF"><button type="button" id="tutPul" class="lk">Pular</button><span id="tutN"></span><button type="button" id="tutPa" aria-pressed="false">Pausar</button><button type="button" id="tutVol" aria-label="Passo anterior">‹</button><button type="button" class="pri" id="tutPro">Próximo ›</button></div></div></div>
 <main class="wrap">
   <section class="tab on" id="t-escala">
     <div style="display:flex;align-items:center;gap:8px"><h2 style="flex:1">Escala do período</h2><button id="escModo" class="escModo">Ver lista</button></div>
@@ -3534,11 +3557,18 @@ const TUT = [
   {tab: "dia", sel: "#ponto", tx: "Bater o ponto: toque em Comecei e coloque a hora. Depois, almoço e Terminei."},
   {tab: "dia", sel: "#salvarProx", tx: "Toque em \"Salvar e ir para o próximo dia\". Se faltar alguma coisa, o app mostra em laranja o que é."},
   {tab: "horas", sel: "#hSt", tx: "Na aba Horas ficam suas horas do período e a prévia do contracheque."},
-  {tab: "enviar", sel: "#envProg", tx: "Na aba Enviar você vê quantos dias faltam. Com a folha completa, o botão Enviar ao RH fica verde."},
+  {tab: "enviar", sel: "#envProg", tx: "Na aba Enviar você vê quantos dias faltam. Com a folha completa, o botão Enviar ao RH fica liberado."},
   {tab: "escala", sel: "#btAj", tx: "Em Ajustes: seus dados, sua foto, a previsão do tempo, os avisos e mais."},
   {tab: "escala", sel: null, tx: "Pronto! Agora é com você. Bom trabalho!"}
 ];
 let tutI = 0;
+/* vídeo guiado: avança sozinho, pausa ao tocar na tela (só funciona dentro do tutorial, sem internet) */
+let tutT = null, tutFim = 0, tutResta = 0, tutPausa = false;
+const tutDur = n => Math.max(4500, TUT[n].tx.length * 60);
+function tutPara() { clearTimeout(tutT); tutT = null; }
+function tutRoda(ms) { tutPara(); if (tutPausa || tutI >= TUT.length - 1) return; tutFim = Date.now() + ms; tutT = setTimeout(() => { if ($("tut").classList.contains("on") && !tutPausa) tutVai(tutI + 1); }, ms); }
+function tutPausar(p) { tutPausa = p; $("tut").classList.toggle("pausa", p); $("tutPa").textContent = p ? "Continuar" : "Pausar"; $("tutPa").setAttribute("aria-pressed", p ? "true" : "false");
+  if (p) { tutResta = Math.max(0, tutFim - Date.now()); tutPara(); } else tutRoda(tutResta || tutDur(tutI)); }
 const visivel = el => el && el.offsetParent !== null && el.getBoundingClientRect().height > 0;
 function tutVai(n) {
   tutI = n; try { fechaRoleta(); } catch (e) {} const st = TUT[n]; irPara(st.tab);
@@ -3547,24 +3577,31 @@ function tutVai(n) {
   let el = st.sel ? document.querySelector(st.sel) : null; if (!visivel(el)) el = null;
   if (el) el.scrollIntoView({block: "center"});
   $("tutTx").textContent = st.tx; $("tutN").textContent = `${n + 1} de ${TUT.length}`;
+  const dur = tutDur(n); tutResta = dur;
+  $("tutPg").innerHTML = TUT.map((_, i) => `<i class="${i < n ? "ok" : i === n ? (n === TUT.length - 1 ? "ok" : "at") : ""}"><b style="animation-duration:${dur}ms"></b></i>`).join("");
+  $("tutPa").hidden = n === TUT.length - 1; $("tutDedo").hidden = true; tutRoda(dur);
   $("tutVol").style.visibility = n ? "visible" : "hidden"; $("tutPro").textContent = n === TUT.length - 1 ? "Começar" : "Próximo ›"; $("tutPul").style.visibility = n === TUT.length - 1 ? "hidden" : "visible";
   setTimeout(() => {
     const H = $("tutH"), B = $("tutB"), vh = window.innerHeight;
     let r = el ? el.getBoundingClientRect() : null;
     if (r && (r.bottom < 0 || r.top > vh || r.height === 0)) r = null; // alvo fora da tela: mostra o texto no meio
-    if (!r) { H.style.cssText = `left:50%;top:40%;width:0;height:0;border:0`; B.style.top = Math.max(10, vh / 2 - B.offsetHeight / 2) + "px"; return; }
+    if (!r) { $("tutDedo").hidden = true; H.style.cssText = `left:50%;top:40%;width:0;height:0;border:0`; B.style.top = Math.max(10, vh / 2 - B.offsetHeight / 2) + "px"; return; }
     const p = 6;
     H.style.cssText = `left:${r.left - p}px;top:${r.top - p}px;width:${r.width + p * 2}px;height:${Math.min(r.height, vh * .6) + p * 2}px`;
+    const D = $("tutDedo"); D.style.left = Math.round(r.left + Math.min(r.width, window.innerWidth) / 2 - 22) + "px"; D.style.top = Math.round(r.top + Math.min(r.height, vh * .6) / 2 - 22) + "px"; D.hidden = false;
     const bh = B.offsetHeight, abaixo = r.top + Math.min(r.height, vh * .6) + 16;
     let tp = abaixo + bh < vh - 10 ? abaixo : r.top - bh - 16;
     B.style.top = Math.min(Math.max(10, tp), Math.max(10, vh - bh - 10)) + "px"; // nunca sai da tela
   }, 260);
 }
-function tutAbre() { $("tut").classList.add("on"); tutVai(0); }
-function tutFecha() { $("tut").classList.remove("on"); $("tutH").style.cssText = ""; try { fechaRoleta(); fechaCard(); } catch (e) {} document.querySelectorAll(".ov.on").forEach(o => o.classList.remove("on")); $("ovA").classList.remove("on"); try { localStorage.setItem("folha3:tut", "1"); } catch (e) {} irPara("escala"); setTimeout(cardAoAbrir, 400); }
+function tutAbre() { tutPara(); tutPausa = false; $("tut").classList.remove("pausa"); $("tutPa").textContent = "Pausar"; $("tutPa").setAttribute("aria-pressed", "false"); $("tut").classList.add("on"); tutVai(0); }
+function tutFecha() { tutPara(); $("tutDedo").hidden = true; $("tut").classList.remove("on", "pausa"); $("tutH").style.cssText = ""; try { fechaRoleta(); fechaCard(); } catch (e) {} document.querySelectorAll(".ov.on").forEach(o => o.classList.remove("on")); $("ovA").classList.remove("on"); try { localStorage.setItem("folha3:tut", "1"); } catch (e) {} irPara("escala"); setTimeout(cardAoAbrir, 400); }
 $("tutPro").onclick = () => { if (tutI < TUT.length - 1) tutVai(tutI + 1); else tutFecha(); };
 $("tutVol").onclick = () => { if (tutI) tutVai(tutI - 1); };
 $("tutPul").onclick = tutFecha; $("tutX").onclick = tutFecha;
+$("tutPa").onclick = () => tutPausar(!tutPausa);
+$("tut").addEventListener("click", e => { if (e.target.closest("button") || tutI >= TUT.length - 1) return; tutPausar(!tutPausa); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && $("tut").classList.contains("on") && !tutPausa) tutPausar(true); });
 $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
