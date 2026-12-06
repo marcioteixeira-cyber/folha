@@ -1,6 +1,6 @@
 {
- "versao": "1.0.48",
- "nota": "A aba Horas tamb\u00e9m troca de folha arrastando para o lado, e o dia aberto salta para frente na semana da aba Dia.",
+ "versao": "1.0.49",
+ "nota": "Visual novo em azul, tutorial guiado e folha Excel mais caprichada",
  "rh": "rh.rj@tecnofink.com",
  "script": "https://script.google.com/macros/s/AKfycbx3pn-KGcTaR9SaZ_lH7jFSohzomUG8ebyxxw6Dbv32bMAs4JpYRSNBe1RbO5xWHoOU/exec",
  "recursos": {
