@@ -1100,6 +1100,11 @@ html[data-pal=oceano] #ovA .ccLock{width:44px;height:44px;min-height:44px;border
 html[data-pal=oceano] .tutH{border-color:#6AAEFF}
 html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1769D2!important;box-shadow:none!important}
 /* ===== fim do redesign 1.0.49 · etapas 2, 3 e 4 ===== */
+/* envio pelo e-mail da pessoa: 3 passos numerados */
+.ecPas{list-style:none;counter-reset:ep;margin:12px 0 4px;padding:0;display:grid;gap:10px;text-align:left}
+.ecPas li{counter-increment:ep;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;font-size:16px;line-height:1.35}
+.ecPas li::before{content:counter(ep);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1769D2;color:#fff;font-weight:800;font-size:16px}
+#ecSim:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -1229,7 +1234,7 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
   <section class="tab" id="t-enviar">
     <h2>Enviar</h2>
     <div class="card envC">
-      <div class="ctit"><i class="nb" style="background:#1f7aff">1</i>Enviar ao RH</div>
+      <div class="ctit"><i class="nb" style="background:#1f7aff">1</i>Enviar ao RH pelo seu e-mail</div>
       <div class="envProg" id="envProg"></div>
       <div class="envTrack" id="envTrack" hidden></div>
       <div class="toBox" id="rhPara"></div>
@@ -1237,8 +1242,8 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
       <div class="okL" id="okL" hidden></div>
       <div class="okBox" id="okBox" hidden style="display:none!important"><b>Folha completa!</b><p>Confira se está tudo certo e envie.</p><div><button type="button" id="okConf">1. Conferir a folha</button><button type="button" class="pri" id="okEnv">2. Enviar</button></div></div>
       <label class="f" for="rhMsg">Mensagem para o RH (opcional)</label><textarea id="rhMsg" rows="2" placeholder="Ex.: Segue minha folha de dezembro."></textarea>
-      <div class="fechBox" id="fechBox" hidden></div><button class="pri add" id="rhEnviar" style="margin-top:10px">Enviar ao RH</button>
-      <div class="msg" id="rhStatus"></div>
+      <div class="fechBox" id="fechBox" hidden></div><button class="pri add" id="rhEnviar" style="margin-top:10px">Enviar pelo meu e-mail</button>
+      <div class="msg" id="rhStatus" role="status" aria-live="polite"></div>
       <details class="ajd"><summary>Mais opções</summary>
         <button class="add" id="verFolha" style="margin-top:8px">Ver folha</button>
         <label class="f" for="nomeAba">Nome da aba</label><input type="text" id="nomeAba">
@@ -1315,12 +1320,12 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
   <svg class="fcAnim" id="fcAnim" viewBox="0 0 200 130" aria-hidden="true"><circle cx="100" cy="66" r="46" fill="none" stroke="#e3e9f3" stroke-width="12"/><circle class="fcAr" cx="100" cy="66" r="46" fill="none" stroke="#1f9d55" stroke-width="12" stroke-linecap="round" stroke-dasharray="290" transform="rotate(-90 100 66)"/><text class="fcN" id="fcN" x="100" y="73" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">30/30</text><g class="fcAv"><path d="M150 40 l34 -13 l-10 34 l-8 -12z" fill="#1f6bff"/><path d="M166 49 l8 -22" stroke="#0b4fd6" stroke-width="2"/></g></svg>
   <p class="fcRh" id="fcRh">pronta para o RH</p>
   <h3 style="margin:0 0 4px;font-size:21px">Folha completa!</h3><p class="nota" id="compTxt" style="margin:0 0 14px"></p>
-  <div class="eBt"><button type="button" class="pri" id="compEnviar">Enviar para o RH</button><button type="button" id="compConf">Conferir antes</button><button type="button" id="compDepois">Depois</button></div>
+  <div class="eBt"><button type="button" class="pri" id="compEnviar">Enviar pelo meu e-mail</button><button type="button" id="compConf">Conferir antes</button><button type="button" id="compDepois">Depois</button></div>
 </div></div>
-<div class="ov" id="ovConf"><div class="sh" role="dialog" aria-modal="true" style="max-width:480px;text-align:center">
-  <div style="width:64px;height:64px;border-radius:50%;background:var(--ac,#1f7aff);color:#fff;display:grid;place-items:center;margin:4px auto 10px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
-  <h3 style="margin:0 0 6px;font-size:21px">Confirmar envio?</h3><p class="nota" id="ecTxt" style="margin:0 0 6px"></p><p class="nota" id="ecJa" style="margin:0 0 12px;color:#e8590c;font-weight:700" hidden></p>
-  <div class="eBt"><button type="button" class="pri" id="ecSim">Sim, enviar</button><button type="button" id="ecNao">Cancelar</button></div>
+<div class="ov" id="ovConf"><div class="sh" role="dialog" aria-modal="true" aria-labelledby="ecTit" style="max-width:480px">
+  <h3 id="ecTit" style="margin:0 0 6px;font-size:21px">Enviar pelo seu e-mail</h3><p class="nota" id="ecTxt" style="margin:0 0 6px"></p><p class="nota" id="ecJa" style="margin:0 0 8px;color:#e8590c;font-weight:700" hidden></p>
+  <ol class="ecPas"><li>Escolha seu app de e-mail (o da empresa).</li><li>Cole o e-mail do RH no campo "Para" (já está copiado).</li><li>Confira o assunto e toque em Enviar.</li></ol>
+  <div class="eBt"><button type="button" class="pri" id="ecSim">Entendi, abrir e-mail</button><button type="button" id="ecNao">Cancelar</button></div>
 </div></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
@@ -2819,7 +2824,7 @@ function renderEnviar() {
     $("envProg").innerHTML = `<div class="envRing" style="background:conic-gradient(${cor} 0 ${pct}%,light-dark(#e3ebf8,#24344d) ${pct}% 100%)"><div>${ok}<small>de ${tot} dias</small></div></div>
       <div style="min-width:0"><b>${!vz ? "Folha completa!" : falt.length ? (pct >= 70 ? "Quase lá!" : "Continue preenchendo") : "Tudo em dia!"}</b><div class="nota" style="margin:3px 0 0">${!vz ? "Pode enviar ao RH." : falt.length ? `Falta${falt.length > 1 ? "m" : ""} ${falt.length} dia${falt.length > 1 ? "s" : ""} já passado${falt.length > 1 ? "s" : ""}` + (fut ? ` · ${fut} ainda vão chegar` : "") : `${fut} dia${fut > 1 ? "s" : ""} ainda vão chegar`}</div>
       <div class="dz">${falt.slice(0, 8).map(k => `<button type="button" data-vaidia="${k}">${ddmm(k)}</button>`).join("")}${falt.length > 8 ? `<span class="nota">+${falt.length - 8}</span>` : ""}</div></div>`;
-    $("rhEnviar").classList.toggle("liberado", !vz); $("rhEnviar").textContent = vz ? "Enviar ao RH (complete os dias)" : "Enviar ao RH";
+    $("rhEnviar").classList.toggle("liberado", !vz); $("rhEnviar").textContent = vz ? "Enviar pelo meu e-mail (complete os dias)" : "Enviar pelo meu e-mail";
     const e = envGet()[chave()]; const tr = $("envTrack");
     if (e && e.id) { const st = e.status, vk = "folha3:anim-" + chave(); let vis = ""; try { vis = localStorage.getItem(vk) || ""; } catch (x) {}
       const anEnv = st !== "fila" && !/env/.test(vis), anEnt = st === "entregue" && !/ent/.test(vis);
@@ -2836,7 +2841,7 @@ function renderEnviar() {
   $("okBox").hidden = !!vz; $("fBar").hidden = !!vz;
   $("okL").hidden = !!vz; $("okL").textContent = `Folha completa: ${C.L.length} de ${C.L.length} dias marcados.`;
   $("parcialAv").hidden = !vz; $("parcialAv").innerHTML = `Sua folha ainda não está completa (falta${vz > 1 ? "m" : ""} ${vz} dia${vz > 1 ? "s" : ""}). Vai sair como <b>parcial</b>.`;
-  const ga = nomeArqFolha(!!vz); $("rhPara").innerHTML = `Para: <b>${esc(rhEmail())}</b><br>Seu e-mail: ${config.email ? esc(config.email) : '<span style="color:#e24b4a">coloque seu e-mail em Ajustes</span>'}<br>Anexo: ${esc(ga)}`;
+  const ga = nomeArqFolha(!!vz); $("rhPara").innerHTML = `Para: <b>${esc(rhEmail())}</b><br>Sai do: seu app de e-mail<br>Anexo: ${esc(ga)}`;
   renderRhStatus();
   const n = C.T.especiais;
   $("relInfo").textContent = n ? `Recomendado: ${n} dia(s) com turno picado, madrugada, descanso curto ou serviço na folga. O relatório explica cada um em palavras.` : "Não precisa: este período não tem nada fora do normal. Se quiser, dá para gerar mesmo assim.";
@@ -2870,8 +2875,9 @@ function renderRhStatus() {
   if (!e) { el.textContent = ""; return; }
   const q = new Date(e.quando), dq = `${String(q.getDate()).padStart(2, "0")}/${String(q.getMonth() + 1).padStart(2, "0")} às ${hhmmD(q)}`;
   if (e.status === "entregue") el.innerHTML = `<div class="rhOk">✓ Seu e-mail foi entregue ao RH. Enviado em ${dq}.</div>`;
-  else if (e.status === "voltou") { el.className = "msg err"; el.textContent = "O e-mail não chegou ao RH (voltou). Confira e toque em Enviar ao RH de novo."; }
-  else if (e.status === "fila") el.textContent = "Sem internet. Vou enviar assim que conectar.";
+  else if (e.status === "voltou") { el.className = "msg err"; el.textContent = "O e-mail não chegou ao RH (voltou). Toque em Enviar pelo meu e-mail de novo."; }
+  else if (e.status === "fila") el.textContent = "Esta folha ainda não foi enviada. Toque em Enviar pelo meu e-mail.";
+  else if (e.status === "email") el.innerHTML = `<div class="rhOk">✓ Você abriu o e-mail para o RH em ${dq}.</div><div class="nota" style="margin-top:6px">Confira na caixa de saída do seu e-mail se ele saiu.</div>`;
   else el.innerHTML = `<div class="rhOk">✓ Seu e-mail foi enviado com sucesso em ${dq}.</div><div class="nota" style="margin-top:6px">Daqui a uns minutos confirmamos a entrega.</div>`;
 }
 async function notifica(txt, tag) {
@@ -2895,26 +2901,60 @@ async function enviaRH(pend) {
     throw e;
   }
 }
+/* envio pelo e-mail da pessoa: 1º toque prepara o Excel e mostra os 3 passos; 2º toque copia o RH e abre o compartilhar */
+let envPronto = null;
 $("rhEnviar").onclick = async () => {
   const m = $("rhStatus"); m.className = "msg";
   if (faltaPreencher(m)) return;
-  if (!config.email) { m.className = "msg err"; m.textContent = "Coloque o seu e-mail em Ajustes › Perfil antes de enviar."; return; }
-  if (!scriptURL()) { m.className = "msg err"; m.textContent = "O envio automático funciona no app instalado. Por enquanto use Mais opções › Baixar Excel."; return; }
-  const ant = envGet()[chave()], ja = ant && ant.status !== "voltou" && ant.status !== "fila";
-  $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b><br>para <b>${esc(rhEmail())}</b><br><span style="font-size:13px">Você recebe o aviso "Folha entregue" no celular.</span>`;
-  $("ecJa").hidden = !ja; if (ja) $("ecJa").textContent = "Atenção: esta folha já foi enviada" + (ant.quando ? " em " + new Date(ant.quando).toLocaleDateString("pt-BR") : "") + ".";
-  m.textContent = ""; $("ovConf").classList.add("on");
-};
-$("ecNao").onclick = () => $("ovConf").classList.remove("on");
-$("ecSim").onclick = async () => {
-  $("ovConf").classList.remove("on"); const m = $("rhStatus"); m.className = "msg";
-  m.textContent = "Enviando sua folha…"; $("rhEnviar").disabled = true;
+  const k = chave(), ant = envGet()[k], ja = enviada(k) || (ant && ant.status !== "voltou" && ant.status !== "fila");
+  const q = (ant && ant.quando) || (typeof (config.enviadas || {})[k] === "string" ? config.enviadas[k] : "");
+  $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b>, para <b>${esc(rhEmail())}</b>.<br>O e-mail sai da sua conta, com a folha em Excel anexada.`;
+  $("ecJa").hidden = !ja; if (ja) $("ecJa").textContent = "Atenção: esta folha já foi enviada" + (q ? " em " + new Date(q).toLocaleDateString("pt-BR") : "") + ".";
+  m.textContent = ""; envPronto = null;
+  const bt = $("ecSim"); bt.disabled = true; bt.textContent = "Preparando a folha…";
+  $("ovConf").classList.add("on");
   try {
-    const g = await gerarExcel(), nomeA = nomeArqFolha(false);
-    const pend = {chave: chave(), dados: {acao: "enviar", nome: config.nome || "", email: config.email, tel: config.tel || "", msg: $("rhMsg").value.trim(), periodo: perTxtCurto(), nomeArq: nomeA, arquivo: b64DeBuf(g.buf)}};
-    await enviaRH(pend); guardaFolha();
-  } catch (e) { m.className = "msg err"; m.textContent = "Não deu certo: " + (e && e.message || e) + ". Tente de novo."; }
-  finally { $("rhEnviar").disabled = false; }
+    const g = await gerarExcel();
+    envPronto = {k, nome: g.nome, blob: new Blob([g.buf], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})};
+    bt.disabled = false; bt.textContent = "Entendi, abrir e-mail"; bt.focus();
+  } catch (e) { $("ovConf").classList.remove("on"); m.className = "msg err"; m.textContent = "Não deu para preparar a folha: " + (e && e.message || e) + ". Tente de novo."; }
+};
+$("ecNao").onclick = () => { envPronto = null; $("ovConf").classList.remove("on"); };
+function copiaTexto(t) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(() => true, () => copiaVelho(t)); } catch (e) {}
+  return Promise.resolve(copiaVelho(t));
+}
+function copiaVelho(t) { try { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); const ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; } }
+function avisoTopo(tit, txt) { const t = $("toast"); clearTimeout(toTm); $("toT").textContent = tit; $("toP").textContent = txt; $("toH").textContent = "agora"; t.classList.remove("u"); t.classList.add("on"); toTm = setTimeout(() => t.classList.remove("on"), 6000); }
+function abreMail(url) { location.href = url; }
+function contaEnviada(k) {
+  const o = envGet(); o[k] = {quando: new Date().toISOString(), status: "email"}; envSet(o);
+  try { localStorage.removeItem("folha3:envFila"); } catch (e) {}
+  marcaEnviada(k); renderRhStatus(); guardaFolha();
+}
+$("ecSim").onclick = () => {
+  const p = envPronto; if (!p) return; envPronto = null;
+  $("ovConf").classList.remove("on");
+  const m = $("rhStatus"), rh = rhEmail(), per = perTxtCurto(), nm = (config.nome || "").trim();
+  const assunto = "Folha de ponto – " + (nm ? nm + " – " : "") + per, extra = $("rhMsg").value.trim();
+  const corpo = `Segue em anexo minha folha de ponto do período ${per}.` + (extra ? "\n\n" + extra : "") + "\n\nEnviado pelo app Folha de Ponto.";
+  let f = null; try { f = new File([p.blob], p.nome, {type: p.blob.type}); } catch (e) {}
+  let pode = false; try { pode = !!(f && navigator.share && navigator.canShare && navigator.canShare({files: [f]})); } catch (e) {}
+  copiaTexto(rh).then(ok => { if (!ok) avisoTopo("Não deu para copiar", "Digite no campo Para: " + rh); });
+  avisoTopo("E-mail do RH copiado", "Cole no campo Para.");
+  const semArquivo = () => {
+    const u = URL.createObjectURL(p.blob), a = document.createElement("a"); a.href = u; a.download = p.nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    contaEnviada(p.k); m.className = "msg"; m.insertAdjacentHTML("afterbegin", `<p style="margin:0 0 8px">A folha foi baixada (<b>${esc(p.nome)}</b>). <b>Anexe esse arquivo</b> no e-mail que abriu e toque em Enviar.</p>`);
+    avisoTopo("Anexe a folha baixada", "O e-mail do RH já está copiado. Cole no campo Para."); setTimeout(() => abreMail("mailto:" + rh + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo)), 700);
+  };
+  if (!pode) { semArquivo(); return; }
+  m.className = "msg"; m.textContent = "E-mail do RH copiado, cole no campo Para. Abrindo o compartilhar…";
+  navigator.share({files: [f], title: assunto, text: corpo}).then(() => {
+    contaEnviada(p.k); m.insertAdjacentHTML("beforeend", `<div class="nota" style="margin-top:6px">Se o e-mail não saiu, toque em Enviar pelo meu e-mail de novo.</div>`);
+  }, e => {
+    if (e && e.name === "AbortError") { m.className = "msg"; m.textContent = "Envio cancelado. A folha não foi marcada como enviada."; return; }
+    semArquivo();
+  });
 };
 let chkRodando = false;
 async function checaEntrega() {
@@ -2955,9 +2995,9 @@ setTimeout(sincControle, 8000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(sincControle, 3000); });
 let filaRodando = false;
 function tentaFila() { if (filaRodando) return; let p = null; try { p = JSON.parse(localStorage.getItem("folha3:envFila") || "null"); } catch (e) {} if (p && navigator.onLine && scriptURL()) { filaRodando = true; enviaRH(p).catch(() => {}).finally(() => { filaRodando = false; }); } }
-window.addEventListener("online", tentaFila);
-setTimeout(() => { tentaFila(); checaEntrega(); }, 6000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { checaEntrega(); tentaFila(); } });
+/* envio automático desligado: a fila antiga não é mais tentada; só confere entregas antigas */
+setTimeout(() => { checaEntrega(); }, 6000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checaEntrega(); });
 
 /* compartilhar o Excel com colega */
 async function compartilhaArquivo(alvo) {
@@ -3346,7 +3386,7 @@ function aplicaFechada() {
   $("fechBox").hidden = !(f || ra);
   $("fechBox").innerHTML = f ? `<div class="fbOk">Folha enviada${de ? " em " + de : ""} ✓</div><p class="nota" style="margin:8px 0 4px;text-align:center">Precisa corrigir algo?</p><button type="button" class="fbRe" data-fch="reabrir">🔓 Reabrir para editar</button>`
     : ra ? `<div class="fbRa">🔓 Folha reaberta para editar</div><button type="button" class="pri fbRe" data-fch="terminar">Terminar edição</button>` : "";
-  $("rhEnviar").textContent = ra ? "Enviar correção ao RH" : $("rhEnviar").textContent.replace("Enviar correção ao RH", "Enviar ao RH");
+  $("rhEnviar").textContent = ra ? "Enviar correção pelo meu e-mail" : $("rhEnviar").textContent.replace("Enviar correção pelo meu e-mail", "Enviar pelo meu e-mail");
   try { renderSelo(); } catch (e) {}
 }
 function fchAbre(t, p, bts) { $("fchT").textContent = t; $("fchP").textContent = p; $("fchBt").innerHTML = bts; $("ovFech").classList.add("on"); }
@@ -3570,7 +3610,7 @@ const TUT = [
   {tab: "dia", sel: "#ponto", tx: "Bater o ponto: toque em Comecei e coloque a hora. Depois, almoço e Terminei."},
   {tab: "dia", sel: "#salvarProx", tx: "Toque em \"Salvar e ir para o próximo dia\". Se faltar alguma coisa, o app mostra em laranja o que é."},
   {tab: "horas", sel: "#hSt", tx: "Na aba Horas ficam suas horas do período e a prévia do contracheque."},
-  {tab: "enviar", sel: "#envProg", tx: "Na aba Enviar você vê quantos dias faltam. Com a folha completa, o botão Enviar ao RH fica liberado."},
+  {tab: "enviar", sel: "#envProg", tx: "Na aba Enviar você vê quantos dias faltam. Com a folha completa, o botão Enviar pelo meu e-mail fica liberado."},
   {tab: "escala", sel: "#btAj", tx: "Em Ajustes: seus dados, sua foto, a previsão do tempo, os avisos e mais."},
   {tab: "escala", sel: null, tx: "Pronto! Agora é com você. Bom trabalho!"}
 ];
