@@ -2935,9 +2935,10 @@ function contaEnviada(k) {
 $("ecSim").onclick = () => {
   const p = envPronto; if (!p) return; envPronto = null;
   $("ovConf").classList.remove("on");
-  const m = $("rhStatus"), rh = rhEmail(), per = perTxtCurto(), nm = (config.nome || "").trim();
-  const assunto = "Folha de ponto – " + (nm ? nm + " – " : "") + per, extra = $("rhMsg").value.trim();
-  const corpo = `Segue em anexo minha folha de ponto do período ${per}.` + (extra ? "\n\n" + extra : "") + "\n\nEnviado pelo app Folha de Ponto.";
+  const m = $("rhStatus"), rh = rhEmail(), dm = k => ddmm(k).replace("/", "-");
+  const per = `${dm(C.L[0])} a ${dm(C.L[C.L.length - 1])}-${String(fimPer().getFullYear()).slice(2)}`;
+  const assunto = "Folha de ponto", extra = $("rhMsg").value.trim();
+  const corpo = `Segue em anexo minha folha de ponto do período de ${per}.` + (extra ? "\n\n" + extra : "");
   let f = null; try { f = new File([p.blob], p.nome, {type: p.blob.type}); } catch (e) {}
   let pode = false; try { pode = !!(f && navigator.share && navigator.canShare && navigator.canShare({files: [f]})); } catch (e) {}
   copiaTexto(rh).then(ok => { if (!ok) avisoTopo("Não deu para copiar", "Digite no campo Para: " + rh); });
