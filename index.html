@@ -1105,6 +1105,9 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
 .ecPas li{counter-increment:ep;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;font-size:16px;line-height:1.35}
 .ecPas li::before{content:counter(ep);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1769D2;color:#fff;font-weight:800;font-size:16px}
 #ecSim:disabled{opacity:.6}
+.ecCop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ecCop button{min-height:48px;border-radius:14px;font-weight:700;font-size:15px;border:2px solid #1769D2;background:transparent;color:light-dark(#1557b8,#9cc4ff)}
+.ecCop button.ok{border-color:#16a34a;color:light-dark(#15803d,#86efac)}
 </style>
 </head>
 <body>
@@ -1324,8 +1327,11 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
 </div></div>
 <div class="ov" id="ovConf"><div class="sh" role="dialog" aria-modal="true" aria-labelledby="ecTit" style="max-width:480px">
   <h3 id="ecTit" style="margin:0 0 6px;font-size:21px">Enviar pelo seu e-mail</h3><p class="nota" id="ecTxt" style="margin:0 0 6px"></p><p class="nota" id="ecJa" style="margin:0 0 8px;color:#e8590c;font-weight:700" hidden></p>
-  <ol class="ecPas"><li>Escolha seu app de e-mail (o da empresa).</li><li>Cole o e-mail do RH no campo "Para" (já está copiado).</li><li>Confira o assunto e toque em Enviar.</li></ol>
-  <div class="eBt"><button type="button" class="pri" id="ecSim">Entendi, abrir e-mail</button><button type="button" id="ecNao">Cancelar</button></div>
+  <div class="ecCop"><button type="button" id="ecCopRh">Copiar e-mail do RH</button><button type="button" id="ecCopMsg">Copiar mensagem</button></div>
+  <p class="nota" id="ecCopOk" role="status" aria-live="polite" style="margin:6px 0 0;min-height:1.3em"></p>
+  <ol class="ecPas"><li>Escolha o app de e-mail da empresa.</li><li>Cole o e-mail do RH no Para.</li><li>No assunto, apague o nome do arquivo e escreva "Folha de ponto".</li><li>Apague o texto do corpo e cole a mensagem.</li><li>Envie.</li></ol>
+  <p class="nota" style="margin:8px 0 0">O celular guarda uma cópia por vez. Se precisar, volte aqui para copiar a mensagem: esta tela continua aberta.</p>
+  <div class="eBt"><button type="button" class="pri" id="ecSim">Abrir e-mail</button><button type="button" id="ecNao">Fechar</button></div>
 </div></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
@@ -2910,13 +2916,13 @@ $("rhEnviar").onclick = async () => {
   const q = (ant && ant.quando) || (typeof (config.enviadas || {})[k] === "string" ? config.enviadas[k] : "");
   $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b>, para <b>${esc(rhEmail())}</b>.<br>O e-mail sai da sua conta, com a folha em Excel anexada.`;
   $("ecJa").hidden = !ja; if (ja) $("ecJa").textContent = "Atenção: esta folha já foi enviada" + (q ? " em " + new Date(q).toLocaleDateString("pt-BR") : "") + ".";
-  m.textContent = ""; envPronto = null;
+  m.textContent = ""; envPronto = null; ["ecCopRh", "ecCopMsg"].forEach(id => $(id).classList.remove("ok")); $("ecCopRh").textContent = "Copiar e-mail do RH"; $("ecCopMsg").textContent = "Copiar mensagem"; $("ecCopOk").textContent = "";
   const bt = $("ecSim"); bt.disabled = true; bt.textContent = "Preparando a folha…";
   $("ovConf").classList.add("on");
   try {
     const g = await gerarExcel();
     envPronto = {k, nome: g.nome, blob: new Blob([g.buf], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})};
-    bt.disabled = false; bt.textContent = "Entendi, abrir e-mail"; bt.focus();
+    bt.disabled = false; bt.textContent = "Abrir e-mail"; $("ecCopRh").focus();
   } catch (e) { $("ovConf").classList.remove("on"); m.className = "msg err"; m.textContent = "Não deu para preparar a folha: " + (e && e.message || e) + ". Tente de novo."; }
 };
 $("ecNao").onclick = () => { envPronto = null; $("ovConf").classList.remove("on"); };
@@ -2932,28 +2938,35 @@ function contaEnviada(k) {
   try { localStorage.removeItem("folha3:envFila"); } catch (e) {}
   marcaEnviada(k); renderRhStatus(); guardaFolha();
 }
+function msgFolha() {
+  const dm = k => ddmm(k).replace("/", "-"), per = `${dm(C.L[0])} a ${dm(C.L[C.L.length - 1])}-${String(fimPer().getFullYear()).slice(2)}`;
+  const extra = $("rhMsg").value.trim();
+  return `Segue em anexo minha folha de ponto do período de ${per}.` + (extra ? "\n\n" + extra : "");
+}
+function ecCopia(id, txt, feito, aviso) {
+  const b = $(id), o = $("ecCopOk");
+  copiaTexto(txt).then(ok => { if (ok) { b.classList.add("ok"); b.textContent = feito; o.textContent = aviso; } else o.textContent = "Não deu para copiar. Toque e segure no texto para copiar."; });
+}
+$("ecCopRh").onclick = () => { ecCopia("ecCopRh", rhEmail(), "E-mail copiado ✓", "E-mail do RH copiado. Cole no campo Para."); $("ecCopMsg").classList.remove("ok"); $("ecCopMsg").textContent = "Copiar mensagem"; };
+$("ecCopMsg").onclick = () => { ecCopia("ecCopMsg", msgFolha(), "Mensagem copiada ✓", "Mensagem copiada. Cole no corpo do e-mail."); $("ecCopRh").classList.remove("ok"); $("ecCopRh").textContent = "Copiar e-mail do RH"; };
 $("ecSim").onclick = () => {
-  const p = envPronto; if (!p) return; envPronto = null;
-  $("ovConf").classList.remove("on");
-  const m = $("rhStatus"), rh = rhEmail(), dm = k => ddmm(k).replace("/", "-");
-  const per = `${dm(C.L[0])} a ${dm(C.L[C.L.length - 1])}-${String(fimPer().getFullYear()).slice(2)}`;
-  const assunto = "Folha de ponto", extra = $("rhMsg").value.trim();
-  const corpo = `Segue em anexo minha folha de ponto do período de ${per}.` + (extra ? "\n\n" + extra : "");
+  const p = envPronto; if (!p) return;
+  const m = $("rhStatus"), rh = rhEmail(), assunto = "Folha de ponto", corpo = msgFolha();
   let f = null; try { f = new File([p.blob], p.nome, {type: p.blob.type}); } catch (e) {}
   let pode = false; try { pode = !!(f && navigator.share && navigator.canShare && navigator.canShare({files: [f]})); } catch (e) {}
-  copiaTexto(rh).then(ok => { if (!ok) avisoTopo("Não deu para copiar", "Digite no campo Para: " + rh); });
-  avisoTopo("E-mail do RH copiado", "Cole no campo Para.");
   const semArquivo = () => {
     const u = URL.createObjectURL(p.blob), a = document.createElement("a"); a.href = u; a.download = p.nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+    $("ovConf").classList.remove("on"); envPronto = null;
     contaEnviada(p.k); m.className = "msg"; m.insertAdjacentHTML("afterbegin", `<p style="margin:0 0 8px">A folha foi baixada (<b>${esc(p.nome)}</b>). <b>Anexe esse arquivo</b> no e-mail que abriu e toque em Enviar.</p>`);
-    avisoTopo("Anexe a folha baixada", "O e-mail do RH já está copiado. Cole no campo Para."); setTimeout(() => abreMail("mailto:" + rh + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo)), 700);
+    avisoTopo("Anexe a folha baixada", "O e-mail já vem com o RH, o assunto e a mensagem."); setTimeout(() => abreMail("mailto:" + rh + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo)), 700);
   };
   if (!pode) { semArquivo(); return; }
-  m.className = "msg"; m.textContent = "E-mail do RH copiado, cole no campo Para. Abrindo o compartilhar…";
+  /* a telinha continua aberta: a pessoa pode voltar e copiar a mensagem */
   navigator.share({files: [f], title: assunto, text: corpo}).then(() => {
     contaEnviada(p.k); m.insertAdjacentHTML("beforeend", `<div class="nota" style="margin-top:6px">Se o e-mail não saiu, toque em Enviar pelo meu e-mail de novo.</div>`);
+    $("ecCopOk").textContent = "E-mail aberto. Precisa da mensagem? Toque em Copiar mensagem.";
   }, e => {
-    if (e && e.name === "AbortError") { m.className = "msg"; m.textContent = "Envio cancelado. A folha não foi marcada como enviada."; return; }
+    if (e && e.name === "AbortError") { $("ecCopOk").textContent = "Envio cancelado. A folha não foi marcada como enviada."; return; }
     semArquivo();
   });
 };
