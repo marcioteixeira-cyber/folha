@@ -208,13 +208,20 @@ details.ajd summary{cursor:pointer;font-weight:600;margin-top:14px;min-height:40
 .abre.sai{opacity:0;pointer-events:none}
 .abreP{position:absolute;width:96px;height:96px;border-radius:50%;border:3px solid #fff;animation:abPulso 1.6s ease-out both}.abreP.p2{animation-delay:.4s}
 .abreLogo{width:96px;height:96px;animation:abSurge .9s cubic-bezier(.3,1.4,.6,1) both;position:relative}.abreLogo svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.25))}
-.abreLogo svg rect{fill:#0c3f8f}
 .abreNm{font:800 17px Archivo,Arial,sans-serif;letter-spacing:.16em;margin-top:22px;animation:abSome 1s .4s both}
 .abreOla{font-size:15px;opacity:.85;margin-top:6px;animation:abSome 1s .8s both}
 @keyframes abPulso{0%{transform:scale(.3);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 @keyframes abSurge{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
 @keyframes abSome{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.abreP{display:none}.abreLogo,.abreNm,.abreOla{animation:none}}
+/* abertura original no visual neon 3D (vale para todas as paletas) */
+.abre{background:radial-gradient(70% 45% at -10% 12%,rgba(30,107,255,.26),transparent 70%),radial-gradient(60% 40% at 110% 88%,rgba(34,224,107,.13),transparent 70%),linear-gradient(180deg,#050B1A,#0A1630);background-color:#050B1A}
+.abreP{border:3px solid rgba(79,195,255,.28);border-top-color:#4FC3FF;border-right-color:#4FC3FF;box-shadow:0 0 16px rgba(79,195,255,.55),inset 0 0 10px rgba(30,107,255,.45);animation-name:abPulsoNeon}
+.abreP{top:calc(50% - 48px - 34px);left:calc(50% - 48px)}
+@keyframes abPulsoNeon{0%{transform:scale(.3) rotate(0);opacity:.95}100%{transform:scale(3.2) rotate(200deg);opacity:0}}
+.abreLogo{width:104px;height:104px}.abreLogo svg{filter:drop-shadow(0 0 16px rgba(58,139,255,.75)) drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.abreNm{color:#fff;text-shadow:0 0 12px rgba(79,195,255,.45)}.abreOla{color:#B4C6E4;opacity:1}
+.abre.abEst .abreP{display:none}.abre.abEst .abreLogo,.abre.abEst .abreNm,.abre.abEst .abreOla{animation:none}.abre.abEst .abreLogo svg{filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
 .ccLockW{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px 0 6px}
 .ccLock{width:44px;height:44px;min-height:0!important;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;opacity:.35;background:transparent;border:1px solid var(--line);color:inherit}
 .ccLockW small{font-size:12px;opacity:.6;min-height:14px}
@@ -1219,37 +1226,16 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
 .snack button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #4FC3FF;background:transparent;color:#4FC3FF;font-weight:800}
 .bkBt{margin-top:8px;min-height:48px;width:100%;border-radius:14px;font-weight:700}
 </style>
-<style>
-/* abertura neon: ~1,5 s; estática com Efeitos leves ou "reduzir movimento"; some sozinha mesmo sem JavaScript */
-#splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(70% 45% at -10% 12%,rgba(30,107,255,.26),transparent 70%),radial-gradient(60% 40% at 110% 88%,rgba(34,224,107,.13),transparent 70%),linear-gradient(180deg,#050B1A,#0A1630);background-color:#050B1A;color:#fff;animation:spSai .35s ease 1.25s forwards}
-#splash .spLogo{width:112px;height:112px;animation:spEntra .55s cubic-bezier(.2,.8,.2,1) both,spBrilho .9s ease .35s both}
-#splash .spLogo svg{width:100%;height:100%;display:block}
-#splash .spPont{transform-box:view-box;transform-origin:70px 68px;animation:spGira .8s ease-in-out .3s both}
-#splash .spNome{font:700 22px/1.2 Archivo,Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0;opacity:.4;animation:spTx .4s ease .25s forwards}
-#splash .spBarra{width:140px;height:3px;border-radius:2px;background:rgba(79,195,255,.18);overflow:hidden}
-#splash .spBarra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E6BFF,#4FC3FF);box-shadow:0 0 8px #4FC3FF;animation:spCarga 1.1s ease-out .1s forwards}
-@keyframes spEntra{from{transform:scale(.9);opacity:.5}to{transform:none;opacity:1}}
-@keyframes spBrilho{0%{filter:drop-shadow(0 0 0 rgba(58,139,255,0))}50%{filter:drop-shadow(0 0 22px rgba(58,139,255,.85))}100%{filter:drop-shadow(0 0 10px rgba(58,139,255,.45))}}
-@keyframes spGira{from{transform:rotate(0)}to{transform:rotate(180deg)}}
-@keyframes spTx{to{opacity:1}}
-@keyframes spCarga{to{width:100%}}
-@keyframes spSai{to{opacity:0;visibility:hidden}}
-#splash.spEst .spLogo,#splash.spEst .spPont,#splash.spEst .spNome,#splash.spEst .spBarra i{animation:none!important}
-#splash.spEst .spNome{opacity:1}#splash.spEst .spBarra i{width:100%;box-shadow:none}#splash.spEst .spLogo{filter:none}
-#splash.spEst{animation:spSai 0s linear .7s forwards!important}
-@media (prefers-reduced-motion:reduce){#splash .spLogo,#splash .spPont,#splash .spNome,#splash .spBarra i{animation:none!important}#splash .spNome{opacity:1}#splash .spBarra i{width:100%;box-shadow:none}#splash{animation:spSai 0s linear .7s forwards!important}}
-</style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="spLogo"><svg aria-hidden="true" viewBox="6 6 88 88"><defs><linearGradient id="slgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="1" stop-color="#3A8BFF"/></linearGradient><linearGradient id="slgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="slgC" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C4F78F"/><stop offset=".55" stop-color="#7CE04A"/><stop offset="1" stop-color="#46A61E"/></radialGradient><clipPath id="slgQ"><rect x="6" y="6" width="88" height="88" rx="24"/></clipPath><filter id="slgS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#06205e" flood-opacity=".55"/></filter></defs><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#slgA)"/><g clip-path="url(#slgQ)"><path d="M-4 62 C 22 44, 52 76, 104 46 L104 60 C 56 90, 24 60, -4 78 Z" fill="#fff" opacity=".14"/><rect x="6" y="6" width="88" height="44" rx="24" fill="url(#slgL)"/></g><rect x="6.6" y="6.6" width="86.8" height="86.8" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M33 26v46M33 26h31M33 48h22" stroke="#fff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#slgS)"/><circle cx="70" cy="68" r="15.5" fill="url(#slgC)" stroke="#fff" stroke-width="2.6" filter="url(#slgS)"/><line x1="70" y1="68" x2="70" y2="60" stroke="#0A0F1A" stroke-width="3.2" stroke-linecap="round"/><line class="spPont" x1="70" y1="68" x2="77" y2="68" stroke="#0A0F1A" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="68" r="2.1" fill="#0A0F1A"/></svg></div><p class="spNome" id="spNome">Folha de Ponto</p><div class="spBarra"><i></i></div></div>
-<script>(function(){var s=document.getElementById("splash");try{if(localStorage.getItem("folha3:fxLeve")==="1")s.classList.add("spEst");}catch(e){}try{document.getElementById("spNome").textContent=document.title||"Folha de Ponto";}catch(e){}
-s.addEventListener("animationend",function(e){if(e.animationName==="spSai"&&s.parentNode)s.remove();});setTimeout(function(){if(s.parentNode)s.remove();},2500);})();</script>
+
 <div class="abre" id="abre" role="presentation" aria-hidden="true">
   <div class="abreP"></div><div class="abreP p2"></div>
-  <div class="abreLogo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1769d2"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><path d="M70 62v6l4 3" stroke="#0c1a33" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+  <div class="abreLogo"><svg aria-hidden="true" viewBox="6 6 88 88"><defs><linearGradient id="algA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="1" stop-color="#3A8BFF"/></linearGradient><linearGradient id="algL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="algC" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C4F78F"/><stop offset=".55" stop-color="#7CE04A"/><stop offset="1" stop-color="#46A61E"/></radialGradient><clipPath id="algQ"><rect x="6" y="6" width="88" height="88" rx="24"/></clipPath><filter id="algS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#06205e" flood-opacity=".55"/></filter></defs><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#algA)"/><g clip-path="url(#algQ)"><path d="M-4 62 C 22 44, 52 76, 104 46 L104 60 C 56 90, 24 60, -4 78 Z" fill="#fff" opacity=".14"/><rect x="6" y="6" width="88" height="44" rx="24" fill="url(#algL)"/></g><rect x="6.6" y="6.6" width="86.8" height="86.8" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M33 26v46M33 26h31M33 48h22" stroke="#fff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#algS)"/><circle cx="70" cy="68" r="15.5" fill="url(#algC)" stroke="#fff" stroke-width="2.6" filter="url(#algS)"/><line x1="70" y1="68" x2="70" y2="60" stroke="#0A0F1A" stroke-width="3.2" stroke-linecap="round"/><line x1="70" y1="68" x2="77" y2="68" stroke="#0A0F1A" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="68" r="2.1" fill="#0A0F1A"/></svg></div>
   <div class="abreNm">FOLHA DE PONTO</div>
   <div class="abreOla" id="abreOla"></div>
 </div>
+<script>try{if(localStorage.getItem("folha3:fxLeve")==="1")document.getElementById("abre").classList.add("abEst");}catch(e){}</script>
 <header class="top">
   <div class="cena" id="cena" aria-hidden="true"></div>
   <div class="topl"><span class="logoTop"><svg aria-hidden="true" viewBox="6 6 88 88"><defs><linearGradient id="tlgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="1" stop-color="#3A8BFF"/></linearGradient><linearGradient id="tlgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="tlgC" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C4F78F"/><stop offset=".55" stop-color="#7CE04A"/><stop offset="1" stop-color="#46A61E"/></radialGradient><clipPath id="tlgQ"><rect x="6" y="6" width="88" height="88" rx="24"/></clipPath><filter id="tlgS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#06205e" flood-opacity=".55"/></filter></defs><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#tlgA)"/><g clip-path="url(#tlgQ)"><path d="M-4 62 C 22 44, 52 76, 104 46 L104 60 C 56 90, 24 60, -4 78 Z" fill="#fff" opacity=".14"/><rect x="6" y="6" width="88" height="44" rx="24" fill="url(#tlgL)"/></g><rect x="6.6" y="6.6" width="86.8" height="86.8" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M33 26v46M33 26h31M33 48h22" stroke="#fff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#tlgS)"/><circle cx="70" cy="68" r="15.5" fill="url(#tlgC)" stroke="#fff" stroke-width="2.6" filter="url(#tlgS)"/><line class="lgH" x1="70" y1="68" x2="70" y2="60" stroke="#0A0F1A" stroke-width="3.2" stroke-linecap="round"/><line class="lgM" x1="70" y1="68" x2="77" y2="68" stroke="#0A0F1A" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="68" r="2.1" fill="#0A0F1A"/></svg></span><h1 id="titulo">Folha</h1><button id="btClima" aria-haspopup="true" aria-expanded="false" aria-label="Clima" style="width:44px;padding:0"></button><button id="btAj" class="btGear" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
@@ -2896,7 +2882,8 @@ function faltaPreencher(msgEl) { const vz = C.L.filter(k => !C.R[k]); if (!vz.le
 let preenchendo = false;
 function proxVazio() { return C.L.find(k => !C.R[k]); }
 $("preencher").onclick = () => { const k = proxVazio(); if (!k) return; preenchendo = true; abrirDia(k); $("dMsg").textContent = "Preencha este dia e toque em Salvar dia. Depois o app leva você ao próximo em branco."; };
-$("baixar").onclick = async () => {
+$("baixar").onclick = () => abrirEscolha();
+const baixarExcelAntigo = async () => {
   if (faltaPreencher($("gMsg"))) return;
   const m = $("gMsg"); m.className = "msg"; m.textContent = "Gerando…";
   try { const g = await gerarExcel(); await salvarArquivo(g.nome, new Blob([g.buf])); if (g.proprio) await baseSet({nome: g.nome, quando: Date.now(), buf: g.buf}); marcaEnviada(chave()); guardaFolha(); m.textContent = g.r.substituiu ? "Pronto! A aba foi atualizada." : "Pronto! Aba nova criada."; }
