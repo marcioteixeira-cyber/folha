@@ -17,7 +17,8 @@
 <title>Folha de Ponto</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <meta name="theme-color" content="#1769d2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1100,14 +1101,110 @@ html[data-pal=oceano] #ovA .ccLock{width:44px;height:44px;min-height:44px;border
 html[data-pal=oceano] .tutH{border-color:#6AAEFF}
 html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1769D2!important;box-shadow:none!important}
 /* ===== fim do redesign 1.0.49 · etapas 2, 3 e 4 ===== */
-/* envio pelo e-mail da pessoa: 3 passos numerados */
-.ecPas{list-style:none;counter-reset:ep;margin:12px 0 4px;padding:0;display:grid;gap:10px;text-align:left}
-.ecPas li{counter-increment:ep;display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;font-size:16px;line-height:1.35}
-.ecPas li::before{content:counter(ep);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1769D2;color:#fff;font-weight:800;font-size:16px}
-#ecSim:disabled{opacity:.6}
-.ecCop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ecCop button{min-height:48px;border-radius:14px;font-weight:700;font-size:15px;border:2px solid #1769D2;background:transparent;color:light-dark(#1557b8,#9cc4ff)}
-.ecCop button.ok{border-color:#16a34a;color:light-dark(#15803d,#86efac)}
+/* ===== NEON 3D (substitui a paleta Oceano; valor interno continua "oceano") =====
+   fundo marinho quase preto, cartões de vidro com borda ciano, relevo de luz em cima e sombra embaixo.
+   Verde = positivo/atual/ok · laranja = domingo/alerta/falta · vermelho = feriado. html.fxLeve tira brilho, vidro e animação. */
+html[data-pal=oceano]{color-scheme:dark!important;--bg:#050B1A!important;--card:#0E1B33!important;--ink:#FFFFFF!important;--mut:#B4C6E4!important;--line:rgba(47,123,255,.4)!important;--pri:#1E6BFF!important;--nAz:#1E6BFF;--nRo:#2F7BFF;--nCi:#4FC3FF;--nVe:#22E06B;--nLa:#FF7A1A;--nVm:#FF3355;--nCard:rgba(14,27,51,.82);--nBorda:rgba(47,123,255,.4);--n3d:inset 0 1px 0 rgba(255,255,255,.09),0 8px 22px rgba(0,0,0,.42);--nGlow:0 0 18px rgba(47,123,255,.16)}
+html[data-pal=oceano] body{background:radial-gradient(70% 45% at -10% 12%,rgba(30,107,255,.26),transparent 70%),radial-gradient(60% 40% at 110% 88%,rgba(34,224,107,.13),transparent 70%),linear-gradient(180deg,#050B1A 0%,#0A1630 100%)!important;background-attachment:fixed!important;color:#fff}
+/* topo: cartão arredondado pendurado no topo, vidro escuro */
+html[data-pal=oceano] .top,html[data-pal=oceano] .top.comCeu{margin:0 8px!important;border-radius:0 0 22px 22px!important;background:linear-gradient(180deg,rgba(16,34,66,.94),rgba(12,26,52,.9))!important;border:1px solid var(--nBorda)!important;border-top:0!important;box-shadow:var(--n3d),var(--nGlow)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-pal=oceano] .top .cena{opacity:.22}
+html[data-pal=oceano] .top .logoTop{width:36px!important;height:36px!important;border-radius:11px!important;box-shadow:0 0 12px rgba(58,139,255,.55),0 3px 8px rgba(0,0,0,.4)}
+html[data-pal=oceano] .top .per button,html[data-pal=oceano] .top #btClima,html[data-pal=oceano] .top #btAj{background:linear-gradient(180deg,rgba(47,123,255,.22),rgba(30,107,255,.08))!important;border:1px solid rgba(79,195,255,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 8px rgba(0,0,0,.35)!important}
+html[data-pal=oceano] .top #btAj{border-radius:50%!important}
+html[data-pal=oceano] .top #btClima.comT{width:auto!important;max-width:132px;padding:0 9px!important}
+html[data-pal=oceano] .top #btClima>span:first-child{color:#FFD43B}
+html[data-pal=oceano] .top #btClima>span:first-child svg *{stroke:#FFD43B}
+html[data-pal=oceano] .top .per .selo{background:var(--nVe)!important;color:#03250F!important;font-weight:800!important;box-shadow:0 0 10px rgba(34,224,107,.45)!important}
+html[data-pal=oceano] .top .per .selo.env{background:rgba(34,224,107,.16)!important;color:var(--nVe)!important;border:1px solid var(--nVe)}
+@media (max-width:400px){html[data-pal=oceano] .top .per button{width:34px!important}html[data-pal=oceano] .top #btClima .tpTx small{display:none}html[data-pal=oceano] .top .per .big{font-size:16px!important}html[data-pal=oceano] .top{gap:6px!important;padding-left:8px!important;padding-right:8px!important}}
+/* cartões de vidro com relevo */
+html[data-pal=oceano] .card,html[data-pal=oceano] .envProg,html[data-pal=oceano] #t-dia .grupo,html[data-pal=oceano] #hSt>div,html[data-pal=oceano] #ovA .ajGr{background:var(--nCard)!important;border:1px solid var(--nBorda)!important;border-radius:18px!important;box-shadow:var(--n3d),var(--nGlow)!important}
+html[data-pal=oceano] .ov .sh{background:linear-gradient(180deg,#12234A,#0B1730)!important;border:1px solid var(--nBorda);border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.5),0 0 24px rgba(47,123,255,.18)}
+html[data-pal=oceano] .ov{background:rgba(2,6,16,.7)}
+/* botões: gradiente azul, borda clara, brilho em cima */
+html[data-pal=oceano] .pri,html[data-pal=oceano] button.pri{background:linear-gradient(180deg,#3B86FF 0%,#1E6BFF 55%,#1757D6 100%)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(30,107,255,.38)!important}
+html[data-pal=oceano] .pri:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 8px rgba(30,107,255,.3)!important}
+html[data-pal=oceano] #t-enviar #rhEnviar:not(.travado){background:linear-gradient(100deg,#1E6BFF 0%,#1677D0 50%,#087F56 100%)!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px rgba(30,107,255,.35),0 0 18px rgba(34,224,107,.28)!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html[data-pal=oceano] #t-enviar #rhEnviar.travado{background:#1A2A47!important;color:#B4C6E4!important}
+html[data-pal=oceano] #ovConf #ecSalvar{background:linear-gradient(180deg,rgba(34,224,107,.18),rgba(34,224,107,.06));border:1.5px solid var(--nVe);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 14px rgba(34,224,107,.22)}
+html[data-pal=oceano] #ovConf #ecSalvar b{color:var(--nVe)}
+html[data-pal=oceano] #ovConf #ecNao,html[data-pal=oceano] .eBt button:not(.pri):not(.ecOp){background:rgba(255,255,255,.04);border:1px solid rgba(180,198,228,.35);color:#fff}
+html[data-pal=oceano] .bkBt{background:rgba(79,195,255,.1);border:1.5px solid var(--nCi);color:var(--nCi)}
+/* barra de abas flutuante: vidro, aba ativa azul com brilho */
+html[data-pal=oceano] .nav{background:rgba(12,24,48,.88)!important;border:1px solid var(--nBorda)!important;box-shadow:var(--n3d),0 0 22px rgba(47,123,255,.2)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html[data-pal=oceano] .nav button{color:#B4C6E4!important;background:transparent!important}
+html[data-pal=oceano] .nav button.on{background:linear-gradient(180deg,#3B86FF,#1E6BFF)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 16px rgba(47,123,255,.6)!important}
+/* escala em lista: cada dia é uma linha-cartão */
+html[data-pal=oceano] #t-escala .lst{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;display:grid;gap:8px}
+html[data-pal=oceano] #t-escala .lst button{background:var(--nCard)!important;border:1px solid var(--nBorda)!important;border-radius:14px!important;padding:10px 10px!important;min-height:56px;box-shadow:var(--n3d)}
+html[data-pal=oceano] #t-escala .lst button b{color:var(--nCi);font-family:Archivo,Inter,system-ui,sans-serif}
+html[data-pal=oceano] #t-escala .lst button.sab b{color:var(--nVe)!important}
+html[data-pal=oceano] #t-escala .lst button.dom b{color:var(--nLa)!important}
+html[data-pal=oceano] #t-escala .lst button.fer{border:1.5px solid var(--nVm)!important;box-shadow:var(--n3d),0 0 14px rgba(255,51,85,.3)!important;background:linear-gradient(90deg,rgba(255,51,85,.16),rgba(14,27,51,.82) 70%)!important}
+html[data-pal=oceano] #t-escala .lst button.fer b{color:#FF6B84!important}
+html[data-pal=oceano] #t-escala .lst button.fer b small::before{content:"⚠ "}
+html[data-pal=oceano] #t-escala .lst .st{width:4px!important;height:34px!important;border-radius:3px;background:var(--nVe)!important;box-shadow:0 0 8px rgba(34,224,107,.6)}
+html[data-pal=oceano] #t-escala .lst .st:not([class*=" c"]){background:rgba(180,198,228,.25)!important;box-shadow:none}
+html[data-pal=oceano] #t-escala .lst button.hoje{outline:2px solid var(--nCi)!important;outline-offset:1px}
+html[data-pal=oceano] #t-escala .lsOk,html[data-pal=oceano] #t-escala .lsSeta{display:inline-grid!important}
+.lsOk,.lsSeta{display:none;place-items:center;flex:none;font-style:normal}
+.lsOk{width:24px;height:24px;border-radius:50%;background:#22E06B;color:#03250F;font-size:14px;font-weight:900;box-shadow:0 0 8px rgba(34,224,107,.55)}
+.lsSeta{width:14px;color:#4FC3FF;font-size:22px;font-weight:700}
+.lsOk.no{background:transparent;border:1.5px dashed rgba(255,122,26,.8);box-shadow:none}
+/* escala em calendário */
+html[data-pal=oceano] #t-escala .cal{background:var(--nCard)!important;border:1px solid var(--nBorda)!important;box-shadow:var(--n3d)}
+html[data-pal=oceano] #t-escala .calD{background:rgba(255,255,255,.04);border:1px solid rgba(47,123,255,.25);color:#fff}
+html[data-pal=oceano] #t-escala .calH.wS,html[data-pal=oceano] #t-escala .calG>.calD:nth-child(6){color:var(--nVe)!important}
+html[data-pal=oceano] #t-escala .calG>.calD:nth-child(6){background:rgba(34,224,107,.1)!important;border-color:rgba(34,224,107,.45)!important}
+html[data-pal=oceano] #t-escala .calH.wD,html[data-pal=oceano] #t-escala .calG>.calD:nth-child(7){color:var(--nLa)!important}
+html[data-pal=oceano] #t-escala .calG>.calD:nth-child(7){background:rgba(255,122,26,.1)!important;border-color:rgba(255,122,26,.45)!important}
+html[data-pal=oceano] #t-escala .calD.fer{color:#FF6B84!important;background:rgba(255,51,85,.14)!important;border:1.5px solid var(--nVm)!important;box-shadow:0 0 10px rgba(255,51,85,.35)}
+html[data-pal=oceano] #t-escala .calD.selv{background:linear-gradient(180deg,#3B86FF,#1E6BFF)!important;color:#fff!important;box-shadow:0 0 12px rgba(47,123,255,.6)}
+html[data-pal=oceano] #t-escala .calD.hoje{outline:2px solid var(--nCi)!important}
+html[data-pal=oceano] #t-escala #marcarDia,html[data-pal=oceano] #t-escala .escModo,html[data-pal=oceano] #t-horas #verEsp,html[data-pal=oceano] #t-dia .dnav>button{background:rgba(79,195,255,.08)!important;border:1.5px solid rgba(79,195,255,.55)!important;color:var(--nCi)!important}
+/* dia, horas, enviar: domingo laranja, sábado verde, feriado vermelho, totais verdes */
+html[data-pal=oceano] #t-dia #dTit span.sab{color:var(--nVe);background:rgba(34,224,107,.12)}
+html[data-pal=oceano] #t-dia #dTit span.dom{color:var(--nLa);background:rgba(255,122,26,.12)}
+html[data-pal=oceano] #t-dia #dTit span.fer,html[data-pal=oceano] #t-dia #dFer{color:#FF6B84;background:rgba(255,51,85,.12)}
+html[data-pal=oceano] #t-dia .tipos button.on,html[data-pal=oceano] #t-dia .chips button.on{background:rgba(47,123,255,.2)!important;border-color:var(--nCi)!important;color:#fff!important;box-shadow:0 0 10px rgba(79,195,255,.3)!important}
+html[data-pal=oceano] #t-dia .fdx,html[data-pal=oceano] #t-dia input.hr,html[data-pal=oceano] #t-enviar textarea,html[data-pal=oceano] #ovA input[type=text],html[data-pal=oceano] #ovA input[type=email],html[data-pal=oceano] #ovA input[type=tel]{background:rgba(5,11,26,.6)!important;border-color:rgba(47,123,255,.45)!important;color:#fff}
+html[data-pal=oceano] #t-horas .banco .saldo,html[data-pal=oceano] #t-horas table.cc tr.liq td,html[data-pal=oceano] .rhOk{color:var(--nVe)!important}
+html[data-pal=oceano] #t-horas table.cc tr.liq td{background:rgba(34,224,107,.1)!important}
+html[data-pal=oceano] #t-horas .bars i{background:linear-gradient(180deg,#4FC3FF,#1E6BFF)!important}
+html[data-pal=oceano] #t-horas table.cc tr.ds td:last-child,html[data-pal=oceano] .msg.err{color:#FF9A52!important}
+html[data-pal=oceano] #t-enviar .toBox{background:rgba(47,123,255,.14)!important;color:#D6E6FF!important}
+html[data-pal=oceano] #t-enviar .ctit .nb,html[data-pal=oceano] #ovA .ajIt .ic{background:linear-gradient(180deg,#3B86FF,#1E6BFF)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+html[data-pal=oceano] #ovA .ajIt .ic svg{stroke:#fff!important}
+html[data-pal=oceano] #ovA .ajPf{background:linear-gradient(135deg,#1E5BFF,#3A8BFF)!important;box-shadow:0 0 18px rgba(58,139,255,.4)}
+html[data-pal=oceano] a,html[data-pal=oceano] .lk{color:var(--nCi)}
+html[data-pal=oceano] .top .cena .astro{display:none!important}
+html[data-pal=oceano] .fbOk{background:rgba(34,224,107,.12)!important;border:1.5px solid #22E06B!important;color:#22E06B!important;box-shadow:0 0 12px rgba(34,224,107,.25)}
+html[data-pal=oceano] .fbRa{background:rgba(255,122,26,.12)!important;border:1.5px solid #FF7A1A!important;color:#FFB27A!important}
+html[data-pal=oceano] .fbRe{background:rgba(79,195,255,.08)!important;border:1.5px solid rgba(79,195,255,.55)!important;color:#fff!important}
+html[data-pal=oceano] .rhOk{background:rgba(34,224,107,.12)!important;border:1px solid rgba(34,224,107,.5)}
+html[data-pal=oceano] .okBox{border-color:#22E06B;background:rgba(34,224,107,.1)}
+html[data-pal=oceano] #t-dia .dnav{background:rgba(9,20,44,.9)!important;border:1px solid var(--nBorda);border-radius:16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:480px){html[data-pal=oceano] .top{gap:4px!important}html[data-pal=oceano] .top .per{gap:2px!important}html[data-pal=oceano] .top .per button{width:34px!important}html[data-pal=oceano] .top .logoTop{width:32px!important;height:32px!important}html[data-pal=oceano] .top #btClima,html[data-pal=oceano] .top #btAj{width:40px!important;height:40px!important;min-height:40px!important}html[data-pal=oceano] .top #btClima.comT{width:auto!important}html[data-pal=oceano] .top .per .big{font-size:15px!important;letter-spacing:-.02em!important}}
+html[data-pal=oceano] #t-escala .lst .lsH{flex-wrap:wrap;justify-content:flex-start;gap:2px 10px}
+html[data-pal=oceano] #t-escala .lst button b{width:72px}
+/* efeitos leves: sem vidro, sem brilho, sem animação pesada */
+html.fxLeve[data-pal=oceano] *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.fxLeve[data-pal=oceano]{--n3d:0 2px 6px rgba(0,0,0,.35);--nGlow:0 0 0 transparent;--nCard:#0E1B33}
+html.fxLeve[data-pal=oceano] body{background:#07102A!important}
+html.fxLeve[data-pal=oceano] .nav button.on,html.fxLeve[data-pal=oceano] .pri,html.fxLeve[data-pal=oceano] #t-enviar #rhEnviar:not(.travado),html.fxLeve[data-pal=oceano] .top .logoTop,html.fxLeve[data-pal=oceano] .lsOk,html.fxLeve[data-pal=oceano] #t-escala .lst .st{box-shadow:none!important}
+html.fxLeve .top .cena,html.fxLeve .logoTop::after{display:none!important}
+html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animation:none!important}
+@media (prefers-reduced-motion:reduce){html[data-pal=oceano] .logoTop::after{display:none}}
+/* salvar ou enviar */
+#ovConf .ecOp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 16px;min-height:64px}
+#ovConf .ecOp b{font-size:17px}#ovConf .ecOp small{font-size:13px;font-weight:500;opacity:.9;line-height:1.3}
+#ecSim:disabled,#ecSalvar:disabled{opacity:.6}
+.snack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navB,16px) + 84px);z-index:120;width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:#13233F;color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(79,195,255,.45)}
+.snack[hidden]{display:none}
+.fxSw{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;min-height:44px;cursor:pointer}.fxSw input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#22E06B}.fxSw span{display:flex;flex-direction:column;gap:2px}.fxSw b{font-size:16px}.fxSw small{font-size:13px;color:var(--mut)}.snack span{flex:1}
+.snack button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #4FC3FF;background:transparent;color:#4FC3FF;font-weight:800}
+.bkBt{margin-top:8px;min-height:48px;width:100%;border-radius:14px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1119,7 +1216,7 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
 </div>
 <header class="top">
   <div class="cena" id="cena" aria-hidden="true"></div>
-  <div class="topl"><span class="logoTop"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#ffffff" fill-opacity=".16" stroke="#ffffff" stroke-opacity=".35"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><line class="lgH" x1="70" y1="68" x2="70" y2="62.5" stroke="#0c1a33" stroke-width="3" stroke-linecap="round"/><line class="lgM" x1="70" y1="68" x2="70" y2="59.5" stroke="#0c1a33" stroke-width="2.4" stroke-linecap="round"/><circle cx="70" cy="68" r="1.8" fill="#0c1a33"/></svg></span><h1 id="titulo">Folha</h1><button id="btClima" aria-haspopup="true" aria-expanded="false" aria-label="Clima" style="width:44px;padding:0"></button><button id="btAj" class="btGear" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+  <div class="topl"><span class="logoTop"><svg aria-hidden="true" viewBox="6 6 88 88"><defs><linearGradient id="tlgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="1" stop-color="#3A8BFF"/></linearGradient><linearGradient id="tlgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="tlgC" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C4F78F"/><stop offset=".55" stop-color="#7CE04A"/><stop offset="1" stop-color="#46A61E"/></radialGradient><clipPath id="tlgQ"><rect x="6" y="6" width="88" height="88" rx="24"/></clipPath><filter id="tlgS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#06205e" flood-opacity=".55"/></filter></defs><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#tlgA)"/><g clip-path="url(#tlgQ)"><path d="M-4 62 C 22 44, 52 76, 104 46 L104 60 C 56 90, 24 60, -4 78 Z" fill="#fff" opacity=".14"/><rect x="6" y="6" width="88" height="44" rx="24" fill="url(#tlgL)"/></g><rect x="6.6" y="6.6" width="86.8" height="86.8" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M33 26v46M33 26h31M33 48h22" stroke="#fff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#tlgS)"/><circle cx="70" cy="68" r="15.5" fill="url(#tlgC)" stroke="#fff" stroke-width="2.6" filter="url(#tlgS)"/><line class="lgH" x1="70" y1="68" x2="70" y2="60" stroke="#0A0F1A" stroke-width="3.2" stroke-linecap="round"/><line class="lgM" x1="70" y1="68" x2="77" y2="68" stroke="#0A0F1A" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="68" r="2.1" fill="#0A0F1A"/></svg></span><h1 id="titulo">Folha</h1><button id="btClima" aria-haspopup="true" aria-expanded="false" aria-label="Clima" style="width:44px;padding:0"></button><button id="btAj" class="btGear" aria-label="Ajustes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   <div class="per" id="perBar"><button id="ant" aria-label="Período anterior">‹</button><div class="perMid"><div class="big" id="perTxt">—</div><span class="selo" id="selo"></span></div><button id="prox" aria-label="Próximo período">›</button></div>
 </header>
 <div class="climas" id="climas" hidden></div>
@@ -1131,7 +1228,7 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
   <h3 id="avT"></h3><p id="avP"></p>
   <div class="avBt"><button type="button" class="pri" id="avEnv">Enviar agora</button><button type="button" id="avJa">Já enviei</button><button type="button" id="avOk">Entendi</button></div>
 </div></div>
-<div class="toast" id="toast"><svg viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1769d2"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><path d="M70 62v6l4 3" stroke="#0c1a33" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><div class="tH"><span>FOLHA DE PONTO</span><span id="toH">agora</span></div><b id="toT"></b><p id="toP"></p></div></div>
+<div class="toast" id="toast"><svg width="38" height="38" aria-hidden="true" viewBox="6 6 88 88"><defs><linearGradient id="otlgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="1" stop-color="#3A8BFF"/></linearGradient><linearGradient id="otlgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="otlgC" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C4F78F"/><stop offset=".55" stop-color="#7CE04A"/><stop offset="1" stop-color="#46A61E"/></radialGradient><clipPath id="otlgQ"><rect x="6" y="6" width="88" height="88" rx="24"/></clipPath><filter id="otlgS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#06205e" flood-opacity=".55"/></filter></defs><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#otlgA)"/><g clip-path="url(#otlgQ)"><path d="M-4 62 C 22 44, 52 76, 104 46 L104 60 C 56 90, 24 60, -4 78 Z" fill="#fff" opacity=".14"/><rect x="6" y="6" width="88" height="44" rx="24" fill="url(#otlgL)"/></g><rect x="6.6" y="6.6" width="86.8" height="86.8" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M33 26v46M33 26h31M33 48h22" stroke="#fff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#otlgS)"/><circle cx="70" cy="68" r="15.5" fill="url(#otlgC)" stroke="#fff" stroke-width="2.6" filter="url(#otlgS)"/><line x1="70" y1="68" x2="70" y2="60" stroke="#0A0F1A" stroke-width="3.2" stroke-linecap="round"/><line x1="70" y1="68" x2="77" y2="68" stroke="#0A0F1A" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="68" r="2.1" fill="#0A0F1A"/></svg><div><div class="tH"><span>FOLHA DE PONTO</span><span id="toH">agora</span></div><b id="toT"></b><p id="toP"></p></div></div>
 <div class="tut" id="tut"><div class="tutH" id="tutH"></div><div class="tutDedo" id="tutDedo" aria-hidden="true" hidden><i></i><b></b></div><div class="tutB" id="tutB" role="dialog" aria-live="polite"><div class="tutP" id="tutPg" aria-hidden="true"></div><button type="button" class="tutX" id="tutX" aria-label="Fechar tutorial">✕</button><p id="tutTx"></p><div class="tutF"><button type="button" id="tutPul" class="lk">Pular</button><span id="tutN"></span><button type="button" id="tutPa" aria-pressed="false">Pausar</button><button type="button" id="tutVol" aria-label="Passo anterior">‹</button><button type="button" class="pri" id="tutPro">Próximo ›</button></div></div></div>
 <main class="wrap">
   <section class="tab on" id="t-escala">
@@ -1237,7 +1334,7 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
   <section class="tab" id="t-enviar">
     <h2>Enviar</h2>
     <div class="card envC">
-      <div class="ctit"><i class="nb" style="background:#1f7aff">1</i>Enviar ao RH pelo seu e-mail</div>
+      <div class="ctit"><i class="nb" style="background:#1f7aff">1</i>Salvar ou enviar ao RH</div>
       <div class="envProg" id="envProg"></div>
       <div class="envTrack" id="envTrack" hidden></div>
       <div class="toBox" id="rhPara"></div>
@@ -1245,7 +1342,7 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
       <div class="okL" id="okL" hidden></div>
       <div class="okBox" id="okBox" hidden style="display:none!important"><b>Folha completa!</b><p>Confira se está tudo certo e envie.</p><div><button type="button" id="okConf">1. Conferir a folha</button><button type="button" class="pri" id="okEnv">2. Enviar</button></div></div>
       <label class="f" for="rhMsg">Mensagem para o RH (opcional)</label><textarea id="rhMsg" rows="2" placeholder="Ex.: Segue minha folha de dezembro."></textarea>
-      <div class="fechBox" id="fechBox" hidden></div><button class="pri add" id="rhEnviar" style="margin-top:10px">Enviar pelo meu e-mail</button>
+      <div class="fechBox" id="fechBox" hidden></div><button class="pri add" id="rhEnviar" style="margin-top:10px">Salvar ou enviar a folha</button>
       <div class="msg" id="rhStatus" role="status" aria-live="polite"></div>
       <details class="ajd"><summary>Mais opções</summary>
         <button class="add" id="verFolha" style="margin-top:8px">Ver folha</button>
@@ -1323,16 +1420,13 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
   <svg class="fcAnim" id="fcAnim" viewBox="0 0 200 130" aria-hidden="true"><circle cx="100" cy="66" r="46" fill="none" stroke="#e3e9f3" stroke-width="12"/><circle class="fcAr" cx="100" cy="66" r="46" fill="none" stroke="#1f9d55" stroke-width="12" stroke-linecap="round" stroke-dasharray="290" transform="rotate(-90 100 66)"/><text class="fcN" id="fcN" x="100" y="73" text-anchor="middle" font-size="22" font-weight="800" fill="#15803d">30/30</text><g class="fcAv"><path d="M150 40 l34 -13 l-10 34 l-8 -12z" fill="#1f6bff"/><path d="M166 49 l8 -22" stroke="#0b4fd6" stroke-width="2"/></g></svg>
   <p class="fcRh" id="fcRh">pronta para o RH</p>
   <h3 style="margin:0 0 4px;font-size:21px">Folha completa!</h3><p class="nota" id="compTxt" style="margin:0 0 14px"></p>
-  <div class="eBt"><button type="button" class="pri" id="compEnviar">Enviar pelo meu e-mail</button><button type="button" id="compConf">Conferir antes</button><button type="button" id="compDepois">Depois</button></div>
+  <div class="eBt"><button type="button" class="pri" id="compEnviar">Salvar ou enviar a folha</button><button type="button" id="compConf">Conferir antes</button><button type="button" id="compDepois">Depois</button></div>
 </div></div>
 <div class="ov" id="ovConf"><div class="sh" role="dialog" aria-modal="true" aria-labelledby="ecTit" style="max-width:480px">
-  <h3 id="ecTit" style="margin:0 0 6px;font-size:21px">Enviar pelo seu e-mail</h3><p class="nota" id="ecTxt" style="margin:0 0 6px"></p><p class="nota" id="ecJa" style="margin:0 0 8px;color:#e8590c;font-weight:700" hidden></p>
-  <div class="ecCop"><button type="button" id="ecCopRh">Copiar e-mail do RH</button><button type="button" id="ecCopMsg">Copiar mensagem</button></div>
-  <p class="nota" id="ecCopOk" role="status" aria-live="polite" style="margin:6px 0 0;min-height:1.3em"></p>
-  <ol class="ecPas"><li>Escolha o app de e-mail da empresa.</li><li>Cole o e-mail do RH no Para.</li><li>No assunto, apague o nome do arquivo e escreva "Folha de ponto".</li><li>Apague o texto do corpo e cole a mensagem.</li><li>Envie.</li></ol>
-  <p class="nota" style="margin:8px 0 0">O celular guarda uma cópia por vez. Se precisar, volte aqui para copiar a mensagem: esta tela continua aberta.</p>
-  <div class="eBt"><button type="button" class="pri" id="ecSim">Abrir e-mail</button><button type="button" id="ecNao">Fechar</button></div>
+  <h3 id="ecTit" style="margin:0 0 6px;font-size:21px">O que fazer com a folha?</h3><p class="nota" id="ecTxt" style="margin:0 0 6px"></p><p class="nota" id="ecJa" style="margin:0 0 8px;color:#FF7A1A;font-weight:700" hidden></p>
+  <div class="eBt"><button type="button" id="ecSalvar" class="ecOp"><b>Salvar</b><small>Marca como enviada e para os lembretes. Não abre o e-mail.</small></button><button type="button" class="pri ecOp" id="ecSim"><b>Enviar por e-mail</b><small>Abre o compartilhar com a folha em Excel.</small></button><button type="button" id="ecNao">Cancelar</button></div>
 </div></div>
+<div class="snack" id="snack" role="status" aria-live="polite" hidden><span id="snTx">Folha salva</span><button type="button" id="snDesf">Desfazer</button></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
   <h2 id="aTit">Ajustes</h2>
@@ -1375,9 +1469,10 @@ html[data-pal=oceano] .tutF #tutPro{background:#1769D2!important;border-color:#1
   <button type="button" class="pri" id="hcSalvar" style="width:100%;margin-top:12px">Salvar e calcular</button><div class="msg" id="hcMsg"></div>
   </div></section>
   <section class="ajS"><h3 class="ajH">Aparência</h3>
-  <label class="f">Cores</label><div class="pals" id="aPal"><button type="button" data-v="oceano"><i style="background:linear-gradient(135deg,#0b5cff,#19b5ff)"></i>Oceano</button><button type="button" data-v="offshore"><i style="background:linear-gradient(135deg,#062a4d,#00b4d8)"></i>Offshore</button><button type="button" data-v="sol"><i style="background:linear-gradient(135deg,#ff5f6d,#ff9a3d)"></i>Pôr do sol</button><button type="button" data-v="menta"><i style="background:linear-gradient(135deg,#0a8f73,#3fd0e0)"></i>Menta</button></div>
+  <label class="f">Cores</label><div class="pals" id="aPal"><button type="button" data-v="oceano"><i style="background:linear-gradient(135deg,#050B1A,#1E6BFF 60%,#22E06B)"></i>Neon</button><button type="button" data-v="offshore"><i style="background:linear-gradient(135deg,#062a4d,#00b4d8)"></i>Offshore</button><button type="button" data-v="sol"><i style="background:linear-gradient(135deg,#ff5f6d,#ff9a3d)"></i>Pôr do sol</button><button type="button" data-v="menta"><i style="background:linear-gradient(135deg,#0a8f73,#3fd0e0)"></i>Menta</button></div>
   <label class="f">Fonte</label><div class="fontes" id="aFonte"></div>
   <label class="f">Tamanho da letra</label><div class="tipos seg" id="aLetra" style="margin:0"><button type="button" data-v="p" style="font-size:13px">A Pequena</button><button type="button" data-v="n">A Normal</button><button type="button" data-v="g" style="font-size:18px">A Grande</button></div>
+  <label class="fxSw"><input type="checkbox" id="aFx"><span><b>Efeitos leves</b><small>Tira brilhos, vidro e animações pesadas. Bom para celular mais simples.</small></span></label>
   <label class="f">Tema</label><div class="tipos seg" id="aTema" style="margin:0"><button type="button" data-v="auto">Automático</button><button type="button" data-v="light">Claro</button><button type="button" data-v="dark">Escuro</button></div>
   <label class="f" hidden>Formato do calendário</label><button type="button" class="fmtRow" id="aFmtBt" hidden><span id="aFmtNome"></span><b>Trocar ›</b></button>
   <label class="tgl"><span>Céu e clima no topo</span><input type="checkbox" id="aClimaOn"><i></i></label>
@@ -2105,7 +2200,7 @@ function renderEscala() {
   if (escModo === "lista" || escFmt === "B") {
     $("blocos").innerHTML = `<div class="lst">${L.map(k => { const r = R[k], f = feriado(k), d = dt(k);
       const txt = r ? esc(r.tipo === "viagem" ? tituloDia(r) : descricao(r) || tituloDia(r)) : (k < hoje ? `<span class="mut">falta marcar</span>` : "");
-      return `<button data-k="${k}" class="${corDia(k)}${k === hoje ? " hoje" : ""}"><b>${SEM[d.getDay()]} ${ddmm(k)}${f ? `<small>${esc(f)}</small>` : ""}</b><span class="st ${r ? COR_T[r.tipo] || "" : ""}"></span><span class="lsTx"><span class="lsL">${txt}${r && r.copiado ? ' <em class="cpTag">copiado</em>' : ""}${C && C.info && C.info[k] && (C.info[k].dobra || C.info[k].dobraFolga) ? ' <em class="dbTag">DOBRA</em>' : ""}</span>${linhaHoras(k, r)}</span></button>`; }).join("")}</div>`;
+      return `<button data-k="${k}" class="${corDia(k)}${k === hoje ? " hoje" : ""}"><b>${SEM[d.getDay()]} ${ddmm(k)}${f ? `<small>${esc(f)}</small>` : ""}</b><span class="st ${r ? COR_T[r.tipo] || "" : ""}"></span><span class="lsTx"><span class="lsL">${txt}${r && r.copiado ? ' <em class="cpTag">copiado</em>' : ""}${C && C.info && C.info[k] && (C.info[k].dobra || C.info[k].dobraFolga) ? ' <em class="dbTag">DOBRA</em>' : ""}</span>${linhaHoras(k, r)}</span><i class="lsOk${r ? "" : " no"}" aria-hidden="true">${r ? "✓" : ""}</i><i class="lsSeta" aria-hidden="true">›</i></button>`; }).join("")}</div>`;
     return;
   }
   const sems = semanasDe(L); let h = "";
@@ -2830,7 +2925,7 @@ function renderEnviar() {
     $("envProg").innerHTML = `<div class="envRing" style="background:conic-gradient(${cor} 0 ${pct}%,light-dark(#e3ebf8,#24344d) ${pct}% 100%)"><div>${ok}<small>de ${tot} dias</small></div></div>
       <div style="min-width:0"><b>${!vz ? "Folha completa!" : falt.length ? (pct >= 70 ? "Quase lá!" : "Continue preenchendo") : "Tudo em dia!"}</b><div class="nota" style="margin:3px 0 0">${!vz ? "Pode enviar ao RH." : falt.length ? `Falta${falt.length > 1 ? "m" : ""} ${falt.length} dia${falt.length > 1 ? "s" : ""} já passado${falt.length > 1 ? "s" : ""}` + (fut ? ` · ${fut} ainda vão chegar` : "") : `${fut} dia${fut > 1 ? "s" : ""} ainda vão chegar`}</div>
       <div class="dz">${falt.slice(0, 8).map(k => `<button type="button" data-vaidia="${k}">${ddmm(k)}</button>`).join("")}${falt.length > 8 ? `<span class="nota">+${falt.length - 8}</span>` : ""}</div></div>`;
-    $("rhEnviar").classList.toggle("liberado", !vz); $("rhEnviar").textContent = vz ? "Enviar pelo meu e-mail (complete os dias)" : "Enviar pelo meu e-mail";
+    $("rhEnviar").classList.toggle("liberado", !vz); $("rhEnviar").textContent = vz ? "Salvar ou enviar a folha (complete os dias)" : "Salvar ou enviar a folha";
     const e = envGet()[chave()]; const tr = $("envTrack");
     if (e && e.id) { const st = e.status, vk = "folha3:anim-" + chave(); let vis = ""; try { vis = localStorage.getItem(vk) || ""; } catch (x) {}
       const anEnv = st !== "fila" && !/env/.test(vis), anEnt = st === "entregue" && !/ent/.test(vis);
@@ -2881,8 +2976,9 @@ function renderRhStatus() {
   if (!e) { el.textContent = ""; return; }
   const q = new Date(e.quando), dq = `${String(q.getDate()).padStart(2, "0")}/${String(q.getMonth() + 1).padStart(2, "0")} às ${hhmmD(q)}`;
   if (e.status === "entregue") el.innerHTML = `<div class="rhOk">✓ Seu e-mail foi entregue ao RH. Enviado em ${dq}.</div>`;
-  else if (e.status === "voltou") { el.className = "msg err"; el.textContent = "O e-mail não chegou ao RH (voltou). Toque em Enviar pelo meu e-mail de novo."; }
-  else if (e.status === "fila") el.textContent = "Esta folha ainda não foi enviada. Toque em Enviar pelo meu e-mail.";
+  else if (e.status === "voltou") { el.className = "msg err"; el.textContent = "O e-mail não chegou ao RH (voltou). Toque em Salvar ou enviar a folha de novo."; }
+  else if (e.status === "fila") el.textContent = "Esta folha ainda não foi enviada. Toque em Salvar ou enviar a folha.";
+  else if (e.status === "salva") el.innerHTML = `<div class="rhOk">✓ Folha salva em ${dq}. Os lembretes deste período pararam.</div><button type="button" class="bkBt" id="bkSalva">Guardar cópia de segurança</button><div class="nota" id="bkMsg" style="margin-top:6px">A cópia é o mesmo arquivo de Ajustes › Meus dados. Dá para guardar no iCloud Drive.</div>`;
   else if (e.status === "email") el.innerHTML = `<div class="rhOk">✓ Você abriu o e-mail para o RH em ${dq}.</div><div class="nota" style="margin-top:6px">Confira na caixa de saída do seu e-mail se ele saiu.</div>`;
   else el.innerHTML = `<div class="rhOk">✓ Seu e-mail foi enviado com sucesso em ${dq}.</div><div class="nota" style="margin-top:6px">Daqui a uns minutos confirmamos a entrega.</div>`;
 }
@@ -2907,22 +3003,23 @@ async function enviaRH(pend) {
     throw e;
   }
 }
-/* envio pelo e-mail da pessoa: 1º toque prepara o Excel e mostra os 3 passos; 2º toque copia o RH e abre o compartilhar */
-let envPronto = null;
+/* salvar ou enviar: 1º toque prepara o Excel e pergunta; o 2º toque já compartilha (o Safari exige o toque) */
+let envPronto = null, bkpPronto = null;
+const XLSX_T = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 $("rhEnviar").onclick = async () => {
   const m = $("rhStatus"); m.className = "msg";
   if (faltaPreencher(m)) return;
   const k = chave(), ant = envGet()[k], ja = enviada(k) || (ant && ant.status !== "voltou" && ant.status !== "fila");
   const q = (ant && ant.quando) || (typeof (config.enviadas || {})[k] === "string" ? config.enviadas[k] : "");
-  $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b>, para <b>${esc(rhEmail())}</b>.<br>O e-mail sai da sua conta, com a folha em Excel anexada.`;
+  $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b>.`;
   $("ecJa").hidden = !ja; if (ja) $("ecJa").textContent = "Atenção: esta folha já foi enviada" + (q ? " em " + new Date(q).toLocaleDateString("pt-BR") : "") + ".";
-  m.textContent = ""; envPronto = null; ["ecCopRh", "ecCopMsg"].forEach(id => $(id).classList.remove("ok")); $("ecCopRh").textContent = "Copiar e-mail do RH"; $("ecCopMsg").textContent = "Copiar mensagem"; $("ecCopOk").textContent = "";
-  const bt = $("ecSim"); bt.disabled = true; bt.textContent = "Preparando a folha…";
-  $("ovConf").classList.add("on");
+  m.textContent = ""; envPronto = null;
+  const bt = $("ecSim"); bt.disabled = true; bt.querySelector("b").textContent = "Preparando a folha…";
+  $("ovConf").classList.add("on"); $("ecSalvar").focus();
   try {
     const g = await gerarExcel();
-    envPronto = {k, nome: g.nome, blob: new Blob([g.buf], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})};
-    bt.disabled = false; bt.textContent = "Abrir e-mail"; $("ecCopRh").focus();
+    envPronto = {k, blob: new Blob([g.buf], {type: XLSX_T})};
+    bt.disabled = false; bt.querySelector("b").textContent = "Enviar por e-mail";
   } catch (e) { $("ovConf").classList.remove("on"); m.className = "msg err"; m.textContent = "Não deu para preparar a folha: " + (e && e.message || e) + ". Tente de novo."; }
 };
 $("ecNao").onclick = () => { envPronto = null; $("ovConf").classList.remove("on"); };
@@ -2933,43 +3030,57 @@ function copiaTexto(t) {
 function copiaVelho(t) { try { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); const ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; } }
 function avisoTopo(tit, txt) { const t = $("toast"); clearTimeout(toTm); $("toT").textContent = tit; $("toP").textContent = txt; $("toH").textContent = "agora"; t.classList.remove("u"); t.classList.add("on"); toTm = setTimeout(() => t.classList.remove("on"), 6000); }
 function abreMail(url) { location.href = url; }
-function contaEnviada(k) {
-  const o = envGet(); o[k] = {quando: new Date().toISOString(), status: "email"}; envSet(o);
-  try { localStorage.removeItem("folha3:envFila"); } catch (e) {}
-  marcaEnviada(k); renderRhStatus(); guardaFolha();
-}
-function msgFolha() {
-  const dm = k => ddmm(k).replace("/", "-"), per = `${dm(C.L[0])} a ${dm(C.L[C.L.length - 1])}-${String(fimPer().getFullYear()).slice(2)}`;
-  const extra = $("rhMsg").value.trim();
-  return `Segue em anexo minha folha de ponto do período de ${per}.` + (extra ? "\n\n" + extra : "");
-}
-function ecCopia(id, txt, feito, aviso) {
-  const b = $(id), o = $("ecCopOk");
-  copiaTexto(txt).then(ok => { if (ok) { b.classList.add("ok"); b.textContent = feito; o.textContent = aviso; } else o.textContent = "Não deu para copiar. Toque e segure no texto para copiar."; });
-}
-$("ecCopRh").onclick = () => { ecCopia("ecCopRh", rhEmail(), "E-mail copiado ✓", "E-mail do RH copiado. Cole no campo Para."); $("ecCopMsg").classList.remove("ok"); $("ecCopMsg").textContent = "Copiar mensagem"; };
-$("ecCopMsg").onclick = () => { ecCopia("ecCopMsg", msgFolha(), "Mensagem copiada ✓", "Mensagem copiada. Cole no corpo do e-mail."); $("ecCopRh").classList.remove("ok"); $("ecCopRh").textContent = "Copiar e-mail do RH"; };
-$("ecSim").onclick = () => {
-  const p = envPronto; if (!p) return;
-  const m = $("rhStatus"), rh = rhEmail(), assunto = "Folha de ponto", corpo = msgFolha();
-  let f = null; try { f = new File([p.blob], p.nome, {type: p.blob.type}); } catch (e) {}
+function baixaArq(nome, blob) { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+/* compartilha um arquivo já pronto, sem esperar nada antes (o iPhone exige) */
+function compartilhaArq(nome, blob, extra) {
+  let f = null; try { f = new File([blob], nome, {type: blob.type}); } catch (e) {}
   let pode = false; try { pode = !!(f && navigator.share && navigator.canShare && navigator.canShare({files: [f]})); } catch (e) {}
-  const semArquivo = () => {
-    const u = URL.createObjectURL(p.blob), a = document.createElement("a"); a.href = u; a.download = p.nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
-    $("ovConf").classList.remove("on"); envPronto = null;
-    contaEnviada(p.k); m.className = "msg"; m.insertAdjacentHTML("afterbegin", `<p style="margin:0 0 8px">A folha foi baixada (<b>${esc(p.nome)}</b>). <b>Anexe esse arquivo</b> no e-mail que abriu e toque em Enviar.</p>`);
-    avisoTopo("Anexe a folha baixada", "O e-mail já vem com o RH, o assunto e a mensagem."); setTimeout(() => abreMail("mailto:" + rh + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo)), 700);
-  };
-  if (!pode) { semArquivo(); return; }
-  /* a telinha continua aberta: a pessoa pode voltar e copiar a mensagem */
-  navigator.share({files: [f], title: assunto, text: corpo}).then(() => {
-    contaEnviada(p.k); m.insertAdjacentHTML("beforeend", `<div class="nota" style="margin-top:6px">Se o e-mail não saiu, toque em Enviar pelo meu e-mail de novo.</div>`);
-    $("ecCopOk").textContent = "E-mail aberto. Precisa da mensagem? Toque em Copiar mensagem.";
-  }, e => {
-    if (e && e.name === "AbortError") { $("ecCopOk").textContent = "Envio cancelado. A folha não foi marcada como enviada."; return; }
-    semArquivo();
+  if (!pode) return Promise.resolve("baixado").then(r => { baixaArq(nome, blob); return r; });
+  return navigator.share(Object.assign({files: [f]}, extra || {})).then(() => "ok", e => { if (e && e.name === "AbortError") return "cancelado"; baixaArq(nome, blob); return "baixado"; });
+}
+function marcaFolha(k, status) {
+  const o = envGet(); o[k] = {quando: new Date().toISOString(), status}; envSet(o);
+  try { localStorage.removeItem("folha3:envFila"); } catch (e) {}
+  marcaEnviada(k); try { aplicaFechada(); } catch (e) {} renderRhStatus();
+  return guardaFolha();
+}
+const contaEnviada = k => marcaFolha(k, "email");
+$("ecSim").onclick = () => {
+  const p = envPronto; if (!p) return; envPronto = null; $("ovConf").classList.remove("on");
+  const m = $("rhStatus"), rh = rhEmail(), nome = "Folha de ponto.xlsx", assunto = "Folha de ponto", corpo = "Segue em anexo minha folha de ponto.";
+  copiaTexto(rh).then(ok => { if (ok) avisoTopo("E-mail do RH copiado", "Cole no campo Para."); });
+  compartilhaArq(nome, p.blob, {title: assunto, text: corpo}).then(r => {
+    if (r === "cancelado") { m.className = "msg"; m.textContent = "Envio cancelado. A folha não foi marcada como enviada."; return; }
+    contaEnviada(p.k); m.className = "msg";
+    if (r === "baixado") {
+      m.insertAdjacentHTML("afterbegin", `<p style="margin:0 0 8px">A folha foi baixada (<b>${esc(nome)}</b>). <b>Anexe esse arquivo</b> no e-mail que abriu e toque em Enviar.</p>`);
+      setTimeout(() => abreMail("mailto:" + rh + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo)), 700);
+    } else m.insertAdjacentHTML("beforeend", `<div class="nota" style="margin-top:6px">Se o e-mail não saiu, toque no botão de novo.</div>`);
   });
 };
+/* Salvar: marca como enviada sem abrir o e-mail; Desfazer por 6 segundos; cópia de segurança pronta para o toque */
+let snTm = 0, desfaz = null;
+$("ecSalvar").onclick = async () => {
+  const k = chave(); envPronto = null; $("ovConf").classList.remove("on");
+  const o0 = envGet(); desfaz = {k, env: (config.enviadas || {})[k], rea: (config.reabertas || {})[k], envio: o0[k]};
+  bkpPronto = null; const pr = marcaFolha(k, "salva");
+  const sn = $("snack"); sn.hidden = false; clearTimeout(snTm); snTm = setTimeout(() => { sn.hidden = true; desfaz = null; }, 6000);
+  try { await pr; bkpPronto = await montaBackup(); } catch (e) {}
+};
+$("snDesf").onclick = () => {
+  const d = desfaz; $("snack").hidden = true; clearTimeout(snTm); desfaz = null; if (!d) return;
+  config.enviadas = config.enviadas || {}; if (d.env === undefined) delete config.enviadas[d.k]; else config.enviadas[d.k] = d.env;
+  if (d.rea !== undefined) config.reabertas = Object.assign({}, config.reabertas, {[d.k]: d.rea});
+  gravar("config", config); const o = envGet(); if (d.envio === undefined) delete o[d.k]; else o[d.k] = d.envio; envSet(o);
+  checaAvisos(); try { window.osSync && window.osSync(); } catch (e) {} try { aplicaFechada(); } catch (e) {} renderEnviar(); renderRhStatus();
+  const m = $("rhStatus"); m.className = "msg"; m.textContent = "Desfeito. A folha voltou a ficar pendente.";
+};
+$("rhStatus").addEventListener("click", async e => {
+  if (!e.target.closest("#bkSalva")) return;
+  const mm = $("bkMsg");
+  const b = bkpPronto || await montaBackup();
+  compartilhaArq(b.nome, b.blob, {title: "Cópia de segurança da folha"}).then(r => { if (mm) mm.textContent = r === "cancelado" ? "Cópia cancelada." : r === "baixado" ? "Cópia baixada (" + b.nome + "). Guarde num lugar seguro." : "Pronto. Escolha Salvar em Arquivos › iCloud Drive."; });
+});
 let chkRodando = false;
 async function checaEntrega() {
   if (!scriptURL() || chkRodando) return; chkRodando = true;
@@ -3400,7 +3511,7 @@ function aplicaFechada() {
   $("fechBox").hidden = !(f || ra);
   $("fechBox").innerHTML = f ? `<div class="fbOk">Folha enviada${de ? " em " + de : ""} ✓</div><p class="nota" style="margin:8px 0 4px;text-align:center">Precisa corrigir algo?</p><button type="button" class="fbRe" data-fch="reabrir">🔓 Reabrir para editar</button>`
     : ra ? `<div class="fbRa">🔓 Folha reaberta para editar</div><button type="button" class="pri fbRe" data-fch="terminar">Terminar edição</button>` : "";
-  $("rhEnviar").textContent = ra ? "Enviar correção pelo meu e-mail" : $("rhEnviar").textContent.replace("Enviar correção pelo meu e-mail", "Enviar pelo meu e-mail");
+  $("rhEnviar").textContent = ra ? "Salvar ou enviar a correção" : $("rhEnviar").textContent.replace("Salvar ou enviar a correção", "Salvar ou enviar a folha");
   try { renderSelo(); } catch (e) {}
 }
 function fchAbre(t, p, bts) { $("fchT").textContent = t; $("fchP").textContent = p; $("fchBt").innerHTML = bts; $("ovFech").classList.add("on"); }
@@ -3624,7 +3735,7 @@ const TUT = [
   {tab: "dia", sel: "#ponto", tx: "Bater o ponto: toque em Comecei e coloque a hora. Depois, almoço e Terminei."},
   {tab: "dia", sel: "#salvarProx", tx: "Toque em \"Salvar e ir para o próximo dia\". Se faltar alguma coisa, o app mostra em laranja o que é."},
   {tab: "horas", sel: "#hSt", tx: "Na aba Horas ficam suas horas do período e a prévia do contracheque."},
-  {tab: "enviar", sel: "#envProg", tx: "Na aba Enviar você vê quantos dias faltam. Com a folha completa, o botão Enviar pelo meu e-mail fica liberado."},
+  {tab: "enviar", sel: "#envProg", tx: "Na aba Enviar você vê quantos dias faltam. Com a folha completa, o botão Salvar ou enviar a folha fica liberado."},
   {tab: "escala", sel: "#btAj", tx: "Em Ajustes: seus dados, sua foto, a previsão do tempo, os avisos e mais."},
   {tab: "escala", sel: null, tx: "Pronto! Agora é com você. Bom trabalho!"}
 ];
@@ -3679,7 +3790,7 @@ const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
 function carregaFontes(lista) { lista.filter(f => f[4]).forEach(f => { const id = "gf-" + f[0]; if (document.getElementById(id)) return; const l = document.createElement("link"); l.id = id; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + f[4] + "&display=swap"; document.head.appendChild(l); }); }
 function aplicaFonte() { const f = FONTES.find(x => x[0] === lsG("fonte", "padrao")) || FONTES[0]; carregaFontes([f]); const r = document.documentElement.style; r.setProperty("--fB", `'${f[2]}'`); r.setProperty("--fH", `'${f[3]}'`); }
-function aplicaAparencia() { aplicaFonte(); document.documentElement.setAttribute("data-pal", lsG("pal", "oceano"));
+function aplicaAparencia() { aplicaFonte(); document.documentElement.setAttribute("data-pal", lsG("pal", "oceano")); document.documentElement.classList.toggle("fxLeve", lsG("fxLeve", "") === "1"); try { $("aFx").checked = lsG("fxLeve", "") === "1"; } catch (e) {}
   const t = lsG("tema", "auto"); if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
   const l = lsG("letra", "n"); document.body.style.zoom = l === "p" ? "0.92" : l === "g" ? "1.12" : "";
   const c = lsG("climaOn", "1") === "1"; $("cena").style.display = c ? "" : "none"; $("btClima").style.display = c ? "" : "none"; try { desenhaCena(); } catch (e) {}
@@ -3692,18 +3803,22 @@ function preencheAjustesExtra() {
   $("aVer").textContent = "Versão " + VERSAO; $("aVerData").textContent = "de " + VERSAO_DATA; $("aAtuMsg").textContent = "";
 }
 $("aPal").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("pal", b.dataset.v); marcaSeg("aPal", b.dataset.v); aplicaAparencia(); };
+$("aFx").onchange = () => { lsS("fxLeve", $("aFx").checked ? "1" : ""); aplicaAparencia(); };
 $("aFonte").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("fonte", b.dataset.v); marcaSeg("aFonte", b.dataset.v); aplicaFonte(); };
 $("aLetra").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("letra", b.dataset.v); marcaSeg("aLetra", b.dataset.v); aplicaAparencia(); };
 $("aTema").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; lsS("tema", b.dataset.v); marcaSeg("aTema", b.dataset.v); aplicaAparencia(); };
 $("aClimaOn").onchange = () => { lsS("climaOn", $("aClimaOn").checked ? "1" : "0"); aplicaAparencia(); };
 $("aVibra").onchange = () => { lsS("vibra", $("aVibra").checked ? "1" : "0"); if ($("aVibra").checked) try { navigator.vibrate && navigator.vibrate(120); } catch (e) {} };
 $("aAtu").onclick = () => { $("aAtuMsg").textContent = "Procurando…"; (window.checaVersao ? window.checaVersao() : Promise.resolve(null)).then(v => { $("aAtuMsg").textContent = v && v !== VERSAO ? "Nova versão " + v + " disponível. Toque em Atualizar no aviso laranja." : "✓ Você está na versão mais nova (" + VERSAO + ")."; }).catch(() => { $("aAtuMsg").textContent = "Sem internet agora. Tente de novo mais tarde."; }); };
-$("aBkp").onclick = async () => {
+async function montaBackup() {
   const dados = {app: "folha-de-ponto", versao: VERSAO, criado: new Date().toISOString(), itens: {}};
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("folha3:")) dados.itens[k] = localStorage.getItem(k); } } catch (e) {}
   dados.itens["folha3:config"] = JSON.stringify(config);
   try { const l = await arqLer(); dados.arquivo = l.map(x => { const u = new Uint8Array(x.pdf); let b = ""; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return {...x, pdf: btoa(b)}; }); } catch (e) {}
-  try { await salvarArquivo(`Copia_folha_de_ponto_${iso(new Date())}.json`, new Blob([JSON.stringify(dados)], {type: "application/json"})); $("aMsg").className = "msg"; $("aMsg").textContent = "Cópia salva. Guarde o arquivo num lugar seguro (e-mail, Drive)."; }
+  return {nome: `Copia_folha_de_ponto_${iso(new Date())}.json`, blob: new Blob([JSON.stringify(dados)], {type: "application/json"})};
+}
+$("aBkp").onclick = async () => {
+  try { const b = await montaBackup(); await salvarArquivo(b.nome, b.blob); $("aMsg").className = "msg"; $("aMsg").textContent = "Cópia salva. Guarde o arquivo num lugar seguro (e-mail, Drive)."; }
   catch (e) { $("aMsg").className = "msg err"; $("aMsg").textContent = erroTxt(e); }
 };
 $("aRest").onchange = async () => {
