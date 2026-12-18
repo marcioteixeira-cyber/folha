@@ -1147,8 +1147,8 @@ html[data-pal=oceano] .pri,html[data-pal=oceano] button.pri{background:linear-gr
 html[data-pal=oceano] .pri:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 8px rgba(30,107,255,.3)!important}
 html[data-pal=oceano] #t-enviar #rhEnviar:not(.travado){background:linear-gradient(100deg,#1E6BFF 0%,#1677D0 50%,#087F56 100%)!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px rgba(30,107,255,.35),0 0 18px rgba(34,224,107,.28)!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 html[data-pal=oceano] #t-enviar #rhEnviar.travado{background:#1A2A47!important;color:#B4C6E4!important}
-html[data-pal=oceano] #ovConf #ecSalvar{background:linear-gradient(180deg,rgba(34,224,107,.18),rgba(34,224,107,.06));border:1.5px solid var(--nVe);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 14px rgba(34,224,107,.22)}
-html[data-pal=oceano] #ovConf #ecSalvar b{color:var(--nVe)}
+html[data-pal=oceano] #ovConf #ecSalvar{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 16px rgba(34,224,107,.4)}
+html[data-pal=oceano] #ovConf #ecSim{border-color:#2F7BFF;color:#4FC3FF;background:rgba(47,123,255,.08)}
 html[data-pal=oceano] #ovConf #ecNao,html[data-pal=oceano] .eBt button:not(.pri):not(.ecOp){background:rgba(255,255,255,.04);border:1px solid rgba(180,198,228,.35);color:#fff}
 html[data-pal=oceano] .bkBt{background:rgba(79,195,255,.1);border:1.5px solid var(--nCi);color:var(--nCi)}
 /* barra de abas flutuante: vidro, aba ativa azul com brilho */
@@ -1220,6 +1220,12 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
 #ovConf .ecOp{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 16px;min-height:64px}
 #ovConf .ecOp b{font-size:17px}#ovConf .ecOp small{font-size:13px;font-weight:500;opacity:.9;line-height:1.3}
 #ecSim:disabled,#ecSalvar:disabled{opacity:.6}
+#ovConf #ecSalvar{background:linear-gradient(180deg,#2BE876,#16B957);border:1px solid rgba(255,255,255,.35);color:#03250F;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(34,224,107,.3)}
+#ovConf #ecSalvar b{color:#03250F}#ovConf #ecSalvar small{opacity:1}
+#ovConf #ecSim{margin-top:28px;background:transparent;border:2px solid var(--pri,#1769D2);color:var(--pri,#1769D2);box-shadow:none}
+#ovConf #ecNao{margin-top:8px}
+#ecEsc[hidden],#ecConfE[hidden]{display:none!important}
+#ovConf .ecPerg{font-size:19px;font-weight:700;line-height:1.35;margin:6px 0 4px}
 .snack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--navB,16px) + 84px);z-index:120;width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:16px;background:#13233F;color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(79,195,255,.45)}
 .snack[hidden]{display:none}
 .fxSw{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;min-height:44px;cursor:pointer}.fxSw input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:#22E06B}.fxSw span{display:flex;flex-direction:column;gap:2px}.fxSw b{font-size:16px}.fxSw small{font-size:13px;color:var(--mut)}.snack span{flex:1}
@@ -1446,7 +1452,8 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
 </div></div>
 <div class="ov" id="ovConf"><div class="sh" role="dialog" aria-modal="true" aria-labelledby="ecTit" style="max-width:480px">
   <h3 id="ecTit" style="margin:0 0 6px;font-size:21px">O que fazer com a folha?</h3><p class="nota" id="ecTxt" style="margin:0 0 6px"></p><p class="nota" id="ecJa" style="margin:0 0 8px;color:#FF7A1A;font-weight:700" hidden></p>
-  <div class="eBt"><button type="button" id="ecSalvar" class="ecOp"><b>Salvar</b><small>Marca como enviada e para os lembretes. Não abre o e-mail.</small></button><button type="button" class="pri ecOp" id="ecSim"><b>Enviar por e-mail</b><small>Abre o compartilhar com a folha em Excel.</small></button><button type="button" id="ecNao">Cancelar</button></div>
+  <div class="eBt" id="ecEsc"><button type="button" id="ecSalvar" class="ecOp"><b>Salvar folha</b><small>Marca como enviada e para os lembretes. Não abre o e-mail.</small></button><button type="button" class="ecOp" id="ecSim"><b>Enviar por e-mail</b><small>Abre o e-mail com a folha em Excel anexada.</small></button><button type="button" id="ecNao">Cancelar</button></div>
+  <div id="ecConfE" hidden><p class="ecPerg" id="ecPerg">Abrir o e-mail para enviar a folha ao RH?</p><div class="eBt"><button type="button" class="pri" id="ecAbrir">Sim, abrir o e-mail</button><button type="button" id="ecVolta">Voltar</button></div></div>
 </div></div>
 <div class="snack" id="snack" role="status" aria-live="polite" hidden><span id="snTx">Folha salva</span><button type="button" id="snDesf">Desfazer</button></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
@@ -1516,6 +1523,7 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.50</b> · Visual novo neon, logo novo e envio pelo seu próprio e-mail. Escolha entre Salvar folha ou Enviar por e-mail, com Desfazer e cópia de segurança. Chave Efeitos leves em Ajustes › Aparência.</li>
 <li><b>Versão 1.0.49</b> · Visual novo em azul, tutorial guiado e folha Excel mais caprichada.</li>
 <li><b>Versão 1.0.48</b> · Deslizar na aba Horas e dia aberto em destaque.</li>
 <li><b>Versão 1.0.47</b> · DOBRA na folga de embarque e aviso de falta de horário.</li>
@@ -1574,7 +1582,7 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
 
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Apresentação">
 <button class="iPul" id="iPular" type="button">Pular</button>
-<div class="iSl"><div class="iIl"><div class="iRing"><i></i><i class="d2"></i><svg width="100" height="100" viewBox="0 0 100 100" class="iLogo"><rect width="100" height="100" rx="24" fill="#1769d2"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><path d="M70 62v6l4 3" stroke="#0c1a33" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></div>
+<div class="iSl"><div class="iIl"><div class="iRing"><i></i><i class="d2"></i><svg width="100" height="100" class="iLogo" aria-hidden="true" viewBox="6 6 88 88"><defs><linearGradient id="ilgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="1" stop-color="#3A8BFF"/></linearGradient><linearGradient id="ilgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="ilgC" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C4F78F"/><stop offset=".55" stop-color="#7CE04A"/><stop offset="1" stop-color="#46A61E"/></radialGradient><clipPath id="ilgQ"><rect x="6" y="6" width="88" height="88" rx="24"/></clipPath><filter id="ilgS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#06205e" flood-opacity=".55"/></filter></defs><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#ilgA)"/><g clip-path="url(#ilgQ)"><path d="M-4 62 C 22 44, 52 76, 104 46 L104 60 C 56 90, 24 60, -4 78 Z" fill="#fff" opacity=".14"/><rect x="6" y="6" width="88" height="44" rx="24" fill="url(#ilgL)"/></g><rect x="6.6" y="6.6" width="86.8" height="86.8" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M33 26v46M33 26h31M33 48h22" stroke="#fff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#ilgS)"/><circle cx="70" cy="68" r="15.5" fill="url(#ilgC)" stroke="#fff" stroke-width="2.6" filter="url(#ilgS)"/><line x1="70" y1="68" x2="70" y2="60" stroke="#0A0F1A" stroke-width="3.2" stroke-linecap="round"/><line x1="70" y1="68" x2="77" y2="68" stroke="#0A0F1A" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="68" r="2.1" fill="#0A0F1A"/></svg></div></div>
 <h3>Sua folha de ponto na palma da mão.</h3><p>Feito para quem não quer perder tempo com planilha.</p></div>
 <div class="iSl"><div class="iIl"><div style="text-align:center">
 <div><span class="iChip on a-toque" style="animation-delay:.1s">Embarcado</span><span class="iChip" style="animation-delay:.3s">Terra</span><span class="iChip" style="animation-delay:.5s">Viagem</span></div>
@@ -3037,6 +3045,7 @@ async function abrirEscolha() {
   $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b>.`;
   $("ecJa").hidden = !ja; if (ja) $("ecJa").textContent = "Atenção: esta folha já foi enviada" + (q ? " em " + new Date(q).toLocaleDateString("pt-BR") : "") + ".";
   m.textContent = ""; envPronto = null;
+  $("ecEsc").hidden = false; $("ecConfE").hidden = true; $("ecTit").textContent = "O que fazer com a folha?";
   const bt = $("ecSim"); bt.disabled = true; bt.querySelector("b").textContent = "Preparando a folha…";
   $("ovConf").classList.add("on"); $("ecSalvar").focus();
   try {
@@ -3069,7 +3078,10 @@ function marcaFolha(k, status) {
   return guardaFolha();
 }
 const contaEnviada = k => marcaFolha(k, "email");
-$("ecSim").onclick = () => {
+/* Enviar por e-mail: primeiro confirma; o "Sim" já compartilha (o arquivo está pronto, o iPhone aceita) */
+$("ecSim").onclick = () => { if (!envPronto) return; $("ecEsc").hidden = true; $("ecConfE").hidden = false; $("ecTit").textContent = "Enviar por e-mail"; $("ecAbrir").focus(); };
+$("ecVolta").onclick = () => { $("ecConfE").hidden = true; $("ecEsc").hidden = false; $("ecTit").textContent = "O que fazer com a folha?"; $("ecSim").focus(); };
+$("ecAbrir").onclick = () => {
   const p = envPronto; if (!p) return; envPronto = null; $("ovConf").classList.remove("on");
   const m = $("rhStatus"), rh = rhEmail(), nome = "Folha de ponto.xlsx", assunto = "Folha de ponto", corpo = "Segue em anexo minha folha de ponto.";
   copiaTexto(rh).then(ok => { if (ok) avisoTopo("E-mail do RH copiado", "Cole no campo Para."); });
@@ -3808,7 +3820,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.49", VERSAO_DATA = "06/12/2026";
+const VERSAO = "1.0.50", VERSAO_DATA = "18/12/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -4388,7 +4400,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.49"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.50"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
