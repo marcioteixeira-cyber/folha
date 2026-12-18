@@ -17,6 +17,19 @@
 <title>Folha de Ponto</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/splash-640x1136.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/splash-750x1334.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1080x2340.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="./splash/splash-1320x2868.png">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <meta name="theme-color" content="#1769d2">
@@ -1206,8 +1219,31 @@ html.fxLeve .logoTop .lgM,html.fxLeve .logoTop .lgH,html.fxLeve #rhEnviar{animat
 .snack button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #4FC3FF;background:transparent;color:#4FC3FF;font-weight:800}
 .bkBt{margin-top:8px;min-height:48px;width:100%;border-radius:14px;font-weight:700}
 </style>
+<style>
+/* abertura neon: ~1,5 s; estática com Efeitos leves ou "reduzir movimento"; some sozinha mesmo sem JavaScript */
+#splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(70% 45% at -10% 12%,rgba(30,107,255,.26),transparent 70%),radial-gradient(60% 40% at 110% 88%,rgba(34,224,107,.13),transparent 70%),linear-gradient(180deg,#050B1A,#0A1630);background-color:#050B1A;color:#fff;animation:spSai .35s ease 1.25s forwards}
+#splash .spLogo{width:112px;height:112px;animation:spEntra .55s cubic-bezier(.2,.8,.2,1) both,spBrilho .9s ease .35s both}
+#splash .spLogo svg{width:100%;height:100%;display:block}
+#splash .spPont{transform-box:view-box;transform-origin:70px 68px;animation:spGira .8s ease-in-out .3s both}
+#splash .spNome{font:700 22px/1.2 Archivo,Inter,system-ui,sans-serif;letter-spacing:-.01em;margin:0;opacity:.4;animation:spTx .4s ease .25s forwards}
+#splash .spBarra{width:140px;height:3px;border-radius:2px;background:rgba(79,195,255,.18);overflow:hidden}
+#splash .spBarra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E6BFF,#4FC3FF);box-shadow:0 0 8px #4FC3FF;animation:spCarga 1.1s ease-out .1s forwards}
+@keyframes spEntra{from{transform:scale(.9);opacity:.5}to{transform:none;opacity:1}}
+@keyframes spBrilho{0%{filter:drop-shadow(0 0 0 rgba(58,139,255,0))}50%{filter:drop-shadow(0 0 22px rgba(58,139,255,.85))}100%{filter:drop-shadow(0 0 10px rgba(58,139,255,.45))}}
+@keyframes spGira{from{transform:rotate(0)}to{transform:rotate(180deg)}}
+@keyframes spTx{to{opacity:1}}
+@keyframes spCarga{to{width:100%}}
+@keyframes spSai{to{opacity:0;visibility:hidden}}
+#splash.spEst .spLogo,#splash.spEst .spPont,#splash.spEst .spNome,#splash.spEst .spBarra i{animation:none!important}
+#splash.spEst .spNome{opacity:1}#splash.spEst .spBarra i{width:100%;box-shadow:none}#splash.spEst .spLogo{filter:none}
+#splash.spEst{animation:spSai 0s linear .7s forwards!important}
+@media (prefers-reduced-motion:reduce){#splash .spLogo,#splash .spPont,#splash .spNome,#splash .spBarra i{animation:none!important}#splash .spNome{opacity:1}#splash .spBarra i{width:100%;box-shadow:none}#splash{animation:spSai 0s linear .7s forwards!important}}
+</style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="spLogo"><svg aria-hidden="true" viewBox="6 6 88 88"><defs><linearGradient id="slgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"/><stop offset="1" stop-color="#3A8BFF"/></linearGradient><linearGradient id="slgL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="slgC" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#C4F78F"/><stop offset=".55" stop-color="#7CE04A"/><stop offset="1" stop-color="#46A61E"/></radialGradient><clipPath id="slgQ"><rect x="6" y="6" width="88" height="88" rx="24"/></clipPath><filter id="slgS" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.2" flood-color="#06205e" flood-opacity=".55"/></filter></defs><rect x="6" y="6" width="88" height="88" rx="24" fill="url(#slgA)"/><g clip-path="url(#slgQ)"><path d="M-4 62 C 22 44, 52 76, 104 46 L104 60 C 56 90, 24 60, -4 78 Z" fill="#fff" opacity=".14"/><rect x="6" y="6" width="88" height="44" rx="24" fill="url(#slgL)"/></g><rect x="6.6" y="6.6" width="86.8" height="86.8" rx="23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="M33 26v46M33 26h31M33 48h22" stroke="#fff" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#slgS)"/><circle cx="70" cy="68" r="15.5" fill="url(#slgC)" stroke="#fff" stroke-width="2.6" filter="url(#slgS)"/><line x1="70" y1="68" x2="70" y2="60" stroke="#0A0F1A" stroke-width="3.2" stroke-linecap="round"/><line class="spPont" x1="70" y1="68" x2="77" y2="68" stroke="#0A0F1A" stroke-width="2.6" stroke-linecap="round"/><circle cx="70" cy="68" r="2.1" fill="#0A0F1A"/></svg></div><p class="spNome" id="spNome">Folha de Ponto</p><div class="spBarra"><i></i></div></div>
+<script>(function(){var s=document.getElementById("splash");try{if(localStorage.getItem("folha3:fxLeve")==="1")s.classList.add("spEst");}catch(e){}try{document.getElementById("spNome").textContent=document.title||"Folha de Ponto";}catch(e){}
+s.addEventListener("animationend",function(e){if(e.animationName==="spSai"&&s.parentNode)s.remove();});setTimeout(function(){if(s.parentNode)s.remove();},2500);})();</script>
 <div class="abre" id="abre" role="presentation" aria-hidden="true">
   <div class="abreP"></div><div class="abreP p2"></div>
   <div class="abreLogo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1769d2"/><path d="M34 28v44M34 28h30M34 50h22" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="70" cy="68" r="12" fill="#7cc242"/><path d="M70 62v6l4 3" stroke="#0c1a33" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
@@ -3006,9 +3042,9 @@ async function enviaRH(pend) {
 /* salvar ou enviar: 1º toque prepara o Excel e pergunta; o 2º toque já compartilha (o Safari exige o toque) */
 let envPronto = null, bkpPronto = null;
 const XLSX_T = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-$("rhEnviar").onclick = async () => {
+async function abrirEscolha() {
   const m = $("rhStatus"); m.className = "msg";
-  if (faltaPreencher(m)) return;
+  if (faltaPreencher(m)) { irPara("enviar"); return; }
   const k = chave(), ant = envGet()[k], ja = enviada(k) || (ant && ant.status !== "voltou" && ant.status !== "fila");
   const q = (ant && ant.quando) || (typeof (config.enviadas || {})[k] === "string" ? config.enviadas[k] : "");
   $("ecTxt").innerHTML = `Folha <b>${esc(perTxtCurto())}</b>.`;
@@ -3021,7 +3057,8 @@ $("rhEnviar").onclick = async () => {
     envPronto = {k, blob: new Blob([g.buf], {type: XLSX_T})};
     bt.disabled = false; bt.querySelector("b").textContent = "Enviar por e-mail";
   } catch (e) { $("ovConf").classList.remove("on"); m.className = "msg err"; m.textContent = "Não deu para preparar a folha: " + (e && e.message || e) + ". Tente de novo."; }
-};
+}
+$("rhEnviar").onclick = abrirEscolha;
 $("ecNao").onclick = () => { envPronto = null; $("ovConf").classList.remove("on"); };
 function copiaTexto(t) {
   try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(() => true, () => copiaVelho(t)); } catch (e) {}
@@ -3286,7 +3323,7 @@ function folhaCompletaAviso() {
   $("compTxt").textContent = `${C.L.length} de ${C.L.length} dias marcados (${perTxtCurto()}). Quer enviar agora?`;
   $("fcN").textContent = `${C.L.length}/${C.L.length}`; const fa = $("fcAnim"); fa.classList.remove("run"); void fa.getBBox(); $("ovCompleta").classList.add("on"); requestAnimationFrame(() => fa.classList.add("run"));
 }
-$("compEnviar").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); }; // só abre a tela de confirmar
+$("compEnviar").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(abrirEscolha, 250); }; // abre a escolha Salvar ou Enviar
 $("compConf").onclick = () => { $("ovCompleta").classList.remove("on"); irPara("enviar"); setTimeout(() => $("verFolha").click(), 250); };
 $("compDepois").onclick = () => $("ovCompleta").classList.remove("on");
 
@@ -3521,7 +3558,7 @@ document.addEventListener("click", e => {
   else if (a === "simReabrir") { config.reabertas = Object.assign({}, config.reabertas, {[k]: true}); gravar("config", config); $("ovFech").classList.remove("on"); aplicaFechada(); }
   else if (a === "terminar") fchAbre("Terminar a edição", "O que você quer fazer com as mudanças?", `<button type="button" class="pri" data-fch="soSalvar">🔒 Só salvar e fechar</button><button type="button" data-fch="enviarCorr">Enviar correção ao RH</button><button type="button" data-fch="nao">Continuar editando</button>`);
   else if (a === "soSalvar") { if (config.reabertas) delete config.reabertas[k]; gravar("config", config); $("ovFech").classList.remove("on"); aplicaFechada(); renderTudo(); }
-  else if (a === "enviarCorr") { $("ovFech").classList.remove("on"); irPara("enviar"); setTimeout(() => $("rhEnviar").click(), 250); }
+  else if (a === "enviarCorr") { $("ovFech").classList.remove("on"); irPara("enviar"); setTimeout(abrirEscolha, 250); }
   else if (a === "nao") $("ovFech").classList.remove("on");
 });
 
@@ -4043,9 +4080,9 @@ $("verFolha").onclick = () => {
 };
 $("fFechar").onclick = () => $("ovF").classList.remove("on");
 $("fVoltar").onclick = () => { $("ovF").classList.remove("on"); irPara("escala"); };
-$("fEnviar").onclick = () => { $("ovF").classList.remove("on"); irPara("enviar"); $("comp").click(); };
+$("fEnviar").onclick = () => { $("ovF").classList.remove("on"); irPara("enviar"); abrirEscolha(); };
 $("okConf").onclick = () => $("verFolha").click();
-$("okEnv").onclick = () => $("comp").click();
+$("okEnv").onclick = () => abrirEscolha();
 
 /* ---------- novo bloco ---------- */
 const TB = [["embarcado","Embarcado"],["terra","Terra"],["folgaemb","Folga de embarque"],["ferias","Férias"],["atestado","Atestado"],["folga","Folga espontânea"]];
