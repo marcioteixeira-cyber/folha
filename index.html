@@ -1272,6 +1272,38 @@ body.kpOn #t-dia{padding-bottom:var(--kpH,300px)}
 .odDias button:active{background:#1E6BFF;box-shadow:0 0 10px #1E6BFF}
 .odVazio{text-align:center;color:#9fc0ea;margin:40px 10px;font-size:15px}
 .odNota{font-size:12px;color:#7f9cc0;text-align:center;margin:18px 0 0}
+.odRun{cursor:pointer}
+.odComeca{margin:-2px 0 4px;font-size:12px;font-weight:700;color:#ffb35c}
+.odDias{align-items:center}
+.odDias button{min-width:44px;flex:0 0 auto}
+.odDias button.via{border:1.5px dashed #22E06B!important;background:rgba(34,224,107,.08)!important;color:#d9ffe8}
+.odDias button.via small{color:#7CF0A8;white-space:nowrap}
+.odDias button.reu small{color:#c9b6ff}
+.odMesR{flex:0 0 100%;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#7fb4ff;margin:2px 0 -2px}
+.odVira{flex:0 0 100%;display:flex;align-items:center;gap:8px;margin:4px 0 0;color:#ff9a3c;font-size:12px;font-weight:800;white-space:nowrap}
+.odVira::before,.odVira::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,154,60,.15),#ff9a3c,rgba(255,154,60,.15))}
+.odVira span{text-shadow:0 0 8px rgba(255,154,60,.6)}
+.odLeg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:11px;color:#9fc0ea}
+.odLeg span{display:inline-flex;align-items:center;gap:5px}
+.odLeg i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.odLeg .lu{background:rgba(30,107,255,.35);border:1px solid rgba(58,139,255,.8)}
+.odLeg .lv{border:1.5px dashed #22E06B}
+.odLeg .lm{height:2px;width:16px;border-radius:2px;background:#ff9a3c}
+.odRun{overflow:hidden}
+.odDias button.via{border-style:dashed;border-color:rgba(124,240,168,.7)}
+#ovOnde .sh.ondeSh{position:relative}
+.odMenu{position:absolute;inset:0;z-index:5;background:rgba(2,6,16,.6);display:flex;align-items:flex-end;justify-content:center;border-radius:inherit}
+.odMenu[hidden]{display:none}
+.odMBox{width:100%;box-sizing:border-box;background:linear-gradient(170deg,#0f2a5c,#071226);border-top:1px solid rgba(58,139,255,.6);border-radius:22px 22px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;box-shadow:0 -10px 30px rgba(30,107,255,.35)}
+.odMBox b{font-size:18px;color:#fff;text-shadow:0 0 10px rgba(58,139,255,.7)}
+.odMBox small{color:#9fc0ea;font-size:13px;margin-bottom:4px}
+.odMBox button{min-height:52px;border-radius:14px;border:1px solid rgba(58,139,255,.55);background:rgba(30,107,255,.16);color:#eaf3ff;font-size:17px;font-weight:700;text-align:left;padding:0 16px}
+.odMBox button:active{background:#1E6BFF}
+.odMBox .odMx{text-align:center;background:transparent;border-color:rgba(159,192,234,.35);color:#9fc0ea;font-weight:600}
+.odVolta{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 150px);z-index:85;display:flex;align-items:stretch;border-radius:999px;background:linear-gradient(135deg,#1E6BFF,#16a058);box-shadow:0 6px 22px rgba(30,107,255,.5);overflow:hidden;max-width:calc(100% - 24px)}
+.odVolta[hidden]{display:none}
+.odVolta button{background:transparent!important;border:0!important;color:#fff!important;font-weight:800;font-size:14.5px;min-height:46px;padding:0 14px;white-space:nowrap}
+.odVolta #odVoltaX{border-left:1px solid rgba(255,255,255,.35)!important;padding:0 14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -1503,7 +1535,10 @@ body.kpOn #t-dia{padding-bottom:var(--kpH,300px)}
   <label class="sr-only" for="odBusca">Buscar unidade</label><input type="search" class="odBusca" id="odBusca" placeholder="Buscar unidade (ex.: Sepetiba)" autocomplete="off">
   <div class="odAnos" id="odAnos"></div></div>
   <div class="odLista" id="odLista"></div>
+  <div class="odMenu" id="odMenu" hidden><div class="odMBox" role="dialog" aria-modal="true" aria-labelledby="odMT"><b id="odMT"></b><small id="odMS"></small>
+  <button type="button" data-op="folha">📄 Ver a folha</button><button type="button" data-op="horas">⏱️ Ver as horas</button><button type="button" data-op="dia">📅 Ver o dia</button><button type="button" data-op="x" class="odMx">Cancelar</button></div></div>
 </div></div>
+<div class="odVolta" id="odVolta" hidden><button type="button" id="odVoltaB">‹ Voltar para Onde eu trabalhei</button><button type="button" id="odVoltaX" aria-label="Esconder">✕</button></div>
 <div class="ov" id="ovEsc"><div class="sh" role="dialog" aria-modal="true" style="max-width:520px"><div id="escCorpo"></div></div></div>
 <div class="ov" id="ovA"><div class="sh ajSh" role="dialog" aria-modal="true" aria-labelledby="aTit">
   <h2 id="aTit">Ajustes</h2>
@@ -1571,6 +1606,7 @@ body.kpOn #t-dia{padding-bottom:var(--kpH,300px)}
   <div class="verL"><span><b id="aVer"></b><br><small id="aVerData"></small></span><button type="button" id="aAtu">Procurar atualização</button></div>
   <div class="nota" id="aAtuMsg"></div>
   <details class="ajd"><summary>Novidades</summary><ul class="novs">
+<li><b>Versão 1.0.52</b> · Onde eu trabalhei: a lista agora bate com a folha, cada cartão é um serviço (viagem de ida, dias na unidade e volta, mesmo virando o mês) e, ao tocar num dia, dá para Ver a folha, Ver as horas ou Ver o dia.</li>
 <li><b>Versão 1.0.51</b> · Novo: Onde eu trabalhei (em Ajustes). Corrigido: teclado de horas abre inteiro, na frente de tudo, e a tela não pula ao fechar.</li>
 <li><b>Versão 1.0.50</b> · Visual novo neon, logo novo e envio pelo seu próprio e-mail. Escolha entre Salvar folha ou Enviar por e-mail, com Desfazer e cópia de segurança. Chave Efeitos leves em Ajustes › Aparência.</li>
 <li><b>Versão 1.0.49</b> · Visual novo em azul, tutorial guiado e folha Excel mais caprichada.</li>
@@ -3907,7 +3943,7 @@ $("aTut").onclick = () => { $("ovA").classList.remove("on"); tutAbre(); };
 window.addEventListener("resize", () => { if ($("tut").classList.contains("on")) tutVai(tutI); });
 
 /* ---------- ajustes: aparência, dados, sobre ---------- */
-const VERSAO = "1.0.51", VERSAO_DATA = "19/12/2026";
+const VERSAO = "1.0.52", VERSAO_DATA = "19/12/2026";
 const lsG = (k, d) => { try { return localStorage.getItem("folha3:" + k) ?? d; } catch (e) { return d; } };
 const lsS = (k, v) => { try { localStorage.setItem("folha3:" + k, v); } catch (e) {} };
 const FONTES = [["padrao", "Padrão", "Inter", "Archivo", ""], ["estreita", "Estreita", "Roboto Condensed", "Roboto Condensed", "Roboto+Condensed:wght@400;600;700"], ["slab", "Industrial", "Roboto Slab", "Roboto Slab", "Roboto+Slab:wght@400;600;700"], ["humana", "Suave", "Lato", "Lato", "Lato:wght@400;700;900"], ["sofis", "Sofisticada", "Lora", "Playfair Display", "Lora:wght@400;600&family=Playfair+Display:wght@600;700"], ["relogio", "Relógio", "JetBrains Mono", "JetBrains Mono", "JetBrains+Mono:wght@400;600;700"]];
@@ -3960,30 +3996,83 @@ try { aplicaAparencia(); } catch (e) {}
 /* ---------- onde eu trabalhei (só leitura: não grava nada) ---------- */
 const OD_FORA = {folga: 1, folgaemb: 1, ferias: 1, atestado: 1};
 const OD_MES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
-let odAno = "todos";
+const OD_MARCA = new Set(["folga de embarque", "folga espontanea", "ferias", "atestado", "plantao", "sobreaviso", "reuniao pos embarque", "desembarque", "aso", "periodico"]);
+let odAno = "todos", odPos = 0;
+const odLimpa = t => String(t || "").replace(/\s+/g, " ").trim();
+const odChave = t => semAc(odLimpa(t));
+const odVia = p => { const n = odChave(p); return /^viagem\b/.test(n) || /(^|\s)x(\s|$)/.test(n); };
+/* mesmo texto da coluna "Local de Trabalho" da folha; se vier junto com viagem, separa a unidade */
+function odLocal(txt) {
+  const t = odLimpa(txt), partes = t.split("/").map(odLimpa).filter(Boolean);
+  const via = partes.filter(odVia), uni = partes.filter(p => !odVia(p) && !OD_MARCA.has(odChave(p)));
+  return uni.length ? {nome: uni.join(" / "), viagem: via.length > 0} : {nome: t, viagem: via.length > 0};
+}
 function odTodos() {
   const all = {};
   try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!/^folha3:p-\d{4}-\d{2}-\d{2}$/.test(k)) continue; let v = null; try { v = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {} if (v && v.dias) Object.entries(v.dias).forEach(([d, r]) => { if (/^\d{4}-\d{2}-\d{2}$/.test(d) && r && r.tipo) all[d] = r; }); } } catch (e) {}
   try { const cur = chave(); Object.keys(all).forEach(d => { if (perKey(d) === cur && !(dias[d] && dias[d].tipo)) delete all[d]; }); Object.entries(dias || {}).forEach(([d, r]) => { if (r && r.tipo) all[d] = r; }); } catch (e) {}
   return all;
 }
+/* monta os serviços: viagem de ida + dias na unidade + viagem de volta (e reunião colada) no mesmo cartão */
 function odMeses() {
-  const all = odTodos(), meses = {};
-  const prox = k => { const d = dt(k); d.setDate(d.getDate() + 1); return iso(d); };
-  Object.keys(all).sort().forEach(k => {
-    const r = norm(all[k]) || {}, m = k.slice(0, 7);
-    const M = meses[m] || (meses[m] = {runs: [], n: {}});
-    M.n[r.tipo] = (M.n[r.tipo] || 0) + 1;
-    if (OD_FORA[r.tipo]) return;
-    const us = (r.unidades && r.unidades.length ? r.unidades : [r.unidade]).map(x => String(x || "").trim()).filter(Boolean).join(", ");
-    const nome = us || nomeTipo(r.tipo) || NOME_T[r.tipo] || r.tipo, ch = semAc(nome).replace(/\s+/g, " ");
-    const u = M.runs[M.runs.length - 1];
-    let junta = false;
-    if (u && u.ch === ch) { let q = prox(u.dias[u.dias.length - 1]); junta = true; while (q < k) { if (all[q]) { junta = false; break; } q = prox(q); } }
-    const run = junta ? u : (M.runs.push({nome, ch, dias: [], os: [], tipos: []}), M.runs[M.runs.length - 1]);
-    run.dias.push(k);
-    const os = String(r.os || "").trim(); if (os && !run.os.includes(os)) run.os.push(os);
-    if (!run.tipos.includes(r.tipo)) run.tipos.push(r.tipo);
+  const all = odTodos(), meses = {}, servs = [];
+  const mais = (k, n) => { const d = dt(k); d.setDate(d.getDate() + n); return iso(d); };
+  const ks = Object.keys(all).sort(), extra = [];
+  /* dia sem marcação logo depois de um turno que termina no dia seguinte: a folha repete o local do dia anterior */
+  ks.forEach(k => { const r = norm(all[k]), q = mais(k, 1); if (r && !all[q] && perKey(q) === perKey(k) && (r.turnos || []).some(t => t && t.mais1)) extra.push([q, r]); });
+  const linhas = ks.map(k => [k, norm(all[k]), false]).concat(extra.map(([q, r]) => [q, r, true])).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const tem = new Set(linhas.map(l => l[0]));
+  const segs = []; let seg = [], ult = null;
+  const corta = () => { if (seg.length) segs.push(seg); seg = []; ult = null; };
+  linhas.forEach(([k, r, herda]) => {
+    if (!r) return; const m = k.slice(0, 7);
+    const M = meses[m] || (meses[m] = {cards: [], n: {}, vira: false});
+    if (!herda) M.n[r.tipo] = (M.n[r.tipo] || 0) + 1;
+    if (OD_FORA[r.tipo] && !herda) { corta(); return; }
+    const txt = herda ? (r.unidade || descricao(r)) : descricao(r);
+    if (!odLimpa(txt)) return;
+    const t = odLimpa(txt), partes = t.split("/").map(odLimpa).filter(Boolean);
+    const uni = partes.filter(p => !odVia(p) && !OD_MARCA.has(odChave(p)));
+    const via = !herda && (partes.some(odVia) || r.tipo === "viagem");
+    const ch0 = odChave(t);
+    let tipo = "uni";
+    if (!uni.length && (via || partes.some(p => odChave(p) === "desembarque"))) tipo = "via";
+    else if (/^reuniao\b/.test(uni.length ? odChave(uni.join(" / ")) : ch0)) tipo = "reu";
+    const nome = uni.length ? uni.join(" / ") : t;
+    if (ult) { let q = mais(ult, 1); while (q < k) { if (tem.has(q)) { corta(); break; } q = mais(q, 1); } }
+    seg.push({k, r, nome, ch: odChave(nome), tipo, via: tipo === "via" || via, herda}); ult = k;
+  });
+  corta();
+  segs.forEach(sg => {
+    /* núcleos: dias seguidos na mesma unidade */
+    const nuc = []; sg.forEach((e, i) => { if (e.tipo !== "uni") return; const u = nuc[nuc.length - 1]; if (u && u.ch === e.ch && sg.slice(u.fim + 1, i).every(x => x.tipo !== "uni")) u.fim = i; else nuc.push({ch: e.ch, nome: e.nome, ini: i, fim: i}); });
+    const dono = sg.map((e, i) => { const j = nuc.findIndex(n => i >= n.ini && i <= n.fim); return j; });
+    sg.forEach((e, i) => {
+      if (dono[i] >= 0 || !nuc.length) return;
+      let pv = -1, nx = -1; nuc.forEach((n, j) => { if (n.fim < i) pv = j; if (n.ini > i && nx < 0) nx = j; });
+      const dp = pv >= 0 ? i - nuc[pv].fim : 1e9, dn = nx >= 0 ? nuc[nx].ini - i : 1e9;
+      const pre = e.tipo === "reu" && /\bpre\b/.test(e.ch);
+      dono[i] = pre ? (nx >= 0 ? nx : pv) : (dp <= dn ? pv : nx);
+    });
+    const grupos = [];
+    if (nuc.length) nuc.forEach((n, j) => grupos.push({nome: n.nome, ch: n.ch, itens: sg.filter((e, i) => dono[i] === j)}));
+    else sg.forEach(e => { const g = grupos[grupos.length - 1]; if (g && g.ch === e.ch) g.itens.push(e); else grupos.push({nome: e.nome, ch: e.ch, itens: [e]}); });
+    grupos.forEach(g => {
+      const its = g.itens.sort((a, b) => a.k < b.k ? -1 : 1), ix = its.findIndex(e => e.tipo === "uni" && !e.via);
+      const iu = ix >= 0 ? ix : its.findIndex(e => e.tipo === "uni");
+      const card = {nome: g.nome, ch: g.ch, dias: [], os: [], tipos: [], nU: 0, nV: 0, nR: 0, soVia: iu < 0 && its.every(e => e.tipo === "via")};
+      its.forEach((e, i) => {
+        const lado = e.via ? (card.soVia || iu < 0 ? "viagem" : i < iu ? "ida" : "volta") : "";
+        card.dias.push({k: e.k, tipo: e.via ? "via" : e.tipo, lado});
+        if (e.via) card.nV++; else if (e.tipo === "reu") card.nR++; else card.nU++;
+        const os = String(e.r.os || "").trim(); if (os && !card.os.includes(os)) card.os.push(os);
+        if (!e.herda && e.tipo === "uni" && !card.tipos.includes(e.r.tipo)) card.tipos.push(e.r.tipo);
+      });
+      if (!card.tipos.length) its.forEach(e => { if (!e.herda && !card.tipos.includes(e.r.tipo)) card.tipos.push(e.r.tipo); });
+      const m0 = card.dias[0].k.slice(0, 7); card.mes = m0;
+      if (card.dias.some(d => d.k.slice(0, 7) !== m0)) meses[m0].vira = true;
+      meses[m0].cards.push(card); servs.push(card);
+    });
   });
   return meses;
 }
@@ -4000,44 +4089,75 @@ function odResumo(n) {
   if (g("atestado")) s.push(`${g("atestado")} de atestado`);
   return s.join(" · ");
 }
-function odFaixa(ds) { const a = dt(ds[0]), b = dt(ds[ds.length - 1]), fim = `${dd(b.getDate())}/${dd(b.getMonth() + 1)}/${b.getFullYear()}`; return ds.length === 1 ? fim : `${dd(a.getDate())} a ${fim}`; }
+function odFaixa(ds) { const a = dt(ds[0]), b = dt(ds[ds.length - 1]), f = d => `${dd(d.getDate())}/${dd(d.getMonth() + 1)}`, fim = `${f(b)}/${b.getFullYear()}`;
+  if (ds.length === 1) return fim; if (a.getFullYear() !== b.getFullYear()) return `${f(a)}/${a.getFullYear()} a ${fim}`; return a.getMonth() === b.getMonth() ? `${dd(a.getDate())} a ${fim}` : `${f(a)} a ${fim}`; }
 function odRender() {
-  const meses = odMeses(), q = semAc($("odBusca").value.trim()).replace(/\s+/g, " ");
+  const meses = odMeses(), q = odChave($("odBusca").value);
   const anos = [...new Set(Object.keys(meses).map(m => m.slice(0, 4)))].sort().reverse();
   if (odAno !== "todos" && !anos.includes(odAno)) odAno = "todos";
   $("odAnos").innerHTML = [["todos", "Todos"], ...anos.map(a => [a, a])].map(([v, t]) => `<button type="button" data-oa="${v}" class="${v === odAno ? "on" : ""}">${t}</button>`).join("");
-  const SEMC = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  const SEMC = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"], pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
   let html = "", vezes = 0, nd = 0;
   Object.keys(meses).sort().reverse().forEach(m => {
     if (odAno !== "todos" && m.slice(0, 4) !== odAno) return;
-    const M = meses[m], runs = q ? M.runs.filter(r => r.ch.includes(q)) : M.runs;
-    if (q && !runs.length) return;
-    vezes += runs.length; runs.forEach(r => nd += r.dias.length);
+    const M = meses[m], cards = q ? M.cards.filter(c => c.ch.includes(q)) : M.cards;
+    if (q && !cards.length) return;
+    vezes += cards.length; cards.forEach(c => nd += c.dias.length);
     html += `<div class="odMes"><h3>${OD_MES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}</h3></div>`;
+    if (cards.some(c => c.dias.some(d => d.k.slice(0, 7) !== m))) html += `<p class="odComeca">Serviço começou neste mês</p>`;
     if (!q) html += `<p class="odRes">${esc(odResumo(M.n))}</p>`;
-    runs.slice().reverse().forEach(r => {
-      const tp = r.tipos.length === 1 ? r.tipos[0] : "", tag = tp && semAc(nomeTipo(tp) || "") !== r.ch ? `<span class="odTag ${tp}">${esc(nomeTipo(tp) || NOME_T[tp] || tp)}</span>` : "";
-      html += `<div class="odRun"><b>${esc(r.nome)}${tag}</b><div class="odInf">${odFaixa(r.dias)} · ${r.dias.length} ${r.dias.length === 1 ? "dia" : "dias"}${r.os.length ? " · OS " + esc(r.os.join(", ")) : ""}</div>
-      <div class="odDias">${r.dias.map(k => `<button type="button" data-od="${k}" aria-label="Abrir ${ddmm(k)} na aba Dia">${dt(k).getDate()}<small>${SEMC[dt(k).getDay()]}</small></button>`).join("")}</div></div>`;
+    cards.slice().reverse().forEach(c => {
+      const tags = c.soVia ? `<span class="odTag viagem">Viagem</span>` : c.tipos.filter(tp => odChave(nomeTipo(tp) || NOME_T[tp] || tp) !== c.ch).map(tp => `<span class="odTag ${tp}">${esc(nomeTipo(tp) || NOME_T[tp] || tp)}</span>`).join("");
+      const conta = c.soVia ? pl(c.nV, "dia de viagem", "dias de viagem") : !c.nU && !c.nV ? pl(c.nR, "dia de reunião", "dias de reunião") : [c.nU ? pl(c.nU, "dia na unidade", "dias na unidade") : "", c.nV ? `${c.nV} de viagem` : "", c.nR ? `${c.nR} de reunião` : ""].filter(Boolean).join(" + ");
+      let dh = "", mAt = "";
+      c.dias.forEach(d => {
+        const mm = d.k.slice(0, 7);
+        if (mm !== mAt) { const nm = OD_MES[+mm.slice(5, 7) - 1]; dh += mAt ? `<div class="odVira"><span>virou o mês · ${nm}</span></div>` : `<div class="odMesR">${nm}</div>`; mAt = mm; }
+        const sub = d.tipo === "via" ? `✈ ${d.lado}` : d.tipo === "reu" ? "reunião" : SEMC[dt(d.k).getDay()];
+        dh += `<button type="button" data-od="${d.k}" data-ok="${d.tipo}" class="${d.tipo}" aria-label="${ddmm(d.k)}${d.tipo === "via" ? ", viagem de " + d.lado : ""}">${dt(d.k).getDate()}<small>${sub}</small></button>`;
+      });
+      html += `<div class="odRun" data-odr="${c.dias[0].k}" data-odn="${esc(c.nome)}" data-odq="${c.dias.length}"><b>${esc(c.nome)}${tags}</b><div class="odInf">${odFaixa(c.dias.map(d => d.k))} · ${conta}${c.os.length ? " · OS " + esc(c.os.join(", ")) : ""}</div>
+      <div class="odDias">${dh}</div><div class="odLeg"><span><i class="lu"></i>Na unidade</span><span><i class="lv"></i>Viagem</span><span><i class="lm"></i>virada do mês</span></div></div>`;
     });
   });
-  $("odSub").textContent = q ? (vezes ? `${vezes} ${vezes === 1 ? "vez" : "vezes"} · ${nd} ${nd === 1 ? "dia" : "dias"} no total` : "") : "Mais novo em cima. Toque num dia para abrir na aba Dia.";
-  $("odLista").innerHTML = html ? html + `<p class="odNota">Folga espontânea, folga de embarque, férias e atestado não entram como unidade.</p>` : `<p class="odVazio">${q ? "Nenhuma unidade encontrada com esse nome." : "Ainda não há dias marcados."}</p>`;
+  $("odSub").textContent = q ? (vezes ? `${vezes} ${vezes === 1 ? "serviço" : "serviços"} · ${nd} ${nd === 1 ? "dia" : "dias"} no total` : "") : "Mais novo em cima. Toque num dia para ver a folha, as horas ou o dia.";
+  $("odLista").innerHTML = html ? html + `<p class="odNota">O local é o mesmo da coluna "Local de Trabalho" da folha. Cada cartão é um serviço: viagem de ida, dias na unidade e viagem de volta. Folga espontânea, folga de embarque, férias e atestado ficam fora dos cartões.</p>` : `<p class="odVazio">${q ? "Nenhuma unidade encontrada com esse nome." : "Ainda não há dias marcados."}</p>`;
 }
-function odAbre() { odRender(); $("ovOnde").classList.add("on"); $("odLista").scrollTop = 0; }
-const odFecha = () => $("ovOnde").classList.remove("on");
-async function odIr(k) {
-  odFecha(); $("ovA").classList.remove("on");
+function odAbre() { $("odVolta").hidden = true; odMenuFecha(); odRender(); $("ovOnde").classList.add("on"); $("odLista").scrollTop = 0; }
+const odFecha = () => { odMenuFecha(); $("ovOnde").classList.remove("on"); };
+let odSel = null;
+function odMenuAbre(k, nome) {
+  odSel = k; const d = dt(k);
+  $("odMT").textContent = nome || ""; $("odMS").textContent = `${SEM[d.getDay()]} ${ddmm(k)}/${d.getFullYear()} · folha de ${perTxtDe(perKey(k))}`;
+  $("odMenu").hidden = false; setTimeout(() => { const b = $("odMenu").querySelector("[data-op=folha]"); if (b) b.focus({preventScroll: true}); }, 30);
+}
+function odMenuFecha() { const m = $("odMenu"); if (m) m.hidden = true; odSel = null; }
+async function odIr(k, op) {
+  odPos = $("odLista").scrollTop; odMenuFecha();
+  $("ovOnde").classList.remove("on"); $("ovA").classList.remove("on");
   const ini = perKey(k).slice(2);
   if (iso(inicio) !== ini) { const d = dt(ini); inicio = new Date(d.getFullYear(), d.getMonth(), 20); await abrirPeriodo(); }
-  abrirDia(k);
+  if (op === "dia") abrirDia(k);
+  else if (op === "horas") irPara("horas");
+  else { irPara("enviar"); $("verFolha").onclick(); }
+  $("odVolta").hidden = false;
+}
+function odVoltaLista() {
+  $("odVolta").hidden = true; $("ovF").classList.remove("on");
+  $("ovOnde").classList.add("on"); requestAnimationFrame(() => { $("odLista").scrollTop = odPos; });
 }
 $("aOnde").onclick = odAbre;
 $("odFechar").onclick = odFecha;
 $("ovOnde").addEventListener("click", e => { if (e.target === $("ovOnde")) odFecha(); });
 $("odBusca").addEventListener("input", odRender);
 $("odAnos").onclick = e => { const b = e.target.closest("button[data-oa]"); if (!b) return; odAno = b.dataset.oa; odRender(); };
-$("odLista").onclick = e => { const b = e.target.closest("button[data-od]"); if (b) odIr(b.dataset.od); };
+$("odLista").onclick = e => {
+  const b = e.target.closest("button[data-od]"), c = e.target.closest(".odRun"); if (!b && !c) return;
+  odMenuAbre(b ? b.dataset.od : c.dataset.odr, c ? c.dataset.odn : "");
+};
+$("odMenu").onclick = e => { const b = e.target.closest("[data-op]"); if (e.target === $("odMenu") || (b && b.dataset.op === "x")) { odMenuFecha(); return; } if (b && odSel) odIr(odSel, b.dataset.op); };
+$("odVoltaB").onclick = odVoltaLista;
+$("odVoltaX").onclick = () => { $("odVolta").hidden = true; };
 
 /* ---------- minhas folhas (PDF guardado) ---------- */
 function folhaPDF() {
@@ -4577,7 +4697,7 @@ setTimeout(talvezBoas, 11000);
 <div id="novaVer" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:999;background:linear-gradient(135deg,#ff8a1f,#ff5f3d);color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 0 3px #fff;font:600 15px Inter,system-ui,sans-serif;align-items:center;gap:10px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><span style="flex:1;min-width:0"><span style="display:block;font-weight:800" id="novaVerT">Nova versão disponível</span><span style="display:none;font-size:13px;font-weight:500;opacity:.95;margin-top:2px;line-height:1.3" id="novaVerN"></span></span><button type="button" id="novaVerB" style="background:#fff;color:#e8590c;border:0;border-radius:10px;font-weight:800;padding:10px 14px">Atualizar</button></div>
 <script>
 (function(){
-  var APP_VER="1.0.51"; window.APP_VER=APP_VER;
+  var APP_VER="1.0.52"; window.APP_VER=APP_VER;
   function esconde(sel,off){document.querySelectorAll(sel).forEach(function(e){e.style.display=off?"none":"";});}
   function aplica(c){var r=(c&&c.recursos)||{};
     var ab=false;try{ab=localStorage.getItem("folha3:ccAberto")==="1";}catch(e){} esconde('.nav button[data-tab="horas"]',!r.horas&&!ab); esconde('#verEsp',!r.espelho&&!ab); esconde('#ccCard',!r.contracheque&&!ab);}
